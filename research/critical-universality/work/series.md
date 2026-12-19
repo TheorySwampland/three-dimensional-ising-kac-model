@@ -32,11 +32,11 @@ c_k(X,Y)&=\lim_{N\to\infty}\frac1{2N}\operatorname{Var}_{\nu}Q_{k,N}\ge0 .
 \tag{S2}
 $$
 
-若第 $k$ 阶不同，则 $c_k>0$。因此在最近邻端唯一时，$d_*(\lambda)=o(\lambda^{2k})$ 当且仅当全部切线对应的矩至第 $k$ 阶都与最近邻相同。这里 $d_*=\limsup_{R\to\infty}d_R$。取 $k=2$，面方块稿的二点平方和公式在有限 $R,N$ 的余项可直接改为 $O(\lambda^6)$，常数统一。上面没有推出任何一阶已经跨核匹配。
+若第 $k$ 阶不同，则 $c_k>0$。因此在最近邻端唯一时，$d_*(\lambda)=o(\lambda^{2k})$ 当且仅当全部切线对应的矩至第 $k$ 阶都与最近邻相同。这里 $d_*=\limsup_{R\to\infty}d_R$。取 $k=2$，面方块稿的二点平方和公式在有限 $R,N$ 的余项可直接改为 $O(\lambda^6)$，常数统一。对平移不变的不同核，上面没有推出任何一阶已经匹配。
 
 ## 假设与原模型的两项控制
 
-取两个零场、有限程的铁磁 Ising 自由态，各自保持全局翻号对称。固定同一非零非负 Schwartz 函数 $p$，用 $D_{K,R}$ 表 $\sum_xp(x/R)\sigma_x$ 的标准差。对第 $i$ 个格方块 $S_{i,R}$，读数为 $W_i^K=(R/D_{K,R})\sum_{x\in S_{i,R}}\sigma_x^K$。辅助自旋平均 $b_i$ 独立取 $-1,0,1$，概率分别为 $1/4,1/2,1/4$。对未加辅助键的两个自由态分别假定下列估计。常数可依赖于态，对 $R$ 和方块数一致。
+取两个平移不变、零场、有限程的铁磁 Ising 自由态，各自保持全局翻号对称。固定同一非零非负 Schwartz 函数 $p$，用 $D_{K,R}$ 表 $\sum_xp(x/R)\sigma_x$ 的标准差。对第 $i$ 个格方块 $S_{i,R}$，读数为 $W_i^K=(R/D_{K,R})\sum_{x\in S_{i,R}}\sigma_x^K$。辅助自旋平均 $b_i$ 独立取 $-1,0,1$，概率分别为 $1/4,1/2,1/4$。对未加辅助键的两个自由态分别假定下列估计。常数可依赖于态，对 $R$ 和方块数一致。
 
 * 有 $1/2<\alpha<\gamma<1$ 及正函数 $g_r$，满足 $c(r/t)^\gamma\le g_t/g_r\le C(r/t)^\alpha$，$1\le r\le t$。格上二点 $G(x,y)\le Cg_{\max(1,\|x-y\|_\infty)}^2$，$D_{K,R}\asymp R^3g_R$。
 * 对任意同心格盒的内外两组可积变量 $F,H$，$F$ 读半径 $r$ 盒内，$H$ 读半径 $T\ge C_1 r$ 盒外，$r\ge1$。有 $|\operatorname{Cov}(F,H)|\le C(r/T)^\alpha E|F|E|H|$。若 $F$ 在所有所读自旋同时翻号时不变，指数可取为 $2\alpha$。
@@ -305,5 +305,111 @@ $$
 $$
 
 按这项附加假设，允许任意稀有外部图样。特别地，外部资料不必是偶资料。加键后物理距离下的相互作用范围有固定上界 $L$，取两枚核原格半径与方块直径的共同上界即可。因而 (A7) 左边的条件均值只读厚 $L$ 的外边层，且本身仍为同时翻号偶的函数。
+
+## 固定稀疏远邻键的全律比较
+
+这里给一个独立的非平移不变情形。它不需要前面的解析性或内外相对混合。基准为最近邻 Ising 模型，临界逆温记作 $\beta_0$，在该点的零场自由二点记作 $G$。采用本稿的两点幂上盖与 $D_R\asymp R^3g_R$，并假设按 $D_R$ 归一的最近邻场收敛、极限非零。考虑一个固定的对称非负有限程矩阵 $V_{xy}$，$V_{xx}=0$。在原哈密顿量的无量纲指数中增加
+
+$$
+\frac{\beta}{2}\sum_{x,y}V_{xy}\sigma_x\sigma_y.
+$$
+
+写 $U=\beta_0 V$，$v_x=\sum_y U_{xy}$。若对某个 $0\le s<2\alpha$ 有
+
+$$
+\sup_{z\in\mathbb Z^3}\sum_{x\in B_t(z)} v_x\le Ct^s\quad(t\ge1),
+\qquad
+\theta=\sup_z\sum_x G(z,x)v_x<1,
+\tag{B1}
+$$
+
+则新模型的临界逆温仍是 $\beta_0$，在其精确临界点的零场自由态上，归一磁化场有同一极限律，全部固定阶混合矩之差为 $O(R^s g_R^2)$。此处临界逆温定义为出现非零正边界自发磁化的逆温下确界。由 $G(z,x)\lesssim(1+\|z-x\|_\infty)^{-2\alpha}$，第一项条件保证 $\theta$ 有限，故总可把 $V$ 乘一个**固定**充分小正数使第二项成立。
+
+例如，取三个坐标轴之并，把至少一个端点在这三轴上的每条 $\ell^1$ 距离二的键加上同一小正强度。它保留坐标置换和独立变号，取 $s=1$。平移不变的全格远邻核不满足 (B1)，故此结果不处理均匀 24 键模型。
+
+### 临界点
+
+对 $\beta\le\beta_0$ 和任意有限自由体积，令 $G_t$ 为从该 $\beta$ 的最近邻图起步、将新增无量纲耦合乘以 $t\in[0,1]$ 后的二点矩阵。此节矩阵计算中 $U$ 暂指 $\beta V$ 限制到该体积。由零场四点 Wick 上盖扣去同组配对和 GKS，
+
+$$
+0\le G_t'\le G_t U G_t,\qquad
+G_t\le H_t:=(I-tG_0U)^{-1}G_0 .
+\tag{B2}
+$$
+
+所有序均逐项比较。后一式由 $H_t'=H_tUH_t$ 在非负矩阵上的微分比较得到。由于 $G_0$ 逐项不超过全格 $G$，$G_0U$ 的行和至多 $\theta$，Neumann 级数收敛。
+
+若 $\beta<\beta_0$，[Duminil-Copin–Tassion 定理 2.1](https://arxiv.org/pdf/1502.03050#page=9) 给最近邻磁化率 $\chi_\beta<\infty$。由 (B2)，新模型的全格自由二点每行和至多 $\chi_\beta/(1-\theta)$。正边界在盒内产生的场非负、一致有界，且只在固定厚度的边层上。沿此场从零积分，用 [Ding–Song–Sun 推论 1.3][dss] 及零场增域，盒中任一固定站的正边界磁化至多为常数乘相应全格自由二点的边层行和，随耗尽趋零。若 $\beta>\beta_0$，新模型正边界磁化由 GKS 至少为最近邻磁化，后者严格正。这证明临界点不变。
+
+### 临界点上的正边界
+
+上述结论采用自由态即可。若再用最近邻临界正边界磁化为零，(B1) 下新模型也有零临界自发磁化。固定 $\beta=\beta_0$，在有限盒 $\Lambda$ 中令 $m_t$ 为正边界磁化向量，$G_t,H_t$ 仍指 (B2) 中**自由边界**的矩阵。新增跨边产生的正场为 $t b$，其中 $b_x=\sum_{y\notin\Lambda}U_{xy}$。由 [GHS 不等式](https://cmsr.rutgers.edu/images/people/lebowitz_joel/publications-archived/jll.pub_101.pdf) 的三阶累积量非正和 [Ding–Song–Sun 推论 1.3][dss]，有
+
+$$
+m_t'\le H_t(U_\Lambda m_t+b),\qquad
+m_t\le(I-tG_0 U_\Lambda)^{-1}(m_0+tG_0b).
+$$
+
+具体地，每条内边 $uv$ 的导数 $\operatorname{Cov}(\sigma_i,\sigma_u\sigma_v)$ 至多为两项截断二点与另一端磁化的乘积之和。加入跨边场导数后由 (B2) 上盖，第二式再用线性微分比较。$m_0(x)\to0$，而 $(G_0b)(x)$ 由 $\sum_y G(x,y)v_y$ 的远尾控制，对每个固定 $x$ 也趋零。补零到全格后，逆矩阵逐项受 $\sum_{n\ge0}(GU)^n$ 控制，后者每行可和。故 $m_1(x)\to0$。由正负边界单调夹逼得到临界 Gibbs 态唯一。
+
+### 正源比较
+
+以下取 $\beta=\beta_0$。用 $M_t(h)=E_t\exp(\sum h_x\sigma_x)$，$h\ge0$。有限图上固定 $t$，进一步沿 $h$ 倾斜。倾斜磁化向量 $m^{(h)}$ 满足 $0\le m^{(h)}\le G_t h$，这是把实场截断二点上盖沿射线积分。故
+
+$$
+\begin{aligned}
+0\le \partial_t\log M_t(h)
+ &=\frac12\sum_{x,y}U_{xy}
+       \big(E_{t,h}\sigma_x\sigma_y-G_t(x,y)\big)\\
+ &\le \frac12(m^{(h)})^{\mathsf T}U m^{(h)}
+ \le\frac12 h^{\mathsf T}H_t U H_t h .
+\end{aligned}
+$$
+
+下界用非负场 GKS，上界再次用实场截断二点比较。令 $c=G_0h$。由 (B2) 积分，
+
+$$
+0\le \log\frac{M_1(h)}{M_0(h)}
+\le \frac12 c^{\mathsf T}U(I-G_0U)^{-1}c
+\le \frac1{2(1-\theta)}\sum_x v_x c_x^2 .
+\tag{B3}
+$$
+
+末步在 $\ell^2(v)$ 上写 $U=\operatorname{diag}(v)P$，仅保留 $v_x>0$ 的指标。可取有限体积行和作为权，此时 $P$ 是可逆测度为该权的 Markov 压缩。$G_0\operatorname{diag}(v)$ 对该测度自伴，行和至多 $\theta$，由 Schur 估计其算子范数至多 $\theta$。最后可把权和 $c$ 恢复成全格上盖。固定有限源自由耗尽即得无限体积版。
+
+### 真实单位和矩
+
+对非负快速下降包络 $f$，例如有限个实 Schwartz 函数绝对值之和，取 $h_x=f(x/R)/D_R$。则
+
+$$
+(Gh)(y)\le C_f\,\frac{g_{\max(R,\|y\|_\infty)}^2}{g_R}.
+\tag{B4}
+$$
+
+确实，半径 $t$ 盒的二点行和至多 $Ct^3g_t^2$，由幂界二幂求和。$\|y\|_\infty\le2R$ 时先用 $4R$ 盒，再按快速下降求和。若 $u=\|y\|_\infty>2R$，距 $y$ 至少 $u/2$ 的源点使用二点上盖 $Cg_u^2$ 与源的总量，余下源点的权至多 $C_f(R/u)^4/D_R$，乘局部行和即可。由 (B1) 按 $R$ 盒及其外二幂壳求和，
+
+$$
+\sum_y v_y(Gh)(y)^2\le C_f R^s g_R^2
+      \left(1+\sum_{j\ge0}2^{j(s-4\alpha)}\right)
+\le C_f' R^s g_R^2\to0 .
+\tag{B5}
+$$
+
+又 $h^{\mathsf T}Gh\le C_f$，故 $M_0(h)\le e^{C_f/2}$。由 (B3)，$M_1(h)-M_0(h)\le C_f R^s g_R^2$。先截断再用 (B4)–(B5) 或绝对收敛放开源支撑。按 GKS，任意自旋单项式的期望从 $t=0$ 到 $t=1$ 单调不减。于是 $M_1(h)-M_0(h)$ 的非负幂级数中，各项增量非负。令 $f=\sum_{\ell=1}^k|f_\ell|$，取各槽恰一次的贡献，即得
+
+$$
+\left|
+ E_1\prod_{\ell=1}^k\frac{M_R(f_\ell)}{D_R}
+ -E_0\prod_{\ell=1}^k\frac{M_R(f_\ell)}{D_R}
+\right|\le C_{f_1,\ldots,f_k}R^s g_R^2 ,
+\qquad M_R(f)=\sum_x f(x/R)\sigma_x .
+$$
+
+同样展开特征函数，取绝对值后由正源差控制。以 $p$ 作二阶测试得新模型真实标准差相对 $D_R$ 为 $1+O(R^s g_R^2)$，替换分母仍有同阶误差。由特征泛函收敛及核空间 $\mathcal S$ 上的 Lévy 连续定理，得到 $\mathcal S'$ 中的弱收敛。也可用 (B4)–(B5) 给出的统一连续二阶半范数先得紧性，再识别全部有限维投影。
+
+### 两个放宽
+
+* 若只求全律传递，可以把 (B1) 的计数条件放宽为 $\sum_y v_y g_{\max(1,\|y\|_\infty)}^2<\infty$，保留 $\theta<1$。由 (B4)，$v_y(Gh)(y)^2$ 对每个固定 $y$ 趋零且受 $C_fv_y g_{\max(1,\|y\|_\infty)}^2$ 支配，故 (B5) 右侧换成 $o(1)$ 仍成立。若另有相应二点下盖，求和条件已由 $(Gv)(0)<\infty$ 保证。
+* 还可在 (B1) 允许的修改之外，再叠加一个总强度有限、任意大的非负有限程扰动。把这项无量纲矩阵切成固定有限份，使每份所有行和之和至多 $1/2$。任何中间图都有 $0\le G(x,y)\le1$，所以每一步相对上一图的 $\theta$ 至多 $1/2$。有限磁化率照 (B2) 逐步保持。对归一正源，原先 (B1) 的步骤由 (B2)、(B4) 给 $\|G_{\rm new}h\|_\infty\le C_f g_R/(1-\theta)$，后续每步至多再乘二。因此 (B3) 在每份额外扰动上仅增加 $O(g_R^2)$，保持原收敛阶。
 
 [dss]: https://arxiv.org/pdf/2107.09243#page=2
