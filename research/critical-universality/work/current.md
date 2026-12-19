@@ -665,3 +665,80 @@ $$
 
 [H2]: https://hexagonmath.org/pdf/2612.02399v2#page=18
 [H7]: https://hexagonmath.org/pdf/2612.02399v2#page=46
+
+## 只在同一张二值号表上比较
+
+这里直接在格上取一次随机实源。无需 (35) 的小对估计。沿用 (20) 和 (23) 的盒单位，记 $N=|Q_R|$，$s_i^2=\operatorname{Var}_i(N^{-1}\sum_{Q_R}\sigma_x)$。取 $N$ 枚独立公平号 $\xi_x$。在**同一张**号表上计算
+
+$$
+ L_i(\xi;\lambda)=E_i\prod_{x\in Q_R}
+        \left(1+\frac{\lambda}{\sqrt N\,s_i}\xi_x\sigma_x\right),
+ \qquad D_R=L_1-L_2 .
+ \tag{41}
+$$
+
+固定 $\lambda$ 时，对所有充分大的 $R$，这就是格上场 $h_i(x)=\xi_x\operatorname{artanh}(\lambda/(\sqrt N s_i))$ 的矩母函数除以 $\prod_x\cosh h_i(x)$。比较的剂量只需单盒零场方差。给定 $\eta\ge0$，记
+$$
+ d_R(\eta,\lambda)=
+ \min\{\Pr_\xi(D_R>\eta),\,\Pr_\xi(D_R<-\eta)\}.
+$$
+存在只依赖 (20) 的 $\lambda_0>0$ 使对任一固定 $0<\lambda\le\lambda_0$，
+$$
+ \boxed{\qquad
+ \text{按同一 }p\text{ 归一的两场沿全格距同律收敛}
+ \quad\Longleftrightarrow\quad
+ \forall\eta>0,\quad d_R(\eta,\lambda)\longrightarrow0.
+ \qquad}\tag{42}
+$$
+和 (22) 一样，假定第一端已有全极限。方向可以随 $R,\eta$ 改变。只需一串 $\eta\downarrow0$。若 $|f_j|\le1$，左侧的跨核矩有定量界
+
+$$
+ \left|E_1\prod_{j=1}^nY_{1,R}(f_j)
+      -E_2\prod_{j=1}^nY_{2,R}(f_j)\right|
+ \le C_n\left[N^{-1/2}+\lambda^{-n}
+              \left(\eta+\sqrt{d_R(\eta,\lambda)}\right)^{1/2}\right].
+ \tag{43}
+$$
+
+这个方向只用 $N s_i^2\to\infty$ 与 $N^{-2}\sum_{x,y}G_i(x,y)^2\le C s_i^4$，不需要镜像序。实际上跨核全律失败还会给出某个固定偶数 $n$、$c>0$ 及一列无界整数半径，沿该列对**每个** $0<\lambda\le c$ 都有
+
+$$
+               d_R(c\lambda^n,\lambda)\ge c .
+ \tag{44}
+$$
+特别地，$\lambda$ 可随 $R$ 以任意速率趋零。
+
+### 证明
+
+号表上的均值严格有 $E_\xi L_i=1$。记 $[\,\cdot\,]_n$ 为只保留 $n$ 枚不同号之积的正交投影。按 (24) 的记号，
+$$
+ \|[D_R]_n\|_2^2
+  =\frac{\lambda^{2n}}{n!}
+  E_A\!\left[\mathbf1_{\{A\ {\rm 无重复}\}}
+              |U_1[A]-U_2[A]|^2\right] ,
+ \tag{45}
+$$
+$A$ 在 $Q_R^n$ 上均匀。对单端 $L_i$ 同理。由 Wick 配对后平方用 Cauchy，
+$$
+ \|[L_i]_{2m}\|_2^2
+ \le \frac{[(2m-1)!!]^2}{(2m)!}
+       \left(\frac{\lambda^4}{N^2s_i^4}
+                          \sum_{x,y\in Q_R}G_i(x,y)^2\right)^m
+ \le(C\lambda^4)^m .
+ \tag{46}
+$$
+只需选 $\lambda_0$ 使右侧可一致求和。故 $\|D_R\|_2\le C$。因 $E D_R=0$，其一次范数恰为任一侧均值的两倍，于是
+$\|D_R\|_1\le 2\eta+C\sqrt{d_R(\eta,\lambda)}$。
+
+对号表上次数至多 $n$ 的多项式 $Z$ 有
+$\|Z\|_4\le 3^{n/2}\|Z\|_2$。
+这是直接归纳，将最后一号分出为 $Z=A+\xi B$，则
+$E_\xi Z^4=A^4+6A^2 B^2+B^4\le(A^2+3 B^2)^2$，
+再用三角不等式和 $B$ 次数至多 $n-1$。取 $Z=[D_R]_n$，Hölder 给
+$$
+ \|[D_R]_n\|_2\le3^{n/2}\|D_R\|_{4/3}
+     \le C_n\|D_R\|_1^{1/2}.
+$$
+与 (45) 合用，重复元组的贡献由 (24) 的二次界及其概率 $O_n(1/N)$ 处理，得 (43)。故 (42) 的右侧推出左侧。若两场同律收敛，(33) 之后证明的强二次收敛和 (45)–(46) 使 $\|D_R\|_2\to0$，给出必要性。
+
+最后若全律比较失败，则对某个固定偶数 $n$ 存在无界半径列，(45) 中的元组平均沿该列有严格正下界，否则 (43) 的证明已给全部混合矩一致。记 $Z=\sum_{j\le n}[D_R]_j$，有 $E Z=0$、$\|Z\|_2\ge c_n\lambda^n$。由上述四次界插值得 $\|Z\|_1\ge3^{-n}\|Z\|_2$。故正、负两部各以仅依赖 $n$ 的正概率超过 $c'_n\|Z\|_2$，这是将一次均值按该阈值截断后用 Cauchy 的直接结果。由 (46)，余项 $\|D_R-Z\|_2\le C_n\lambda^{n+2}$。统一取 $\lambda$ 上界足够小，Chebyshev 即保留上述两种概率的固定部分，得到 (44)。这里没有要求低于 $n$ 的各阶在变化的 $\lambda$ 下可以忽略。
