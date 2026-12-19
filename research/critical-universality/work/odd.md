@@ -1,4 +1,4 @@
-# 磁场的一次回归与低能奇标量
+# 磁场的一次回归、低能奇标量与混合四点约束
 
 以下只讨论一个固定的三维共形自旋场。设磁维数为 $d$，最低非真空偶能量为 $e$，$1/2<d<3/4$，$e>2d$。在下列解析前提下，若磁初级态以外还有能量
 
@@ -9,6 +9,8 @@ $$
 的翻号奇标量，则在两个相距很远的球壳分别接入正耦合辅助自旋后，**外侧辅助自旋向全部原磁场的一次回归，在内侧一枚非负测试上严格为负**。辅助键强度可任意小。结论允许低能态简并和首次非零磁矩为任意奇数阶。
 
 式 (14)、(21) 将 $(d,3-d)$ 无额外奇标量化成双向的回归衰减判据。若仅能证明特定回归系数非负，仍可由 (22)–(23) 把最低候选压缩到 $[d+e,3-d)$，并指定一枚能测出它的三次读数。给定其余自旋后条件均值的单调性没有直接给出这个符号。本文没有证明回归符号或排除该区间，也不据此断言不同作用核同律。
+
+最后一节独立使用磁、热混合四点函数，不要求回归符号。式 (33) 限制奇标量及其余奇谱的总配对权重。在维数区间 (31) 内，若没有其它三以下偶标量，则热三点系数严格大于 $3/8$。若热三点系数非正，则其它三以下偶标量在两磁、两热配对上的合计权重严格大于 $1/25$。
 
 ## 解析前提
 
@@ -427,3 +429,271 @@ $$
                     =\|H(W^3)\|^2>0 .
 $$
 这证明 (29) 的逆向。该检验无须求逆协方差。形状固定，$T$ 只改变其空间尺度。
+
+## 磁、热混合四点的独立约束
+
+本节不用回归的符号。仍设磁维数为 $d$。另设最低正偶能量 $e$ 单重，有单位范数的实标量初级态 $\varepsilon$，选取其符号使 $c=C_{XX\varepsilon}>0$。三点系数一律按各态单位二点规范取。使用径向反射、旋转分解、标量三点的共形形式和在分离球面间按能量收敛的算符乘积展开。可取 [Huang 的共形场构造，第 35、36 节](https://hexagonmath.org/2612.02399v2) 中的相应性质为前提。偶能量小于三的两个相同标量的对跖制备，只在真空及标量初级态上有投影。这个事实也在下面说明。
+
+记
+$$
+  r_*=3-2\sqrt2,\quad q_*=4r_*,\quad
+  L=\sqrt2 d,\quad M=\sqrt2 e,\quad H_*=(L+M)/2 .
+$$
+对每个 $0<E_v<3$ 的单位偶实标量初级态 $v$，置
+$$
+   c_v=C_{XXv},\quad b_v=C_{\varepsilon\varepsilon v},\quad
+   C=b_\varepsilon,\qquad
+   \Gamma=\sum_{\substack{v\ne\varepsilon\\0<E_v<3}}
+                  q_*^{E_v}(c_v^2+b_v^2).
+$$
+各层取完整正交归一基。$\Gamma$ 只计入两磁或两热可见的额外标量。
+
+**命题。** 在下列参数区间，
+$$
+      \frac12<d\le\frac{13}{25},\qquad
+      \frac75\le e\le\frac{37}{20},                              \tag{31}
+$$
+有以下联立限制。每行的左侧条件蕴涵同一行右侧的严格不等式。
+
+| $\Gamma$ 上界 | $C_{\varepsilon\varepsilon\varepsilon}$ 严格下界 |
+| ---: | ---: |
+| $0$ | $3/8$ |
+| $1/100$ | $3/10$ |
+| $1/50$ | $1/5$ |
+| $3/100$ | $1/10$ |
+| $1/25$ | $0$ |
+
+特别地，如果 (31) 成立而 $C_{\varepsilon\varepsilon\varepsilon}\le0$，则必有额外的三以下偶标量，且其与其它额外偶标量的合计权重超过 $1/25$。这里没有用到磁场以外的奇标量谱隙。区间 (31) 是条件，未认定某个具体模型的维数落在此区间。
+
+### 混合交叉式
+
+固定单位向量 $n$。对标量 $U,V$ 及 $0<r<1$，把
+$$
+       (2\sqrt r)^{\Delta_U+\Delta_V}
+             U(-\sqrt r\,n)V(\sqrt r\,n)
+$$
+制备到单位球面。取 $r=r_*$，把 $XX$、$\varepsilon\varepsilon$、$\varepsilon X$ 三份态在能量 $\lambda$ 上的投影依次记为 $\alpha_\lambda,\beta_\lambda,\zeta_\lambda$，最后一份在自旋 $\ell$ 上的平方范数记为 $g_{\lambda,\ell}$，$g_\lambda=\sum_\ell g_{\lambda,\ell}$。于是
+$$
+ \begin{aligned}
+ &\sum_\lambda (\lambda-L)\|\alpha_\lambda\|^2
+   =\sum_\lambda (\lambda-M)\|\beta_\lambda\|^2=0,\\
+ &\sum_\lambda\langle\alpha_\lambda,\beta_\lambda\rangle
+       =\sum_\lambda g_\lambda,\\
+ &\sum_\lambda(\lambda-t)\langle\alpha_\lambda,\beta_\lambda\rangle
+   +\sum_{\lambda,\ell}
+       \big[\lambda-2H_*+t+u(-1)^\ell(\lambda-H_*)\big]
+                         g_{\lambda,\ell}=0
+             \qquad(t,u\in\mathbb R).
+ \end{aligned}                                                   \tag{32}
+$$
+
+证明时在实直线上取 $z=4r/(1+r)^2$。让左侧两份态及右侧混合态随 $r$ 变动。每个能量 $\lambda$ 的平方范数或同层内积均比 $r_*$ 处多 $(r/r_*)^\lambda$。以 $F,G,A$ 分别记两份同种对的内积、混合对的平方范数、混合对和倒置顺序的混合对的内积。对 $A$ 的展开，每个 $g_{\lambda,\ell}$ 加符号 $(-1)^\ell$，因为混合对的轴从 $n$ 变到 $-n$。把实轴上 $-r,r,1,-1$ 用 $x\mapsto 2(x+r)/((1+r)(x+1))$ 移到 $0,z,1,\infty$。由各点的导数因子，
+$$
+ \begin{aligned}
+ F(z)&=z^{2d}\langle X(0)X(z)\varepsilon(1)\varepsilon(\infty)\rangle,\\
+ G(z)&=z^{d+e}(1-z)^{d-e}
+              \langle\varepsilon(0)X(z)X(1)\varepsilon(\infty)\rangle,\\
+ A(z)&=z^{d+e}\langle\varepsilon(0)X(z)\varepsilon(1)X(\infty)\rangle .
+ \end{aligned}
+$$
+故 $F(z)=(z/(1-z))^{d+e}G(1-z)$，$A(z)=(z/(1-z))^{d+e}A(1-z)$。在 $z=1/2$ 用函数值和一阶导数，注意 $(\log r)'=2\sqrt2$，即得第二、三式。对相同的四枚标量有同样推导，得到第一式。所有逐项求导均可由较大 $r<1$ 的正级数和 Cauchy 不等式控制。
+
+有一项便于独立检验额外奇标量的推论。将三以下全部非真空偶基向量代入 (32)，记
+$$
+    A_0=L-\sum_{0<E_v<3}(E_v-L)q_*^{E_v}c_v^2,\qquad
+    B_0=M-\sum_{0<E_v<3}(E_v-M)q_*^{E_v}b_v^2 .
+$$
+只要 $M<3$，则 $A_0,B_0\ge0$。给定 $M\le t\le3$，$u\in\mathbb R$，令
+$$
+   W_{t,u}(\lambda,\ell)=\lambda-2H_*+t+u(-1)^\ell(\lambda-H_*).
+$$
+由 (32) 和 $\lambda\ge3$ 时 $(\lambda-t)^2\le(\lambda-L)(\lambda-M)$，
+$$
+ \left|\sum_{\lambda,\ell}W_{t,u}(\lambda,\ell) g_{\lambda,\ell}
+         -t+\sum_{0<E_v<3}(E_v-t)q_*^{E_v}c_v b_v\right|
+                  \le\sqrt{A_0 B_0}.                             \tag{33}
+$$
+取 $u=-1$，所有偶角阶的乘数为 $t-H_*>0$。奇角阶的乘数为 $2\lambda+t-3H_*$，由 $\lambda\ge1+d$，在 (31) 中也严格为正。每一额外奇标量初级态 $Y$ 必须支付至少
+$(t-H_*) q_*^{E_Y} C_{\varepsilon X Y}^2$，故 (33) 给出所有这些态的总权重上界。还可先扣去已知磁态的后裔，以下将在 (32) 的第二式使用这一点。
+
+### 二级投影
+
+对于相同点对的制备，其轴是无向的，只出现偶自旋。非真空偶标量的能量至少 $e>1$。自旋 $j\ge1$ 的初级态有能量 $\lambda\ge j+1$，由共形代数 $K_i=P_i^*$ 给出的散度范数平方
+$2(\lambda-j-1)\sum_{i,I}\|v_{iI}\|^2\ge0$ 得到。将初级态的正交补逐层分解为更低层的平移像，每次平移升能一、自旋至多增加一。因此三以下出现的非真空偶向量只能为标量初级态，第一次平移产生的自旋一不出现。
+
+设 $Y$ 为单位标量初级态，能量 $\lambda$，另两点的维数差为 $\delta=\Delta_U-\Delta_V$。上面的 $UV$ 制备与一枚内球 $Y(x)$ 的球面代表配对，按三点式为
+$$
+ C_{UVY}(2\sqrt r)^\lambda
+  (1+2\sqrt r\,n\cdot x+r|x|^2)^{-(\lambda+\delta)/2}
+  (1-2\sqrt r\,n\cdot x+r|x|^2)^{-(\lambda-\delta)/2}.
+$$
+提出前因子。一次角项系数为 $-2\delta$，二次常数及二次球谐的系数为 $(2\delta^2-\lambda)/3$ 和 $4(\lambda+\delta^2)/3$，此处各阶按 $(\sqrt r\,|x|)^j$ 计，角函数是 $P_\ell(n\cdot\widehat x)$。内球代表的二点内积
+$(1-2x\cdot y+|x|^2|y|^2)^{-\lambda}$
+在相应项上的系数为 $2\lambda,\,2\lambda(\lambda-1/2)/3,\,4\lambda(\lambda+1)/3$。分别以三点系数的平方除以对应二点系数，得到相对基态的第一、二级平方权重
+$$
+ \begin{aligned}
+   h_1(\lambda,\delta)&=r_*\,\frac{2\delta^2}{\lambda},\\
+   h_2(\lambda,\delta)&=r_*^2\left[
+          \frac{(2\delta^2-\lambda)^2}{6\lambda(\lambda-1/2)}
+           +\frac{4(\lambda+\delta^2)^2}{3\lambda(\lambda+1)}\right].
+ \end{aligned}                                                   \tag{34}
+$$
+这里各自旋的同层投影可在球面上先取该球谐再作径向 Taylor 系数提取。不同初级态的后裔正交，故 (34) 中的投影可以逐项保留。对 $XX,\varepsilon\varepsilon$ 投到同一标量族时 $\delta=0$，全部相对系数相同，所以交叉内积中的相对因子仍是 $h_2(\lambda,0)$，基态因子为 $q_*^\lambda c_Y b_Y$，允许任一符号。
+
+令 $h=h_2(e,0)$，$m=q_*^e c^2$。从 (32) 左端同种点对内积中除去真空、三以下标量及 $\varepsilon$ 的第二级后裔。对余下各层用 Cauchy 不等式及 (32) 的第一行。右端只保留磁基态及其第一、二级后裔。可得
+$$
+ \begin{aligned}
+ m q_*^{d-e}[1+h_1(d,e-d)+h_2(d,e-d)]
+ \ \le\ &1+(1+h)\sqrt{m}\, q_*^{e/2} C+\frac{\Gamma}{2}\\
+ &+\sqrt{\frac{A_1\,[M+(M-e)(q_*^e C^2+\Gamma)]}
+                   {(3-L)(3-M)}},\\
+ A_1={}& L-m\big[e-L+(e+2-L)h\big]\ge0 .
+ \end{aligned}                                                   \tag{35}
+$$
+在 $A_1$ 里已略去其余偶标量消耗的非负份额。在热侧，额外低层中只需计入 $E_v<M$ 的正补偿，第二级后裔的扣除亦可舍去。这给根号内所写的上界。
+
+### 两磁配对的七阶证书
+
+在 (31) 的整个区间有
+$$
+             \left[\frac53+2(e-7/5)\right]m
+                  +\frac94\,\Gamma\ge1 .                          \tag{36}
+$$
+只用四磁点交叉。下面列出所需泛函和完整有理核算。
+
+写 $\rho(z)=z/(1+\sqrt{1-z})^2$。除以两对二点函数后的四磁点函数具有展开
+$$
+    1+\sum_{\lambda,j}p_{\lambda,j}|\rho(z)|^\lambda
+                               P_j(\cos\arg\rho(z)),
+                  \qquad p_{\lambda,j}\ge0,\quad j\ \text{偶}.
+$$
+这里 $\lambda>0$。把两对径点的轴夹角取 $\arg\rho(z)$ 即得，非负性由同层的旋转投影。取 $z=(1+\tanh t)/2$，在四点函数前乘 $\exp(-d(t+\bar t))$，所得函数在 $t,\bar t$ 同时翻号下不变。因 $j\le\lambda$，在稍大的径向参数处比较正级数，允许在 $t=0$ 逐项求任意固定阶导数。
+
+令 $\Phi(\lambda,j,d)$ 为下列多项式。对单项
+$$
+   \exp(-d(t+\bar t))\,
+          |\rho(z)/r_*|^\lambda P_j(\cos\arg\rho(z))
+$$
+取 $t^m\bar t^{n-m}$ 的系数，按 $n=1,3,5,7$，每个 $n$ 下按 $m=0,\ldots,\lfloor n/2\rfloor$ 顺序，与以下向量做内积，
+$$
+  10^{-7}(-24857625,5655814,37814113,-22514916,35465144,
+            -44503263,49857964,609955,-11776424,64125464).
+$$
+因此真空和各层的 $\Phi$ 按权重 $1,p_{\lambda,j}r_*^\lambda$ 求和为零。对三以下的每个标量，把它的二级后裔合在一起，按 (34) 得到
+$$
+ D(E,d)=\Phi(E,0,d)+r_*^2\left[
+      \frac{E}{6(E-1/2)}\Phi(E+2,0,d)
+       +\frac{4E}{3(E+1)}\Phi(E+2,2,d)\right].
+$$
+以下有限多项式验算给出，在 $1/2\le d\le13/25$，
+$$
+ \begin{aligned}
+ &\Phi(0,0,d)\ge1,\\
+ &\Phi(\lambda,j,d)\ge0\quad
+   (j=0,\ \lambda\ge3\ \text{或}\ j\ge2\ \text{偶},\ \lambda\ge j+1),\\
+ &D(E,d)\ge-\min\{5/3+2(E-7/5),9/4\}
+                      \quad(7/5\le E\le3).
+ \end{aligned}                                                    \tag{37}
+$$
+对最低标量用第一种下界，其余三以下标量都用第二种下界。各自的基态权重为 $q_*^{E_v}c_v^2$，所以 (36) 成立。事实上 (36) 里 $\Gamma$ 的 $b_v^2$ 也可删去。
+
+为复算，$(\log\rho(z(t)))'=\sqrt2\sqrt{1-\tanh t}$。令 $k$ 的权由 $P_j(\cosh y)=\mathbb E_k e^{ky}$ 给出。Legendre 多项式的生成函数分解为 $(1-we^y)^{-1/2}(1-we^{-y})^{-1/2}$，故权是对称概率。令 $Z=j(j+1)$，展开到六阶给 $\mathbb E k^2=Z/2$，$\mathbb E k^4=(3Z^2-2Z)/8$，$\mathbb E k^6=(5Z^3-10Z^2+8Z)/16$。以下代码的 $E$ 同时用作 $\lambda$。函数 `lift` 取 $(1+u)^N f((a+bu)/(1+u))$ 的系数，故每个系数非负足以覆盖区间。对 $d$ 的提升先除以二项式系数，使常数在每个分量保持原值。对 $j\ge8$ 直接覆盖 $j=8+u,\ E=j+1+v$ 两个半轴。
+
+~~~python
+import sympy as s
+from math import comb
+E,j,d,k,t,u,v=s.symbols('E j d k t u v')
+R=s.Rational
+q=s.sqrt(2)
+h=s.sqrt(1-s.tanh(t)).series(t,0,7).removeO()
+p=[1]
+for n in range(7):
+    p.append(s.expand(((E+k)/q*sum(h.coeff(t,i)*p[n-i]
+                                      for i in range(n+1))-d*p[n])/(n+1)))
+alpha=iter([-24857625,5655814,37814113,-22514916,35465144,
+            -44503263,49857964,609955,-11776424,64125464])
+B=s.expand(sum(next(alpha)*p[m]*p[n-m].subs(k,-k)
+               for n in (1,3,5,7) for m in range(n//2+1)) / 10**7)
+z=j*(j+1)
+moments=[1,z/2,(3*z**2-2*z)/8,(5*z**3-10*z**2+8*z)/16]
+P=s.expand(sum(B.coeff(k,2*i)*moments[i] for i in range(4)))
+def lift(f,x,a,b,N):
+    return [s.expand(sum(c*comb(i,m)*comb(N-i,l-m)*a**(i-m)*b**m
+        for (i,),c in s.Poly(f,x).terms()
+        for m in range(max(0,l+i-N), min(i,l)+1))) for l in range(N+1)]
+def pos(x):
+    x=s.expand(x)
+    a,b=x.coeff(q,0),x.coeff(q,1)
+    assert a.is_Rational and b.is_Rational and s.expand(x-a-q*b)==0
+    return (a>=0 and b>=0) or (a>0 and a*a>2*b*b) or (b>0 and 2*b*b>a*a)
+for i,f in enumerate(lift(P,d,R(1,2),R(13,25),7)):
+    f=f/comb(7,i)
+    assert pos(f.subs({E:0,j:0})-1)
+    g=(E-R(1,2))*(E+1)*f.subs(j,0)+(3-2*q)**2*E*(
+        (E+1)*f.subs({E:E+2,j:0})/6+4*(E-R(1,2))*f.subs({E:E+2,j:2})/3)
+    for bound in [R(5,3)+2*(E-R(7,5)),R(9,4)]:
+        h=g+(E-R(1,2))*(E+1)*bound
+        for m in range(7,15):
+            assert all(map(pos,lift(h,E,R(m,5),R(m+1,5),9)))
+    for J,parts in [(0,[192,320,352,358,360,362,364,368,384,512]),
+                    (2,[192,320,384,390,392,394,400,512]),
+                    (4,[320,384,412,418,420,422,424,512]),(6,[448,512])]:
+        g=f.subs(j,J)
+        for x,y in zip(parts,parts[1:]):
+            assert all(map(pos,lift(g,E,R(x,64),R(y,64),7)))
+        assert all(map(pos,s.Poly(g.subs(E,u+8),u).all_coeffs()))
+    assert all(map(pos,s.Poly(f.subs({E:9+u+v,j:8+u}),u,v).coeffs()))
+~~~
+
+### 热三点下界的有理核算
+
+表中取一行，记两数为 $G,C_0$。若 $\Gamma\le G$ 且 $C\le C_0$，下证 (35) 与 (36) 不相容。以下常数中的小数均指精确有理数。
+
+设 $x\le e\le y$，$D_0=0.52$，$R=0.1715$，$A=0.736$，$B=1.415$。有 $L\le A$，$M\le Be$，$0.03\le h\le0.034$。后一式由 (34) 直接求界，$h_2(e,0)$ 在该区间递增。又 $r_*>R$，$q_*<0.687<\exp(-3/8)$，$q_*^e<3/5$。置
+$$
+ \begin{aligned}
+  m_0&=\frac{1-9G/4}{5/3+2(y-7/5)},\\
+  J&=A-m_0[x-A+0.03(x+2-A)],\qquad K_0=(3-A)(3-By).
+ \end{aligned}
+$$
+于是 $m\ge m_0$，$A_1\le J$，$(3-L)(3-M)\ge K_0$。设 $v=x-D_0$。下列量是 (35) 左端除以 $m$ 的下界，
+$$
+ U_0=\left[1+\frac{2v^2 R}{D_0}
+     +R^2\left(\frac{(2v^2-D_0)^2}{6D_0(D_0-1/2)}
+            +\frac{4(1/2+v^2)^2}{3D_0(D_0+1)}\right)\right]
+             \sum_{j=0}^3\frac{(3v/8)^j}{j!}.
+$$
+先处理 $C<0$。把 (35) 的根号按 $q_*^e C^2$ 和其余项开平方分开。由于下方核算有 $m_0 K_0>J(B-1)y$，含 $|C|$ 的部分小于等于直接三点项的绝对值，故可一并删去。这样得到 $C=0$ 时的上界。对 $0\le C\le C_0$，右边直接用 $C_0$。最后把两边除以 $m$，各上界均可将 $m$ 下调至 $m_0$。因此 (35) 蕴涵
+$$
+ U_0 m_0-1-G/2
+    \le 1.034\,C_0\sqrt{3m_0/5}
+      +\sqrt{J y\,[B+(B-1)(3C_0^2/5+G)]/K_0}.
+$$
+以下逐段核对严格反向，证毕。
+
+~~~python
+from fractions import Fraction as Q
+from math import factorial
+q0=Q(687,1000)
+assert q0**7<Q(3,5)**5
+assert q0<sum(Q(-3,8)**j/factorial(j) for j in range(6))
+D,R,A,B=Q(13,25),Q(343,2000),Q(92,125),Q(283,200)
+def check(G,C,n=1000):
+    for k in range(7*n//5,37*n//20):
+        x,y=Q(k,n),Q(k+1,n)
+        v=x-D
+        L=(1+2*v*v*R/D+R*R*((2*v*v-D)**2/(6*D*(D-Q(1,2)))+
+             4*(Q(1,2)+v*v)**2/(3*D*(D+1))))
+        L*=sum((v*Q(3,8))**j/factorial(j) for j in range(4))
+        m=(1-Q(9,4)*G)/(Q(5,3)+2*(y-Q(7,5)))
+        J=A-m*((x-A)+Q(3,100)*(x+2-A))
+        K=(3-A)*(3-B*y)
+        assert J>0 and m*K>J*(B-1)*y
+        P=L*m-1-G/2
+        U=Q(517,500)**2*C*C*Q(3,5)*m
+        V=J*y*(B+(B-1)*(Q(3,5)*C*C+G))/K
+        assert P>0 and P*P>U+V and (P*P-U-V)**2>4*U*V
+for pair in [(0,Q(3,8)),(Q(1,100),Q(3,10)),(Q(1,50),Q(1,5)),
+             (Q(3,100),Q(1,10)),(Q(1,25),0)]:
+    check(*pair)
+~~~

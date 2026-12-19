@@ -4,7 +4,7 @@
 
 * 式 (9)–(10) 给出各角阶、各径向频率可见标量的配对平方上界，计入每个标量的全部后裔及应力的最高自旋后裔。
 * 式 (12) 把 $(0,3]$ 内非真空偶立方不变谱的单重性问题化成一对固定倍率格球面的概率表检验。判据尚未验证，不要求低层都能被一对磁点检出。
-* 式 (16) 和 (21) 从临界四点推出可见标量的上界。再用自发磁化指数，式 (22) 给出最低非真空偶能量严格小于 $19/10$。七阶交叉对称的证书 (23)–(26) 进一步将上界压到 $37/20$。
+* 式 (16) 和 (21) 从临界四点推出可见标量的上界。再用自发磁化指数，式 (22) 给出最低非真空偶能量严格小于 $19/10$。七阶交叉对称的证书 (23)–(26) 将上界压到 $37/20$。十一阶证书 (27)–(29) 给出可见权下界，并将最低偶能量上界压到 $9/5$。
 
 取三维临界最近邻零场 Ising 模型的共形极限。本文以[《Construction of the three-dimensional Ising conformal field theory》第二版][nn]的连续场性质为前提，改用二点核 $|x-y|^{-2d}$，$\frac12<d<\frac34$。将非真空、翻号偶、立方不变的球面本征态中能量至多三者取一组实正交归一基 $v$，能量记 $E_v$。它们是标量初级态。令 $c_v$ 由
 
@@ -641,3 +641,198 @@ for f in lift(P,d,R(1,2),R(23,40),7):
         assert all(map(pos,s.Poly(g.subs(E,u+8),u).all_coeffs()))
     assert all(map(pos,s.Poly(f.subs({E:9+u+v,j:8+u}),u,v).coeffs()))
 ~~~
+
+## 十一阶交叉对称与低标量总权
+
+再用 [Hogervorst、Rychkov，第 3 节][hr] 的径向 Casimir 递推，可以把上界压到 $9/5$，并给出临界可见权的下界。保留 (24) 的 $a=3-2\sqrt2$。对所有 $\frac12<d\le\frac35$，
+
+$$
+ \boxed{\quad
+       \sum_{E_v<9/5}(4a)^{E_v}|c_v|^2
+                  \ge \frac{1+170(3/5-d)}{53} .
+ \quad}
+ \tag{27}
+$$
+
+在整个 $1/2<d<3/4$ 上合用 $E_1^{+}\le 3-2d$，得到
+
+$$
+             E_1^{+}<9/5,\qquad \nu<5/6 .
+ \tag{28}
+$$
+
+(27) 只用临界输入。(28) 的第二项和第一项在 $d>3/5$ 的部分仍采用上述温度输入。以下证明保留所有正谱尾部，无须以数值近似的共形块替代实际共形块。
+
+### 按初级态分组
+
+将 (24) 按初级态的正交平移族分组。低能级逐次分解为特殊共形生成元的共同核及平移像即可，异初级态的平移族由二点式及其导数正交。两枚相同磁点的三点只选中心反演偶的偶自旋，某个初级态的三点为零时，其全部平移导数也为零。对能量 $E$、自旋 $j$ 的可见初级态，用 $w>0$ 表示该族在 (24) 的首项权重。若 $j=0$，两对跖磁点的距离为 $2\sqrt{|r|}$，由三点规范有 $w=4^E|c_v|^2$。
+
+记第 $n$ 层自旋 $k$ 的权重为 $w B_{n,k}$，$B_{0,k}=\mathbf1_{k=j}$，只须考虑偶数 $n,k$ 及 $\max(0,j-n)\le k\le j+n$。各权重均非负。为说明本次只用的几级递推，令 $Z_i=i(i+1)$。将乘以 $2z^2-1$ 和微分 $2z(1-z^2)\partial_z$ 在 Legendre 基中的矩阵分别记作 $A,B$，输入为行。令
+
+$$
+ Y(x)=xA-B,\qquad
+ \begin{aligned}
+ G_2(x)&=4Y(x)+2xI,\\
+ G_4(x)&=8Y(x)A-2xI,\\
+ G_6(x)&=2G_4(x)A-4Y(x)-4xA+2xI.
+ \end{aligned}
+$$
+
+对 $n=2,4,6$ 有
+
+$$
+ B_{n,k}=
+ \frac{\displaystyle\sum_{m=0,2,\ldots,n-2}
+      \sum_i B_{m,i} G_{n-m}(E+m)_{ik}}
+      {n(2E+n-3)+Z_k-Z_j} .
+ \tag{29}
+$$
+
+这是 [径向递推][hr] (3.6)–(3.13) 在三维、外部四点标量相同的取值。具体地，共形二次 Casimir 在初级族上为 $E(E-3)+Z_j$，在径向单项 $|r|^x P_i(z)$ 上保留次数的部分为 $x(x-3)+Z_i$。升次部分取负号后按 $s=|r|^2$ 的矩阵为
+
+$$
+             4s\left[(Y(x)-xs I)(I-2s A+s^2 I)^{-1}
+                            +\frac{x I}{2(1-s)}\right].
+$$
+
+前三项恰为上面的 $G_2,G_4,G_6$。所以只需对幂级数比较系数。递推的分母对这里所有族均严格为正。$j\ge n$ 时用 $Z_k\ge Z_{j-n}$ 得下界 $2n(E-j+n-2)>0$。$0<j<n$ 时用 $Z_k\ge0$、$E\ge j+1$ 得正。$j=0$ 时由 $E\ge2d>1$ 也得正。这一点包括 $E=j+1$ 的守恒态，未用长表示逼近短表示的连续性。
+
+### 符号与求和
+
+按 (25) 的规则取总阶 $n=1,3,\ldots,11$，每一阶依次取 $m=0,\ldots,\lfloor n/2\rfloor$，用下述代码中的整数列取线性组合。新多项式仍记为 $P(E,j,d)$。令
+
+$$
+    F_k(E,j)=\sum_{n=0,2,\ldots,k}\sum_i a^n B_{n,i}P(E+n,i,d).
+$$
+
+对整个闭区间 $1/2\le d\le3/5$，下列代数断言成立。
+
+1. $P(0,0,d)>0$。
+2. 对任意偶数 $j\ge0$，$E\ge\max(39/5,j+1)$ 时 $P(E,j,d)\ge0$。
+3. 对 $j=0,2,4,6$，$\max(9/5,j+1)\le E\le39/5$ 时 $F_4(E,j)\ge0$。
+4. 当 $1\le E\le9/5$ 时有
+   $$
+      (1+170(3/5-d)) F_6(E,0)+53 P(0,0,d)\ge0 .
+   $$
+
+第 2 项涵盖所有首能量至少 $39/5$ 的族。首能量介于 $9/5$ 与 $39/5$ 的族用第 3 项后，未分组的部分能量至少为 $9/5+6=39/5$。更低的族只能是标量，对它们用第 4 项，余部能量至少为 $1+8>39/5$。将所有族加到 (25) 的新版本，除以正真空项即得 (27)。
+
+### 可复算证书
+
+下文的首个多项式变量 $E,k$ 暂时代替 $E/\sqrt2,k/\sqrt2$，形成乘积后再补回分母。$M_i=\mathbb E_k k^{2i}$ 由 $\sinh(u)M''+\cosh(u)M'=Z\sinh(u)M$ 对 $M(u)=P_j(\cosh u)$ 递推。$E$ 的奇次项统一留一个 $\sqrt2$，故所有运算都可用成对有理数进行。函数 $\mathrm{at}$ 取 $d=(5+6u)/(10+10u)$、乘 $10^{11}(1+u)^{11}$ 后的第 $l$ 项。最后一个断言再乘 $(1+u)$ 清分母，对 $F_6$ 的乘子变成 $18+u$。函数 $\mathrm{large}$ 代入 $j=12+x,E=13+x+y$ 检查全部系数。函数 $\mathrm{test}$ 的端点以 $1/320$ 计，有限区间用前述正半轴变换并在需要时二分，无穷区间用平移。$\mathrm{terms}$ 乘入 (29) 的正分母乘积。
+
+~~~python
+import sympy as s
+from math import comb as C, lcm
+from collections import defaultdict
+E,k,Z,d,t=s.symbols('E k Z d t')
+R=s.Rational
+alpha=iter([-2631321094,5935770668,11725791802,-1677807356,-61873292814,
+    42716600112,-30403045945,105000000000,68037867104,-70490454143,
+    40054499291,-105000000000,-3689443708,-78053888110,105000000000,
+    -68981037628,105000000000,103135706921,56080742264,-471244019,-27328541690])
+h=s.sqrt(1-s.tanh(t)).series(t,0,11).removeO()
+p=[s.Poly(1,E,k,d)]
+for n in range(11):
+    p.append(((E+k)*sum(h.coeff(t,i)*p[n-i] for i in range(n+1))
+              -d*p[n]).mul_ground(R(1,n+1)))
+B=sum(next(alpha)*p[m]*s.Poly(p[n-m].as_expr().subs(k,-k),E,k,d)
+      for n in range(1,12,2) for m in range(n//2+1))
+M=[s.Integer(1)]
+for i in range(1,6):
+    M.append(s.expand(sum((Z*C(2*i-1,2*r)-(C(2*i,2*r-1) if r else 0))*M[r]
+                          for r in range(i))/(2*i)))
+P=s.Poly(sum(c*E**i*d**a*M[l//2]/2**((i+l+1)//2)
+             for (i,l,a),c in B.terms() if l%2==0),E,Z,d)
+P=P.clear_denoms(convert=True)[1]
+def lift(i,n,l,a,b):
+    return sum(C(i,u)*C(n-i,l-u)*a**(i-u)*b**u
+               for u in range(max(0,i+l-n),min(i,l)+1))
+def at(l):
+    f=defaultdict(int)
+    for (i,z,v),c in P.terms():
+        f[i,z]+=int(c)*10**(11-v)*lift(v,11,l,5,6)
+    return f
+def pos(a,b):
+    return a>=0 and b>=0 or a>0 and a*a>2*b*b or b>0 and 2*b*b>a*a
+def large(f):
+    z=defaultdict(int)
+    for (i,m),x in f.items():
+        for h in range(i+1):
+            for p in range(m+1):
+                for q in range(i-h+m+1):
+                    z[h,p+q,i%2]+=x*C(i,h)*C(m,p)*12**(m-p)*C(i-h+m,q)*13**(i-h+m-q)
+    for h in range(12):
+        for p in range(12-h):
+            assert pos(z[h,p,0],z[h,p,1]),(h,p)
+def J(i):
+    return i*(i+1)
+def G(i,j,x,n=2):
+    a=lambda i,j: ({i-2:2*i*(i-1)/R((2*i+1)*(2*i-1)),
+                    i:1/R((2*i+3)*(2*i-1)),
+                    i+2:2*(i+2)*(i+1)/R((2*i+3)*(2*i+1))}).get(j,0)
+    b=lambda i,j:a(i,j)*{i-2:i+1,i:2*J(i),i+2:-i}.get(j,0)
+    y=x*a(i,j)-b(i,j)
+    if n==2:
+        return 4*y+2*x*int(i==j)
+    if n==6:
+        return (2*sum(G(i,u,x,4)*a(u,j) for u in range(max(0,i-4),i+5,2))
+                -4*y-4*x*a(i,j)+2*x*int(i==j))
+    return 8*sum((x*a(i,u)-b(i,u))*a(u,j) for u in range(max(0,i-2),i+3,2))-2*x*int(i==j)
+def terms(j,extra=False):
+    K={n:range(max(0,j-n),j+n+1,2) for n in ((2,4,6) if extra else (2,4))}
+    D=lambda n,i:n*(2*E+n-3)+J(i)-J(j)
+    W=s.prod(D(n,i) for n in K for i in K[n])
+    A={i:G(j,i,E)/D(2,i) for i in K[2]}
+    B={i:(G(j,i,E,4)+sum(A[u]*G(u,i,E+2) for u in K[2]))/D(4,i)
+       for i in K[4]}
+    T=[(0,(1,0),{j:1}),(2,(17,-12),A),(4,(577,-408),B)]
+    if extra:
+        H={i:(G(j,i,E,6)+sum(A[u]*G(u,i,E+2,4) for u in K[2])+
+              sum(B[u]*G(u,i,E+4) for u in K[4]))/D(6,i) for i in K[6]}
+        T.append((6,(19601,-13860),H))
+    return [(n,i,w,s.Poly(s.cancel(W*v),E)) for n,w,V in T for i,v in V.items()]
+def combine(f,terms,shift=0):
+    a=terms[0][-1]*shift
+    b=s.Poly(0,E)
+    for n,j,(u,v),w in terms:
+        x,y=[s.Poly(sum(c*J(j)**m*(E+n)**i for (i,m),c in f.items() if i%2==r),E)
+             for r in (0,1)]
+        a+=(x*u+y*(2*v))*w
+        b+=(x*v+y*u)*w
+    L=lcm(a.clear_denoms()[0],b.clear_denoms()[0])
+    return [(int(a.nth(i)*L),int(b.nth(i)*L)) for i in range(max(a.degree(),b.degree())+1)]
+def test(p,A,B=None,depth=14):
+    m=len(p)-1
+    for l in range(m+1):
+        a=b=0
+        for i,(x,y) in enumerate(p):
+            k=(C(i,l)*320**l*A**(i-l) if i>=l else 0) if B is None else lift(i,m,l,A,B)
+            a+=x*k*320**(m-i)
+            b+=y*k*320**(m-i)
+        if not pos(a,b):
+            assert depth and B is not None and B-A>1,(A/320,None if B is None else B/320,l)
+            y=(A+B)//2
+            test(p,A,y,depth-1)
+            test(p,y,B,depth-1)
+            return
+T={j:terms(j) for j in (0,2,4,6)}
+for l in range(12):
+    f=at(l)
+    assert f[0,0]>0
+    large(f)
+    for j in range(0,12,2):
+        p=combine(f,[(0,j,(1,0),s.Poly(1,E))])
+        test(p,max(2496,320*(j+1)),32*320)
+        test(p,32*320)
+        if j in T:
+            test(combine(f,T[j]),max(576,320*(j+1)),2496)
+
+U=terms(0,True)
+for l in range(13):
+    f,g=at(l),at(l-1)
+    F={k:18*f[k]+g[k] for k in f}
+    test(combine(F,U,53*(f[0,0]+g[0,0])),320,576)
+~~~
+
+[hr]: https://arxiv.org/pdf/1303.1111#page=13
