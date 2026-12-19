@@ -2796,3 +2796,600 @@ $$
         D_a=\lim_{\eta\downarrow0}\eta\operatorname{Im}L(a+i\eta).
 $$
 这是因为每一项的极限只保留该处原子，而 $\sum D_a<\infty$ 给支配收敛。故对任意 $E<h<3$，若 $D_{h/2}=0$ 就能排除对应可见标量。其逆向仍受 (132) 中高自旋项的限制。
+
+## 可见高自旋的首层
+
+记 $\tau=h-\ell$ 为自旋 $\ell$ 原初态的扭度。本节只谈一对磁点可见的原初态，$p=2d$，$1<p<3/2$。使用 (117) 的正系数、共形交叉、原初态的守恒条件、磁点与应力有非零三点配对，以及低能量离散谱。则有以下结论。
+
+* 每个偶数 $j\ge2$ 都有可见自旋 $j$ 的原初态。记其中的最小扭度为 $\tau_j$，则
+  $$
+       1=\tau_2<\tau_4\le\tau_6\le\cdots<2d,
+       \qquad 2\tau_j\ge\tau_{j-2}+\tau_{j+2}\quad(j\ge4).
+                                                                    \tag{133}
+  $$
+  末尾严格上界的含义是每个有限 $j$ 均有 $\tau_j<2d$。
+* 除能量三的自旋二外，所有非真空可见原初态满足 $h-\ell\ge1+\epsilon_0$，其中 $\epsilon_0>0$ **与自旋无关**。在 (122) 中只剩应力家族的最高角频率。
+
+这是对最低扭度的 Nachtmann 型比较。可与 [Kundu，§3](https://arxiv.org/pdf/2002.12390#page=14) 的单调和凹性论证比较。下面给出适于本处 $p<3/2$ 的推导。只对复切口上的有界总函数作路径变形，单家族则在普通收敛圆内提取系数。控制大自旋换序的关键是两种不同的角权。先说明严格下界所需的守恒层输入。
+
+### 围住一枚磁点的通量
+
+设 $J$ 是与两磁点配对非零的守恒自旋 $\ell\ge4$ 的原初态，$\ell$ 偶，能量 $\ell+1$。取 $n\in\mathbb C^3,\ n\cdot n=0$，记 $k=\ell-1$。以 $n$ 填最后 $k$ 个指标，对第一个指标作小球面通量。若小球面围住一枚磁点 $X(y)$，通量与该磁点的乘积只能等于
+$$
+                       c\,(n\cdot\partial_y)^k X(y)
+                                                                    \tag{134}
+$$
+的远端矩阵元。确实，守恒给通量与半径无关。按小球面 OPE，因面积是二次幂，只有能量 $d+\ell-1$ 的项可留下。它有自旋 $k$，沿 $n$ 的取值自动去迹。其翻号为奇，能量减自旋等于 $d<1$，由[平移后裔的界](overlap.md#从重叠到两位置)只能是唯一首磁层的最高角动量后裔。守恒本身由原初态能量等于 $\ell+1$ 时散度范数为零得到。
+
+核对 $c\ne0$。在零点放内磁点，在单位向量 $u$ 处放另一枚磁点，$n\cdot u\ne0$。设球面坐标为 $r v$，$|v|=1$，记 $a=n\cdot v,\ b=n\cdot u,\ z=u\cdot v$，
+$$
+       D=1-2rz+r^2,\qquad A=a(1-2rz)+rb .
+$$
+三点式的无迹对称张量是 $V=v/r-(rv-u)/D$ 的 $\ell$ 次无迹幂乘 $1/(r\sqrt D)$ 和非零常数。将一指标与 $v$ 收缩，其余与 $n$ 收缩，去迹只需减去
+$[k/(2k+1)](v\cdot n)|V|^2(n\cdot V)^{k-1}$。因此含面积因子的通量除以非零常数后为
+$$
+         r^{-k}\int_{S^2}
+   \left[(1-rz) A^k D^{-k-3/2}
+           -\frac{k}{2k+1}a A^{k-1} D^{-k-1/2}\right] d\omega(v).
+$$
+这里 $d\omega$ 是概率面积元。取括号中 $r^k$ 的系数。凡含 $a^j z^i$ 且 $i<j$ 的项均在角平均下消失，因为 $n$ 为零向量。因此 $D$ 中 $r^2$ 的项均无贡献。用
+$\int a^j z^j d\omega=j! b^j/(2j+1)!!$
+求得系数等于
+$$
+ b^k\sum_{j=0}^k\binom{k}{j}
+       \frac{2^j(k-j+3/2)_j}{(2j+1)!!}
+                   \left(1-\frac{2j}{2k+1}\right)\ne0.
+$$
+这就验证 (134) 非零。
+
+在四枚分离的磁点外作大球面通量，由无穷远插入的衰减，其极限为零。将通量移到四个小球，得到
+$$
+             \sum_{i=1}^4(n\cdot\partial_{x_i})^k G_4=0.
+$$
+令 $x_1=y+v/2,x_2=y-v/2$，另两点固定。最先的真空配对被这组奇阶导数精确消去。首个非真空项是
+$$
+ |v|^{E-p} C_{XX\varepsilon}^2
+ |y-x_3|^{-E}|y-x_4|^{-E}|x_3-x_4|^{E-p}.
+$$
+前两枚导数之和的首项为
+$k(n\cdot\partial_y)(n\cdot\partial_v)^{k-1}$。
+置 $\mu=E-p\in(0,1)$，对 $|v|^\mu$ 的这 $k-1$ 次径向微分给
+$\prod_{j=0}^{k-2}(\mu-2j)(n\cdot v)^{k-1}|v|^{\mu-2k+2}$。
+可选位置和方向使此项及质心的导数都非零。OPE 的高阶项受固定正间隙控制，前两枚导数中同样消去纯相对位移的 $k$ 阶项，余项为 $o(|v|^{\mu-k+1})$。另两枚导数的贡献也是小阶，因为 $k\ge3$。这与通量恒等式矛盾，故没有这种可见守恒态。
+
+### 双切口与两种权
+
+设 $0<\eta<1$，先在 $\eta<|r|<1$ 上写
+$$
+ F_\eta(r)=1+\sum_{a,b} b_{a,b}\,r^{a-b}\eta^b .
+$$
+由 (117)，它是偶的解析函数。取 $X(r)=4r/(1+r)^2$，$U(r)=((1-\sqrt r)/(1+\sqrt r))^2$。当 $\eta<r<1$ 时 $F_\eta(r)=\mathcal G(X(r),X(\eta/r))$，交叉给
+$$
+ F_\eta(r)=
+ \left(\frac{4r}{(1-r)^2}\right)^d
+ \left(\frac{4\eta/r}{(1-\eta/r)^2}\right)^d
+ \left(1+\sum b_{a,b}U(r)^a U(\eta/r)^b\right).
+                                                                    \tag{135}
+$$
+右端给出向 $|r|>\eta$ 中切去两条实射线 $[1,\infty),(-\infty,-1]$ 后的解析延拓。具体地，在负实轴外用主支平方根，$|U|<1$，幂由原正区间延拓。靠近负实轴可用偶性在 $-r$ 图中定义。两图在上、下半平面的重叠区均由原收敛环带给出一致性。在 $\operatorname{Re} r\ge0$ 且 $|r|$ 大时，$1-|U(r)|\asymp |r|^{-1/2}$，$1-|U(\eta/r)|\asymp\sqrt{\eta/|r|}$。故 (119) 及 (135) 外面的幂给 $F_\eta=O(1)$。左半平面用偶性。固定 $\eta$ 时，在两个切口端点至多有 $|r\mp1|^{-p}$ 的奇性。
+
+对实 $r>1$ 写
+$$
+   F_\eta^{\rm E}(r)=1+\sum b_{a,b} r^{-a-b}\eta^b,\qquad
+   W_\eta(r)=F_\eta^{\rm E}(r)-\operatorname{Re} F_\eta(r+i0).
+$$
+由 (135)，$W_\eta$ 是该式两个正前因子乘
+$$
+  1-\cos(2\pi d)+
+       \sum b_{a,b}U(r)^a U(\eta/r)^b(1-\cos(2\pi(a-d))) .
+$$
+这是因为 $r$ 从上侧越过一时，首因子的相位为 $e^{2\pi i d}$，$U(r)^a$ 的相位为 $e^{-2\pi i a}$。而 $F_\eta^{\rm E}$ 恰用无相位的展开。特别是 $W_\eta>0$。
+
+对每个偶数 $j\ge2$ 定义
+$$
+ \begin{aligned}
+ C_j(\eta)&=\frac2\pi\int_1^\infty
+                r^{-j-1}\sqrt{r^2-1}\,W_\eta(r)dr,\\
+ I_j(\eta)&=\frac2\pi\int_1^\infty
+                r^{-j-2}(r^2-1)\,W_\eta(r)dr .
+ \end{aligned}                                                     \tag{136}
+$$
+均为正，$I_j\le C_j$ 且 $I_j\ge c_j\eta^d$，下界只须在 $2<r<3$ 用真空常数 $1-\cos(2\pi d)$。因 $p<3/2$，两个积分在切口端点绝对收敛。
+
+记
+$$
+ A_v=\frac2\pi\int_1^\infty\sqrt{r^2-1}\,r^{-v-1}dr
+     =\frac{\Gamma((v-1)/2)}{2\sqrt\pi\Gamma((v+2)/2)}
+     \quad(v>1),\qquad
+ c_{2n}'=[r^{2n}]\sqrt{1-r^2}.
+$$
+约定负指标的 $c'$ 为零，即 $c'_0=1$、$c'_{2n}=-A_{2n}$ 对 $n\ge1$。则
+$$
+ \begin{aligned}
+ C_j(\eta)&=\sum_{a,b} b_{a,b}\eta^b
+                      (A_{j+a+b}+c'_{j-a+b}),\\
+ I_j(\eta)&=\sum_{n\ge0} c'_{2n} C_{j+2n}(\eta).
+ \end{aligned}                                                     \tag{137}
+$$
+第一式对 $\sqrt{1-r^2}F_\eta$ 在原环带取 $r^j$ 的 Laurent 系数，向外推圆到两条切口。大圆项为零，端点小圆也为零。正射线上方的虚部正是 $-\sqrt{r^2-1}\operatorname{Re} F_\eta(r+i0)$，合并负射线即给实部一项。$F_\eta^{\rm E}$ 的积分给 $A$ 项。真空贡献 $A_j+c'_j=0$。第二式只需在第一种积分中再乘 $\sqrt{1-r^{-2}}$。
+
+两次求和展开后也都绝对收敛。固定 $0<\eta_0<1$，由 (119)，
+$$
+       \sum_{a\le T,\ b} b_{a,b}\eta_0^b\lesssim_{\eta_0} T^p
+                     \quad(T\ge2)
+$$
+因为可在 (117) 取第一径向模长 $1-1/T$。而 $A_v\lesssim v^{-3/2}$ 对 $v\ge2$，且
+$$
+   \sum_{n\ge0}|c'_{2n}c'_{j+2n-a+b}|
+                        \lesssim_j(1+|a-b|)^{-3/2}.
+$$
+末式是两个可和幂的卷积上界。在 $a>2b$ 时直接按 $a$ 求和，因为 $p<3/2$。在 $a\le2b$ 时 $\eta_0^b$ 可由两枚模长小于一的径向幂控制。故在 (137) 中所有 $b\ge3/2$ 的项合计为 $O_j(\eta^{3/2})$，剩下的可以任意按原初态分组。
+
+### 两种权对同一自旋的符号
+
+固定一族 $(h,\ell)$，置 $\theta=(h-\ell)/2,\ \beta=(h+\ell)/2$。在 $b<3/2$ 部分只能读到该族的 $b=\theta$，理由与 (132) 相同。若 $\theta<3/2$，它在 $F_\eta$ 中的这一部分就是
+$$
+  \eta^\theta 4^\theta B_{h,\ell}\frac{(1/2)_\ell}{\ell!}
+          f_{\theta,\beta}(r),\qquad
+  f_{\theta,\beta}(r)=r^{-\theta} k_\beta(X(r)).
+$$
+这是 (132) 的单块首幂展开，互换两槽即可。$f_{\theta,\beta}$ 在零点的展开从 $r^\ell$ 起，每次增加二，亦可由
+$$
+ k_\beta(X(r))=(4r)^\beta
+                  {}_2F_1(\beta,1/2;\beta+1/2;r^2)
+$$
+核对。
+
+置 $g_{-1}(\beta)=0$，对下面用到的 $k\ge0$ 定义
+$$
+   g_k(\beta)=\frac{(1-\beta)_k(1/2)_k}{(3/2-\beta)_k k!},
+   \qquad
+   p_k(\beta)=\sum_{i=0}^k c'_{2i}g_{k-i}(\beta),
+$$
+$$
+   V_{h,\ell}=4^\theta B_{h,\ell}\frac{(1/2)_\ell}{\ell!}
+                   \frac{2\pi\Gamma(2\beta)\Gamma(\beta-1/2)}
+                        {\sqrt\pi\,\Gamma(\beta)^3}.
+$$
+则得两条展开，求和中 $k=(\ell-j)/2$，
+$$
+ \begin{aligned}
+ C_j(\eta)&=\sum_{\ell\ge j,\,\theta<3/2}
+         V_{h,\ell}\,p_k(\beta)\eta^\theta+O_j(\eta^{3/2}),\\
+ I_j(\eta)&=\sum_{\ell\ge j,\,\theta<3/2}
+         V_{h,\ell}\,(g_k(\beta)-g_{k-1}(\beta))\eta^\theta
+                                                 +O_j(\eta^{3/2}).
+ \end{aligned}                                                     \tag{138}
+$$
+
+核对第一式。在 (137) 的单族计算中，仍可对 $f_{\theta,\beta}\sqrt{1-r^2}$ 作同样的路径变形，但这次大圆的 Laurent 系数必须保留。对实 $r>1$ 有
+$$
+ f_{\theta,\beta}(r+i0)= r^{-\theta}\left[
+   k_\beta(X(r))+
+    2\pi i\frac{\Gamma(2\beta)}{\Gamma(\beta)^2}
+                 P_{\beta-1}\left(\frac{r+r^{-1}}2\right)\right].
+                                                                    \tag{139}
+$$
+这里实部中的超几何函数取普通 $0<X<1$ 的值。事实上，$k_\beta(X)$ 在 $X=1$ 的对数系数是
+$$
+ -\frac{\Gamma(2\beta)}{\Gamma(\beta)^2}
+                X^\beta {}_2F_1(\beta,\beta;1;1-X)
+ =-\frac{\Gamma(2\beta)}{\Gamma(\beta)^2}P_{\beta-1}(2/X-1).
+$$
+首常数由 Euler 积分在对数区间得到，其余系数由超几何方程在重复指标零处的解析解给出。最后一个等号用 Pfaff 变换得到，$P_\nu$ 是在一处取一的 Legendre 函数。因为 $1-X=(1-r)^2/(1+r)^2$，从上方越过一令对数减去 $2\pi i$，即得 (139)。因此正切口的实部正好等于 $F_\eta^{\rm E}$ 对应的普通单块首幂函数，切口项精确消去。
+
+在大圆上只须保留增长至少为 $r^2$ 的项。Legendre 方程的无穷远展开给
+$$
+ P_{\beta-1}((r+r^{-1})/2)
+   =\frac{\Gamma(\beta-1/2)}{\sqrt\pi\Gamma(\beta)}\,
+            r^{\beta-1}\sum_{k\ge0}g_k(\beta)r^{-2k}
+              +\text{另一指标及截断余项},
+$$
+只用到 $0\le k\le(\ell-2)/2$。具体地，首系数由
+$\int_0^\pi (((r+r^{-1})+(r-r^{-1})\cos u)/2)^{\beta-1}du/\pi$
+给出，$\beta>1/2$。写 $r=e^s$ 后方程为
+$P''+\coth(s)P'=\beta(\beta-1)P$，代入即给 $g_k$。另一指标为 $r^{-\beta}$，与所需项不重合。即使后面出现对数，在乘 $r^{-\theta}\sqrt{1-r^2}$ 后也至多为 $O(1)$，因为 $h>1$。上述展开在上半大圆可由无穷远正则奇点的幂与对数级数延拓，下半用共轭，保留部分的幂均为偶整数。在上半圆 $\sqrt{1-r^2}=-ir\sqrt{1-r^{-2}}$，故 (139) 给出的 $r^j$ 系数除去 $\eta^\theta$ 正是 $V_{h,\ell}p_k(\beta)$，$\ell<j$ 时为零。这证明第一式。第二式将 (137) 再用一次，所乘的两个 $\sqrt{1-z}$ 变成 $1-z$。该处换序已由 (137) 下方的绝对上盖保证。
+
+在 $k=0$ 时 $p_k=g_k-g_{k-1}=1$。对 $1\le k\le(\ell-2)/2$ 有
+$$
+                       p_k>0,\qquad g_k-g_{k-1}<0 .                \tag{140}
+$$
+确实，$(1-\beta)_i/(3/2-\beta)_i$ 在 $0\le i\le k$ 是严格递增的正数。若将它们都换成终值，则 $p_k$ 变为零，因 $\sqrt{1-z}(1-z)^{-1/2}=1$。换值前所有 $i<k$ 的项均带负系数，故原和严格为正。另一方面
+$$
+    \frac{g_k}{g_{k-1}}=
+       \frac{(k-1/2)(\beta-k)}{k(\beta-k-1/2)}<1,
+          \qquad 2k-\beta=-j-\theta<0.
+$$
+
+### 最小扭度与统一间隙
+
+由 (138) 第二式及 (140)，只保留自旋 $j$ 的正项即得上盖。结合 $I_j\ge c_j\eta^d$，自旋 $j$ 必出现，且 $\tau_j\le2d$，因为固定 $j$ 时扭度小于三的家族有限。对任一 $\ell>j$ 的可见家族若 $2\theta<\tau_j$，单这一项的负贡献就会使 $I_j<0$，矛盾。所以 $\tau_j$ 非减。由 (138) 第一式的全正性及绝对收敛，
+$$
+                     C_j(\eta)\asymp_j\eta^{\tau_j/2}.
+$$
+再由 (136) 的 $C_j^2\le C_{j-2} C_{j+2}$ 得 (133) 的凹性。由于 (134) 后的排除证明，$\tau_4>1$。与自旋零、二的低能离散性合用，即得所称统一间隙。特别地，由 (132) 的首幂公式，
+$$
+                 B(t)=\tfrac38 B_2 k_{5/2}(t/(1+t)).
+$$
+故 (122) 中
+$$
+       A=2^{-d}\sigma\frac{\sin(\pi\sigma)}{\pi}
+        \frac{3 B_2}{8}
+       \frac{\Gamma(5)\Gamma(5/2-d)\Gamma(d)^2}
+            {\Gamma(5/2)^2\Gamma(5/2+d)} .                         \tag{141}
+$$
+
+### 应力给出严格上界
+
+下面排除 $\tau_j$ 在某个有限 $j$ 达到 $2d$。对 $u$ 充分小、$t$ 充分大，令 $x=4u/(1+u)^2$，$v=\tau(t)$，写
+$$
+  M_t(u)=t^{-d}u^{-d}\mathcal G(x,t/(1+t))
+       =t^{-d}u^{-d}\left(1+\sum b_{a,b}u^a v^b\right).
+$$
+由刚证的统一间隙，在 (117) 中除去所有 $b=1/2$ 的项后，余下的 $b$ 至少是 $1/2+\delta$，其中 $0<\delta<1/2$。交叉及 (119) 给
+$$
+ M_t(u)=4^d(1-u)^{-2d}\left[
+        1+\tfrac38 B_2 (1+t)^{-1/2} k_{5/2}(1-x)\right]
+                 +O(t^{-1/2-\delta}u^{-d}).                        \tag{142}
+$$
+确实，第二变量是 $1/(1+t)$，提出其径向幂 $1/2+\delta$ 后，将余下的第二径向变量固定为一枚小正常数。第一变量是 $1-x$，(119) 再付 $O(u^{-d})$。保留项中以 $(1+t)^{-1/2}$ 代替 $2\rho(1/(1+t))^{1/2}$ 的相对误差为 $O(t^{-1})$。以上估计在 $|u'-u|\le u/4$ 内保持，因 $1-(1-x')_*\asymp u$，因此对 $u\partial_u$ 的任意固定阶导数成立。由 (139) 的对数系数计算，
+$$
+ k_{5/2}(1-x)=\frac{\Gamma(5)}{\Gamma(5/2)^2}
+                   (-\log u+C_*'+O(u|\log u|)).
+$$
+
+取足够小的 $\gamma>0$，使 $\gamma d<\min(\delta,d-1/2)$。再取固定正整数 $N$ 使 $(N+1)\gamma>1/2$。定义
+$$
+                P(z)=z\prod_{i=1}^N(z-i)^2 .
+$$
+先用 $P(u\partial_u)$ 作用在 (142) 上，再置 $u=t^{-\gamma}$。常数及直至 $u^N$ 的整次幂均被消去，$P'(0)=(N!)^2$。于是
+$$
+    P(u\partial_u)M_t(u)
+      =-4^d\,\tfrac38 B_2\frac{\Gamma(5)}{\Gamma(5/2)^2}
+               (N!)^2 t^{-1/2}+o(t^{-1/2}).                        \tag{143}
+$$
+右侧首系数严格负。
+
+若自旋充分大时没有 $\tau<2d$ 的原初态，则 (117) 中 $a<d$ 的项只能来自有限多族，且只能是每一族的最小 $a$。在 $M_t$ 的正幂和中，作用 $P$ 后 $a\ge d$ 的所有项非负。真空及 $a<d$ 的项总绝对值至多 $O(t^{-d}u^{-d}(1+\log t))$，因为由 (132) 的单侧首幂公式，每个固定族的剩余级数只是常数乘 $k_{a+\ell}(t/(1+t))=O(1+\log t)$。此上盖是 $o(t^{-1/2})$，与 (143) 矛盾。这就证明存在任意高自旋具有 $\tau<2d$，单调性再给每一枚的严格上界。
+
+## 首扭度离 $2d$ 的定量下界
+
+在上节的相同前提下，有与偶数 $j\ge2$ 无关的 $c>0$ 满足
+$$
+                           2d-\tau_j\ge c/j.                      \tag{144}
+$$
+证明使用整个扭度小于三的原初谱，允许同一自旋有多个低扭度家族。只使用有号平均时需要防止小自旋的贡献淹没所需幂，因此最后一步采用次数随尺度缓慢增大的多项式。
+
+### 三个带权量
+
+仍写 $\theta=(h-\ell)/2,\ \beta=(h+\ell)/2$，置
+$$
+ \begin{aligned}
+ z&=\theta-d,\qquad q=2\beta-1=h+\ell-1,\\
+ \mu_{h,\ell}&=B_{h,\ell}\frac{(1/2)_\ell}{\ell!}
+                                 \frac{\Gamma(2\beta)}{\Gamma(\beta)^2},
+ &\gamma_T&=\tfrac38 B_2\frac{\Gamma(5)}{\Gamma(5/2)^2}>0,\\
+ L_i(s)&=\sum_{h-\ell<3}\mu_{h,\ell}\,z^i e^{-q s}\quad(i=0,1,2),
+ &A_b&=\frac{\Gamma(b)}{2^{b-1}\Gamma(b/2)^2}\quad(b>0).
+ \end{aligned}
+$$
+真空不计。令 $C_T'$ 是 $k_{5/2}(1-x)\Gamma(5/2)^2/\Gamma(5)+\log x$ 在 $x\downarrow0$ 的极限。则有 $0<\epsilon<p-1$ 使
+$$
+ \begin{aligned}
+  L_0(s)&=A_p s^{-p}+\gamma_T C_T' A_{p-1}s^{1-p}
+                                      +O(s^{1-p+\epsilon}),\\
+  L_1(s)&=-\gamma_T A_{p-1}s^{1-p}+O(s^{1-p+\epsilon}),\\
+  0\le L_2(s)&\lesssim s^{1-p+\epsilon}.
+ \end{aligned}                                                     \tag{145}
+$$
+
+为证明，先令
+$$
+ W_i(t)= t^{-d}\sum_{h-\ell<3} B_{h,\ell}\frac{(1/2)_\ell}{\ell!}
+                   k_\beta(t/(1+t))\,z^i .
+$$
+有某个 $\epsilon'>0$ 使
+$$
+    (W_0,W_1,W_2)
+       =(1,0,0)+\gamma_T t^{-1/2}(C_T',-1,0)
+                                      +O(t^{-1/2-\epsilon'}).
+                                                                    \tag{146}
+$$
+
+具体地，在 (142) 取更小的 $\gamma>0$，满足
+$\gamma(d+1)<\min(\delta,d-1/2)$，再取整数 $N$ 使 $N\gamma>1/2$。置
+$$
+       Q(z)=\prod_{j=1}^N(1-z/j)^2,\qquad D=u\partial_u,\qquad
+       u=t^{-\gamma}.
+$$
+如同 (143)，对 $M_t/4^d$ 先作用 $D^i Q(D)$，再取该 $u$。对 $i=0,1,2$ 依次得到
+$$
+  (1,0,0)+\gamma_T t^{-1/2}
+       (C_T'-\log(4u)-Q'(0),-1,0)+O(t^{-1/2-\gamma}\log t).
+                                                                    \tag{147}
+$$
+左边的正幂和中，真空对这三项费用均为 $O(t^{-d}u^{-d})$。在 $i=2$ 的和中每项非负。故 $a\ge3/2$ 的项对其余两和的代价也至多为 $O(t^{-1/2-\gamma}\log t)$，因为此时 $a-d$ 有固定正下界。在 $a<3/2$ 的部分，(132) 的单侧首幂公式恰将三个和化为 $W_i$ 中各项再乘
+$$
+                           F(z)=(4u)^z Q(z).
+$$
+此时 $-\sigma\le z<1-\sigma$，$Q(z)$ 有严格正下界，所以
+$$
+        W_2(t)\lesssim t^{(1-\sigma)\gamma}
+                  t^{-1/2-\gamma}\log t=t^{-1/2-\sigma\gamma}\log t.
+$$
+由 Taylor 公式，$|F(z)-1|\lesssim(1+F(z))|z|\log t$，且
+$|F(z)-1-zF'(0)|\lesssim(1+F(z))z^2\log^2 t$。于是 (147) 第一矩去掉 $F$ 后仍有 (146) 的一阶等价式及严格幂余项。第零矩去掉它只须再减去 $(\log(4u)+Q'(0))W_1(t)$，这恰消去 (147) 中的对数和 $Q'(0)$。这证明了 (146)。
+
+### Euler 积分的一次移位
+
+在这里主计数幂是 $p>1$，因此 (68) 中 $1/\beta$ 级的单项误差不足以保留 (146) 的第二项。令 $s=(1+t)^{-1/2}$，记 $K=2K_0$ 与 (68) 相同。有一致比较
+$$
+ \left|
+ \frac{\Gamma(\beta)^2}{\Gamma(2\beta)}k_\beta(1-s^2)
+        - K((2\beta-1)s)
+ \right|\lesssim \beta^{-2}
+                    \qquad(\beta\ge1,\ 0<s<1/2).                  \tag{148}
+$$
+对于 $1/2<\beta<1$ 的有限多项，左端一致有界。
+
+按 (67) 的换元，第一项是
+$$
+ (1-s^2)^\beta\int_0^\infty
+     (1+y/\beta)^{-\beta}(1+y'/\beta)^{-\beta}\frac{dy}y,
+                  \qquad y'=\frac{\beta^2s^2}{y}.
+$$
+将被积式连同前因子换成
+$$
+             e^{-y-y'}\left(1+\frac{(y-y')^2}{2\beta}\right)
+$$
+只造成 $O(\beta^{-2})$ 的积分误差。具体地，在 $y,y'\le\beta$ 时分别展开两个幂，单因子换成 $e^{-y}(1+y^2/(2\beta))$ 后误差至多 $C\beta^{-2}(y^3+y^4)e^{-c y}$。前因子以 $1-\beta s^2$ 代替，余下至多 $C(\beta s^2)^2$，其中 $\beta s^2=yy'/\beta$。故所有误差在 $C\beta^{-2}$ 外只乘 $y,y'$ 的无常数多项式与 $e^{-c(y+y')}$，积分一致有界。任一变量大于 $\beta$ 时，原积分由 $\int_1^\infty(1+u)^{-\beta}du/u$ 控制，其余用指数尾。在 $dy/y$ 下对 $(y-y')e^{-y-y'}$ 作对数微分，得
+$$
+    \int_0^\infty (y-y')^2e^{-y-y'}\frac{dy}y
+                 =\int_0^\infty (y+y')e^{-y-y'}\frac{dy}y .
+$$
+因此前式可在同阶误差下改为 $e^{-(1-1/(2\beta))(y+y')}$ 的积分，即 (148)。对固定的小 $\beta>1/2$，用 (68) 的零阶比较和 $K(cs)-K(s)=O_c(1)$ 即可。
+
+由 (146) 的零阶矩及 Euler 积分在 $1<y/(\beta s)<2$ 的下盖，$\sum_{q\le T}\mu_{h,\ell}\lesssim T^p$。因 $p<2$，故 (148) 的误差按三种权均绝对可和。由 $t=s^{-2}-1$，得到
+$$
+ \sum_{h-\ell<3}\mu_{h,\ell}(1,z,z^2) K(qs)
+  =s^{-p}(1,0,0)+\gamma_T s^{1-p}(C_T',-1,0)
+                                      +O(s^{1-p+\epsilon''})
+$$
+对某个 $0<\epsilon''<p-1$ 成立。按 (69)–(70) 的 Abel 反演，幂 $s^{-b}$ 的导数系数为 $b\operatorname{Beta}((b+1)/2,1/2)/(2\pi)=A_b$。反演对有号第一矩也有效，因为 $z$ 一致有界，同一粗计数保证绝对可积。最后对 $v=\log(1/s)$ 使用该处的高阶差商，步长取 $e^{-\epsilon''v/2}$，余项的一阶差商至多 $O(e^{(p-1-\epsilon''/2)v})$。全部固定阶导数有 $O_k(e^{pv})$ 的上盖，故仍能保留严格增益。这证明 (145)。
+
+### 低自旋的指数压低
+
+取 $N=\lfloor a\log L\rfloor$，其中 $a>0$ 固定够小，$a\log 8<\epsilon/2$。置
+$$
+ B_N(x)=e^{-Nx}(1-e^{-x})^N,\qquad
+             J_b(N)=\int_0^\infty B_N(x)x^{b-1}\,dx.
+$$
+对于 $b>0$ 固定，有 $J_b(N)\asymp_b4^{-N}N^{-1/2}$。这是因为 $e^{-x}(1-e^{-x})$ 在 $\log2$ 处有唯一非退化最大值 $1/4$，两端直接用零点幂和无穷远指数界。将 $B_N$ 作二项式展开，在 $s=(N+k)/L$ 逐项用 (145)，得
+$$
+ \begin{aligned}
+ \sum\mu_{h,\ell} B_N(q/L)
+    &\sim \frac{A_p}{\Gamma(p)}L^p J_p(N),\\
+ \sum\mu_{h,\ell} z B_N(q/L)
+    &\sim -\gamma_T\frac{A_{p-1}}{\Gamma(p-1)}
+                              L^{p-1}J_{p-1}(N).
+ \end{aligned}                                                     \tag{149}
+$$
+两式求和都限于 $h-\ell<3$。为核对误差，主幂 $s^{-b}$ 的二项和恰为 $L^bJ_b(N)/\Gamma(b)$，其余绝对误差至多 $O(2^N L^{b-\epsilon})$。由 $a$ 的选择它是严格小阶。
+
+取固定 $\delta_1>0$ 足够小。在 $\ell<\delta_1 L$ 时 $q\le2\ell+2$，故 $B_N(q/L)\le(3\delta_1)^N$。用粗计数，第二式中这部分的费用至多 $C L^p(3\delta_1)^N$。选 $a\log(1/(12\delta_1))>2$，相对于第二式主项便是小阶。现在给定大偶数 $j$，令 $L=j/\delta_1$。由 (133)，对 $\ell\ge j$ 有 $z\ge \tau_j/2-d$。将 (149) 第二式的余下部分与第一式比较，就得到 $d-\tau_j/2\gtrsim L^{-1}$。有限多个小 $j$ 用 (133) 的严格性吸收，完成 (144)。
+
+## 逐个大自旋的系数和位移
+
+(144) 的下界还可以指定常数。以下仅对同一自旋的不同扭度加权，不需要再对自旋区间平均。记
+$$
+ \tau_\infty=\lim_{j\to\infty,\ j\ {\rm even}}\tau_j,\qquad
+               1<\tau_\infty\le p=2d
+$$
+由 (133) 成立。取任意固定 $1<T<\tau_\infty$，令 $\mathcal A_T$ 为所有扭度 $\tau\le T$ 的可见非真空原初态家族。这个集合有限，且没有自旋零。对其中一族置
+$$
+ \begin{aligned}
+ \beta&=(h+\ell)/2,\qquad
+  \gamma_{h,\ell}= B_{h,\ell}\frac{(1/2)_\ell}{\ell!}
+                         \frac{\Gamma(2\beta)}{\Gamma(\beta)^2},\\
+ \alpha_{h,\ell}&=\gamma_{h,\ell}
+                       \frac{\Gamma(d)^2}{\Gamma(d-\tau/2)^2},\qquad
+  c(\beta)=\lim_{x\downarrow0}\left[
+                \frac{\Gamma(\beta)^2}{\Gamma(2\beta)} k_\beta(1-x)
+                                 +\log x\right].
+ \end{aligned}
+$$
+对偶数 $j$ 记
+$$
+ X_i(j)=\sum_{h-j<3}4^j B_{h,j}\frac{(1/2)_j}{j!}
+                \left(\frac{h-j}2-d\right)^i,
+ \qquad X_{\rm G}(j)=\frac{2\cdot4^j(d)_j^2}{j!(p+j-1)_j}.
+$$
+
+**命题。** 有某个 $\epsilon>0$，使当偶数 $j\to\infty$ 时
+$$
+ \boxed{\begin{aligned}
+ \frac{X_0(j)}{X_{\rm G}(j)}
+      &=1+\sum_{\mathcal A_T}
+         \alpha_{h,\ell}\,(c(\beta)+\log4) j^{-\tau}
+                                   +O(j^{-T-\epsilon}),\\
+ \frac{X_1(j)}{X_{\rm G}(j)}
+      &=-\sum_{\mathcal A_T}\alpha_{h,\ell} j^{-\tau}
+                                   +O(j^{-T-\epsilon}),\\
+ 0\le\frac{X_2(j)}{X_{\rm G}(j)}
+      &\lesssim j^{-T-\epsilon}.
+ \end{aligned}}                                                    \tag{150}
+$$
+特别有
+$$
+        \liminf_{j\to\infty} j(2d-\tau_j)
+               \ge 2\gamma_T\frac{\Gamma(d)^2}{\Gamma(d-1/2)^2}>0.
+                                                                    \tag{151}
+$$
+这里 $\gamma_T$ 沿用 (145) 的应力常数。取每个 $j$ 上的最小值与加权平均比较即可得 (151)。左边不预设低扭度层单重。关于一般的扭度聚点结论参见 [《Twist accumulation in conformal field theory》](https://arxiv.org/abs/2212.04893)。下面推导的是此处系数归一化和谱前提下的逐自旋矩估计。
+
+### 在一个方向消去全部后裔
+
+先固定 (117) 的第二幂 $b$，令 $B_N(b)=b_{N+b,b}$，不存在时为零。只用偶数 $N$。记
+$$
+    u_k(\lambda)=g_k(\lambda)-g_{k-1}(\lambda),\qquad k\ge0
+$$
+其中 $g_k$ 见 (138) 前。对偶数 $j\ge2$ 有
+$$
+ \begin{aligned}
+ P_j(b)&=\sum_{0\le k\le j/2}u_k(j+b)B_{j-2k}(b)\ge0,\\
+ P_j(b)&=4^{j+2b} B_{j+2b,j}\frac{(1/2)_j}{j!}
+                                          \qquad(1/2\le b<3/2).
+ \end{aligned}                                                      \tag{152}
+$$
+本节 $P_j(b)$ 暂指此截断和。
+
+为核对第一式，使用平面内的两套一维共形生成元。两套权为能量加、减面内旋转权再各除以二。具体可用 $(P_1\pm iP_2)/2$ 作升算子，取各自的伴随作降算子，二者的对易子为对应权的两倍，异套之间对易。按能级逐层取降算子核及升算子像，得到两套正能量最低权表示的正交分解。若只拆第一套，可以固定第二权 $b$，因第一升降保持它。对称放置的两个面内磁点在每一枚第一最低权 $a_0$ 上给出非负首权，其同一串的后裔配对乘数由
+$$
+          4^{-a_0}k_{a_0}(X(r))
+          =r^{a_0}{}_2F_1(a_0,1/2;a_0+1/2;r^2)
+$$
+给出。这也可直接将第一套 Casimir 作用在面内两点的一个复坐标上，所得是 $X^2((1-X)\partial_X^2-\partial_X)$，方式与 (132) 相同。首权非负来自近远两端同一反足点读数的投影范数，角相位由两权之差单独给出。这里只取去真空偶态，故任何出现的 $a_0\ge1/2$。每个固定的两权之和对应有限维能层，所需系数比较是有限的。于是对固定 $b$，列 $B_N(b)$ 是这些非负首权沿上述级数展开后的系数，整体再除以 $r^b$。
+
+令 $\lambda=j+b$。第一最低权为 $\lambda$ 的系数由 $k_{1-\lambda}(X)dX/X^2$ 的留数读出。确实，对首幂 $a_0<\lambda$ 的一维块，两特征值不同，用
+$$
+ \partial_X\big((1-X)(f'g-fg')\big)
+   = (a_0(a_0-1)-\lambda(\lambda-1))\,fg/X^2
+$$
+取留数即得零。$a_0=\lambda$ 时，首幂给留数一。只须将第二解展开到 $\lambda-a_0$ 阶，这小于可能出现的共振阶 $2\lambda-1$。换到 $r$ 后 $dX/X^2=(1-r^2)dr/(4r^2)$，所以完整系数反演的乘数正是 $u_k(\lambda)$，需取所有满足 $j+b-2k\ge1/2$ 的 $k$。在所需范围内
+$$
+ u_0(\lambda)=1,\qquad
+ u_k(\lambda)=-g_k(\lambda)
+             \frac{\lambda-2k}{(2k-1)(\lambda-k)}<0
+                                  \qquad(k\ge1).
+$$
+截到 $k\le j/2$ 只会删掉非正项，故仍非负。这证明 (152) 第一式。若 $b<3/2$，不可能有 $a-b$ 为负偶数，截断不删任何项。由 (132) 的单侧首幂公式读出第二式。
+
+### 收敛圆上的普通系数
+
+取 $T<\widetilde T<\tau_\infty$，使 $(T,\widetilde T]$ 内无原初扭度，并取 $\widetilde T<p$。令 $Q(z)=\prod_{n=1}^M(1-z/n)^2$，其中 $M$ 稍后固定。对偶数 $N\ge0$ 及 $i=0,1,2,4$ 记
+$$
+ \begin{aligned}
+ S_N^{(i)}(\eta)&=4^{-p}\sum_b (b-d)^i Q(b-d)\eta^{b-d} B_N(b),\\
+ H_N^v&=\frac{\Gamma(N+p-v)}{\Gamma(p-v)\Gamma(N+1)} .
+ \end{aligned}
+$$
+对小的 $0<\eta<1$ 有
+$$
+ \begin{aligned}
+ S_N^{(i)}={}&2\mathbf1_{i=0} H_N^0+E_N^{(i)}\\
+   &+\sum_{\mathcal A_T}2^{1-\tau}\gamma_{h,\ell}H_N^\tau
+      \left[(c(\beta)-\log(4\eta)-Q'(0))\mathbf1_{i=0}
+                                  -\mathbf1_{i=1}\right],\\
+ |E_N^{(i)}|&+(N+1)|E_{N+2}^{(i)}-E_N^{(i)}|\\
+  &\lesssim (N+1)^{p-1}\eta^{M+1}(1+|\log\eta|)
+                    +(N+1)^{p-1-\widetilde T}\eta^{-d}.
+ \end{aligned}                                                      \tag{153}
+$$
+
+具体地，$S_N^{(i)}$ 是对 $(F_\eta-1)/(4^p\eta^d)$ 的 $r^N$ 系数用 $(\eta\partial_\eta)^iQ(\eta\partial_\eta)$。先减去 Wick 的同一函数
+$$
+ (1-r)^{-p}(1-\eta/r)^{-p}+(1+r)^{-p}(1+\eta/r)^{-p}.
+$$
+其偶数阶系数为 $2\sum_{n\ge0} H_{N+n}^0 H_n^0\eta^n$，微分后只余 (153) 第一项及 $n>M$ 的尾，其差分由 $H_{j+1}^0/H_j^0=(j+p)/(j+1)$ 给出。
+
+对差项的 $r^N$ 系数，$N\ge2$ 时可如 (137) 沿切口积分，这次不乘根号，取正射线上方的虚部乘 $2r^{-N-1}/\pi$。这是因为从 (135) 减去真空奇性以后，近一处的奇性最多为 $(r-1)^{1-p}$，可积。具体地，(135) 右端在除以 $4^p\eta^d$ 后的前因子为 $(1-r)^{-p}(1-\eta/r)^{-p}$。靠近一时，交叉展开中第一侧最小幂为 $\tau/2$ 的每个保留族在该前因子外给
+$$
+ B_{h,\ell}\frac{(1/2)_\ell}{\ell!}
+          \left(\frac{1-r}{1+r}\right)^\tau
+                      k_\beta(1-X(\eta/r)).
+$$
+这是在上侧取相位 $e^{-i\pi\tau}$。其余部分为 $O((r-1)^{\widetilde T}\eta^{-d})$，由 (119) 提出第一变量的径向幂得到，因本族更高的第一侧幂至少提高一。对保留项可将 $1+r,\eta/r$ 换成 $2,\eta$，只多同阶误差。导数所需的一致性可在 $|\eta'-\eta|<c\eta$ 内用 (119) 及 Cauchy 估计得到。具体地 $1-|U(\eta'/r)|\asymp\sqrt{\eta/r}$，而保留的 $k_\beta(1-X(\eta'/r))$ 只有对数增长。在远离一的射线上，(135) 及同样的模长估计给整体 $O(\eta^{-d})$ 上盖。
+
+每个留下的 $(1-r)^{\tau-p}$ 的正射线积分为 $2H_N^\tau$，由 $0<p-\tau<1$ 及 Beta 积分得到。从 $N$ 改到 $N+2$ 时积分多一个 $r^{-2}-1$，在近一处多得一幂。故上述误差给 (153) 最后一项及相应差分。最后用
+$$
+ (1-\eta)^{-p} k_\beta(1-X(\eta))
+   =\frac{\Gamma(2\beta)}{\Gamma(\beta)^2}
+       \left[c(\beta)-\log(4\eta)+
+              \sum_{n\ge1}(a_n+b_n\log\eta)\eta^n\right],
+$$
+这是 (139) 中的收敛对数展开。$Q$ 把前 $M$ 个正阶连同对数一起消去，故给 (153) 所列系数与余项。$N=0$ 时整个量有 $O(\eta^{-d})$ 上盖，可直接计入余项。
+
+### 反演对幂的作用
+
+暂将反演中的第二幂固定为 $d$，令
+$$
+                  \mathcal I_j f=\sum_{k=0}^{j/2}
+                        u_k(j+d) f_{j-2k}.
+$$
+有三条估计：
+$$
+ \begin{aligned}
+ |\mathcal I_j f|&\lesssim j^{r-1/2}
+    &&\text{若 }r>-1,\quad
+       |f_N|+(N+1)|f_{N+2}-f_N|\le(N+1)^r,\\
+ 2\mathcal I_j H^0&=X_{\rm G}(j)
+       \sim \frac{2^{3-p}\sqrt\pi}{\Gamma(d)^2}j^{p-3/2},\\
+ \mathcal I_j H^v
+     &=\frac{2^{2-p+v}\sqrt\pi}{\Gamma(d-v/2)^2}
+          j^{p-v-3/2}\big(1+O(j^{-(p-v)})\big)
+    && (1\le v<p).
+ \end{aligned}                                                     \tag{154}
+$$
+第二式的等价式有相对 $O(1/j)$ 误差。
+
+证明时用 (152) 的显式 $u_k$ 及 $g_k$ 的乘积式。对 $1\le k\le j/2$ 一致有
+$$
+ \begin{aligned}
+ g_k(j+d)&=\frac{1+O(1/k)}{\sqrt{\pi k(1-k/j)}},\\
+ u_k(j+d)&=-\frac{1-2k/j}{2\sqrt\pi\, k^{3/2}(1-k/j)^{3/2}}
+                                                +O(k^{-5/2}),\\
+ \sup_{b\ge1/2}|\partial_b u_k(j+b)|&\lesssim k^{-1/2}j^{-2}.
+ \end{aligned}                                                     \tag{155}
+$$
+前两式用 $\Gamma$ 比值估计。最后一式中，$g_k$ 的对数导数至多为 $Ck/j^2$，因为 $k$ 个商的分子与分母只差半个单位，各自至少为 $j/2$。再对 (152) 的因子求导即得。利用
+$$
+   \mathcal I_j f=g_{j/2}(j+d) f_j
+                 +\sum_{k=1}^{j/2}u_k(j+d)(f_{j-2k}-f_j)
+$$
+在 $k\le j/4$ 用差分，在其余部分直接用大小，因 $r>-1$ 即得 (154) 第一式。
+
+第二式可以在 $X$ 坐标直接取留数。确实
+$$
+       r^d((1-r)^{-p}+(1+r)^{-p})
+           =4^{-d}\left[(X/(1-X))^d+X^d\right].
+$$
+在 (152) 取 $\lambda=j+d$，用 $k_{1-\lambda}dX/X^2$ 作用在最后的 $X^d$ 上，所得为 $(1-j-d)_j^2/((2-2j-p)_j j!)$。对偶数 $j$ 另一项相同，由 $r\mapsto-r$ 即得。将首幂单位换回 $r$，就得所写的 $X_{\rm G}(j)$。
+
+第三式令 $r=p-v-1\in(-1,-1/2)$，$H_N^v=N^r/\Gamma(1+r)+O(N^{r-1})$ 对 $N\ge1$ 成立。在 $N=0$ 先将 $N^r$ 项置零。代入上式及 (155)，用 $x=k/j$ 的 Riemann 和，得到 $j^{r-1/2}/\Gamma(1+r)$ 的首系数
+$$
+     \frac{2}{\sqrt\pi}-\frac1{2\sqrt\pi}\int_0^{1/2}
+       \frac{(1-2x)((1-2x)^r-1)}{(x(1-x))^{3/2}}dx
+       =\frac{2\Gamma(1+r/2)}{\Gamma((1+r)/2)} .
+$$
+右式可先对 $r>0$ 分部求 Beta 积分再延至 $r>-1$。Riemann 和误差为 $O(j^{-1/2})$，因为被积式在零端为 $O(x^{-1/2})$ 且导数为 $O(x^{-3/2})$，另一端导数可积。$u_k$ 的 $O(k^{-5/2})$ 误差乘上述幂差后总计为 $O(j^{r-1})$。$H_N^v$ 的误差在 $k\le j/4$ 总计 $O(j^{r-1})$，在 $k>j/4$ 总计 $O(j^{-3/2})$，后者也吸收 $N=0$ 的处置。用倍角公式即得 (154)。
+
+### 用非负性撤去第二侧的权
+
+设
+$$
+ \begin{aligned}
+ Y_i&=4^{-p}\sum_b (b-d)^i Q(b-d)\eta^{b-d}P_j(b),\\
+ E_j^*&=\eta^{M+1}(1+|\log\eta|)+j^{-\widetilde T}\eta^{-d}.
+ \end{aligned}
+$$
+$P_j(b)$ 是 (152) 中的真实截断和。则对 $i=0,1,2$，
+$$
+ \left|Y_i-\mathcal I_j S^{(i)}\right|
+   \lesssim j^{p-3/2}
+           \left[j^{-3/2}(1+|\log\eta|)+j^{-1/2}E_j^*\right].
+                                                                    \tag{156}
+$$
+事实上，由 (155) 最后一式，固定 $k\ge1$ 的费用为 $C k^{-1/2}j^{-2}$ 乘 $N=j-2k$ 处的绝对 $(i+1)$ 阶和。二、三阶绝对和均由 $S_N^{(2)}+S_N^{(4)}$ 上盖。一次绝对和可用 $j^{-1/2}S_N^{(0)}+j^{1/2}S_N^{(2)}$。再用 (153)，以及对任意 $r>-1$ 有
+$\sum_{k=1}^{j/2} k^{-1/2}(1+j-2k)^r\lesssim_r j^{r+1/2}$，
+就得 (156)。
+
+现在取 $\eta=j^{-a}$，其中 $a>0$ 充分小使 $\widetilde T-3a/2>T$，再将 $M$ 取大到 $(M+1)a>\widetilde T$。用 (154) 作用于 (153)，并结合 (156)，有
+$$
+ \frac{(Y_0,Y_1,Y_2)}{X_{\rm G}(j)}
+  =(1,0,0)+
+   \sum_{\mathcal A_T}\alpha_{h,\ell} j^{-\tau}
+          (c(\beta)-\log(4\eta)-Q'(0),-1,0)+O(E_j^*).
+$$
+这里 $\widetilde T<p<3/2$ 保证 (154) 中误差及 (156) 第一项均可吸收。
+
+由 (152)，$b\ge3/2$ 的项在 $Y_0,Y_1$ 中至多花费常数乘 $Y_2$。余下 $b<3/2$ 的部分恰是 $X_i(j)$ 的各项再乘 $(16\eta)^z Q(z)$。在 $-\sigma\le z<1-\sigma$ 上这个权至少是常数乘 $\eta^{1-\sigma}$。故 $X_2/X_{\rm G}=O(\eta^{-(1-\sigma)}E_j^*)$。如 (147) 后所用的 Taylor 估计，第一矩可直接撤去该权，零阶矩则再减 $[\log(16\eta)+Q'(0)]X_1$，其余费用至多为 $C X_{\rm G}\eta^{-(1-\sigma)} E_j^*(1+|\log\eta|)^2$。因 $1-\sigma+d=3/2$，这给相对 $O(j^{-T-\epsilon})$ 的误差，证明 (150)。
