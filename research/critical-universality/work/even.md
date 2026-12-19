@@ -2,7 +2,7 @@
 
 ## 结论
 
-固定最近邻端的[归一共形极限][nn]，在本文内部改成二点核 $|x-y|^{-2d}$，$\frac12<d<\frac34$。将非真空、翻号偶、立方不变的球面本征态中能量至多三者取一组实正交归一基 $v$，能量记 $E_v$。它们是[标量初级态][scalar]。令 $c_v$ 由
+取三维临界最近邻零场 Ising 模型的共形极限。本文以[《Construction of the three-dimensional Ising conformal field theory》第二版][nn]的连续场性质为前提，改用二点核 $|x-y|^{-2d}$，$\frac12<d<\frac34$。将非真空、翻号偶、立方不变的球面本征态中能量至多三者取一组实正交归一基 $v$，能量记 $E_v$。它们是标量初级态。令 $c_v$ 由
 
 $$
    \langle v(\infty)X(x)X(y)\rangle=c_v|x-y|^{E_v-2d}
@@ -16,7 +16,7 @@ $$
  \tag{1}
 $$
 
-再采用单位平移荷应力的球面代表和[二、三点规范][ward]，可得
+再采用单位平移荷应力的球面代表和下述二、三点规范，可得
 
 $$
  \sum_v\frac{E_v(E_v+2)^2}{60(E_v+1)}\,|c_v|^2
@@ -25,9 +25,9 @@ $$
  \tag{2}
 $$
 
-式 (2) 可直接去掉应力项，无须 Ising III 的输入。两式都是下面多参数不等式的弱化。利用不同的球谐阶、径向频率、同一标量的全部平移后裔可以进一步压低上界。结论同样适用于有下述球面结构的其它铁磁 Ising 共形切线。**没有假定所有有限程模型均已取得这样的切线。**
+式 (2) 可直接去掉应力项，无须应力构造。两式都是下面多参数不等式的弱化。利用不同的球谐阶、径向频率、同一标量的全部平移后裔可以进一步压低上界。结论同样适用于有下述球面结构的其它铁磁 Ising 共形切线。**没有假定所有有限程模型均已取得这样的切线。**
 
-问题中的局部稳定性路线希望上面的基只有一元。旧[热秩一][rank]与[热臂][thermal]等候选输入给最低层单重且能量 $2d<h<2$，同时给出严格但大小未定的后续间隙。式 (1)–(2) 在不用热秩一的情形也成立。它们限制的是配对权重，单凭该上界不排除 $c_v$ 很小或为零的第二层。
+需要判定的是上述基是否只有一元。式 (1)–(2) 限制的是配对权重，单凭该上界不排除 $c_v$ 很小或为零的第二层。
 
 ## 球面与有号场
 
@@ -38,7 +38,9 @@ $$
  V_Y=SM_Y-\mathbf E[SM_Y].
 $$
 
-采用的球面结构见 [Markov 性][sphere]、[紧性与有界化][compact]、[低谱][spectrum]、[初级态二点公式][primary]与[旧径向稿][radial]。只用分离的磁相关、球面内外条件独立和自伴径向传递 $T_t=e^{-tD}$。原点磁点以同心小球上的光滑概率窗逼近，球面投影的内积由另一端球反演后的磁二点给出，故强收敛到能量 $d$ 的单位向量 $S$，以正时间有界化知 $S$ 有界。磁迹用径向趋于单位球面的薄层逼近。二点的角奇性 $|n-n'|^{-2d}$ 可积，故有二次极限，各固定阶的 Wick 上盖也能传递。特别 $V_Y$ 二次可积。记 $\Pi_\lambda$ 为能量 $\lambda$ 的正交投影。由[偶间隙][gap]，$V_Y$ 的能量至少 $2d$。
+采用[共形场构造][nn]第 35、36 节的球面结构。具体假设为分离的磁相关、球面内外条件独立和自伴径向传递 $T_t=e^{-tD}$。任意正时间的传递为紧算子，且从二次空间有界地映到上确界范数空间。原点磁点以同心小球上的光滑概率窗逼近，球面投影的内积由另一端球反演后的磁二点给出，故强收敛到能量 $d$ 的单位向量 $S$，以正时间有界化知 $S$ 有界。磁迹用径向趋于单位球面的薄层逼近。二点的角奇性 $|n-n'|^{-2d}$ 可积，故有二次极限，各固定阶的 Wick 上盖也能传递。特别 $V_Y$ 二次可积。记 $\Pi_\lambda$ 为能量 $\lambda$ 的正交投影。由引理 35.3，$V_Y$ 的能量至少 $2d$。
+
+核对上述低层的初级性。特殊共形生成元将这样的态降到能量不超过二的翻号偶、中心反演奇空间。由引理 35.4 和 $1+2d>2$，此空间为零，故为初级态。由第 35.4 节，旋转最高权不超过能量。一次至三次球谐中都无立方群不变向量，因而仅余旋转标量。再用中心反演偶性即得正交群标量。
 
 有限铁磁图上的实外场方向 $f$ 可任意有号。[Ding、Song、Sun 推论 1.3][dss] 给出 $\operatorname{Cov}_{sf}(\sigma_a,\sigma_b)$ 在 $s=0$ 取最大。对此实函数求二阶导，得到
 
@@ -97,7 +99,7 @@ $$
  \tag{5}
 $$
 
-末式也可在 (4) 先置 $r=1$，用 Rodrigues 分部积分和 Beta 积分直接算出。$\ell=0$ 的级数与[旧逆核稿][inverse]一致。
+末式也可在 (4) 先置 $r=1$，用 Rodrigues 分部积分和 Beta 积分直接算出。
 
 对一枚单位初级态 $v$，记 $[v(x)]$ 为球内点 $x$ 的球面投影。共形反演及两点、三点的规范给
 
@@ -135,8 +137,7 @@ $E_v\ge 2d>1$ 保证每个 $B_{\ell,n}(E_v)$ 都严格为正。
 
 ## 应力项
 
-这一节另采用应力的径向初级态和分离点规范。用三维对称无迹矩阵 $A$ 表极化，$\langle T_A,T_B\rangle=C_T A:B$，令 $c_T=-3d/(8\pi)$。对应局部 Lean 的规范位于
-$QFTModel/\mathrm{Ising3D}/\mathrm{QuantumFieldTheory}/\mathrm{StressEnergyTensor}/\mathrm{Definition}/\mathrm{Normalization.lean}$ 的 HasMagneticThreePoint 和 HasStressTwoPoint。取 $\ell=2$，$A:A=1$，$Y(n)=\sqrt{15/2}\,A:nn^\top$，球面四次积分给 $\|Y\|_2=1$。三点公式给
+这一节采用[共形场构造][nn]引理 36.3 和推论 36.4 中的应力初级态和 Ward 恒等式。用三维对称无迹矩阵 $A$ 表极化，$\langle T_A,T_B\rangle=C_T A:B$，令 $c_T=-3d/(8\pi)$。具体地，置一枚磁点在无穷远、另一枚在 $n$，以 $c_T A:(x-n)(x-n)^\top/|x-n|^5$ 作为 $T_A(x)$ 的混合三点函数。此形状由平移、旋转、伸缩和无迹性固定。取包住 $n$ 的球，用以 $n$ 为心的伸缩场测通量，(36.10) 给出 $-4\pi (2/3)c_T=d$，确定了上述常数。取 $\ell=2$，$A:A=1$，$Y(n)=\sqrt{15/2}\,A:nn^\top$，球面四次积分给 $\|Y\|_2=1$。三点公式给
 
 $$
   |\langle T_A/\sqrt{C_T},V_Y\rangle|^2
@@ -206,16 +207,117 @@ $$
 
 要从权重推得单重性，还需要能量与三点系数间的新下界或能看到零系数层的检验。特别在重数大于一的同一能级上，所有双磁点只读一个线性泛函。不能把它对各基向量的总平方当作该层的维数。
 
-[nn]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Model/UniqueLimit.lean#L29
-[scalar]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/ScalarLevel.lean#L72
-[spectrum]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/Spectrum.lean
-[compact]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/Compact.lean
-[gap]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/EvenGap.lean
-[primary]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/PrimaryTwo.lean
-[sphere]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/BallMarkov.lean
-[radial]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/radial/space.md
-[ward]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/radial/coefficient.md
-[rank]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/rank.md
-[thermal]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261213-single-source-dynamics/work/thermal.md
-[inverse]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-c4-08-even-spectrum/selection/inverse.md
 [dss]: https://arxiv.org/pdf/2107.09243#page=2
+
+## 不要求任何三点非零的球面检验
+
+下面是独立于 (1)–(10) 的一个充要判据。它判定翻号偶、立方不变的非真空能量在 $(0,3]$ 内是否至多一重。在最近邻模型上取半径为 $s$ 的格外球内边界 $\Sigma_s$，即 $|x|\ge s$ 且有最近邻在 $|y|<s$ 的站集。真实临界自由态在这张面上的图样表记 $p_s$，两张面联合表记 $p_{s,t}$。不把面内外改成自由边界。翻号与立方群生成的有限群记为 $G$。取 $t=Bs$，$B>1$ 固定。定义
+
+$$
+ \begin{aligned}
+ K_{s,t}(a,b)
+ &=\frac1{|G|^2}\sum_{g,h\in G}
+             \frac{p_{s,t}(g a,h b)}{p_s(a)p_t(b)}-1,\\
+ A_s(B)&=\mathbf E_{\otimes}\,K_{s,t}(a,b)^2,\\
+ C_s(B)&=\mathbf E_{\otimes}\,
+     K_{s,t}(a,b)K_{s,t}(a',b)K_{s,t}(a',b')K_{s,t}(a,b').
+ \end{aligned}
+ \tag{11}
+$$
+
+下标 $\otimes$ 表四次独立抽取，$a,a'$ 服从 $p_s$，$b,b'$ 服从 $p_t$。$A_s$ 是先将两面图样各自独立随机作群变换后，联合表相对边际乘积的 $\chi^2$ 散度。$C_s$ 使用的也是相同一张表。置
+
+$$
+ R_s(B)=A_s(B)-\frac{C_s(B)}{A_s(B)}
+$$
+
+并在 $A_s=0$ 时置零。在最近邻谱中，把中心化、翻号偶、立方不变的所有能量按重数递增记为 $E_1,E_2,\dots$，不足的位置补 $+\infty$。采用[共形场构造][nn]定理 1.1、推论 14.10、引理 15.7 和第 35 节。则
+
+$$
+ \begin{aligned}
+ A(B)&=\lim_{s\to\infty}A_s(B)=\sum_j B^{-2E_j},\\
+ \lim_{s\to\infty}C_s(B)&=A(B^2),\\
+ \boxed{\quad
+ \dim {\bf1}_{(0,3]}(D)\mathcal H_c\le1
+ \quad\Longleftrightarrow\quad
+ \exists B>1,\quad
+ B^6\liminf_{s\to\infty} R_s(B)<1 .
+ \quad}
+ \end{aligned}
+ \tag{12}
+$$
+
+其中 $\mathcal H_c$ 是上述对称扇区。右边允许只试整数 $B$ 或二的幂，若成立则对充分大的 $B$ 全成立。可以把 $C_s(B)$ 换成 $A_s(B^2)$，不过单表形式在有限 $s$ 已有下文的单侧界。这个检验无需选择短键、投影方向、磁场多项式或谐波。另一项好处是**严格阈值只需在一个固定倍率达到**，无需预先估计临界幂和多重度。
+
+**有限表恒等式。** 对称平均及减一使 $K_{s,t}$ 为中心化对称扇区内从 $\Sigma_s$ 到 $\Sigma_t$ 的条件期望算子 $T_{s,t}$ 关于真实面边际的核。记奇异值为 $\tau_j$，按降序带重排列。令 $x_j=\tau_j^2$。直接展开即有 $A_s=\sum x_j$，$C_s=\sum x_j^2$ 和
+
+$$
+ \begin{aligned}
+ A_s^2-C_s
+   &=\frac12\mathbf E_\otimes
+       \big(K(a,b)K(a',b')-K(a,b')K(a',b)\big)^2,\\
+ x_2&\le R_s(B)
+      =\frac{\sum_{i\ne j}x_i x_j}{\sum_i x_i}
+           \le 2\sum_{j\ge2}x_j .
+ \end{aligned}
+ \tag{13}
+$$
+
+下界可在 $\sum_j x_j(\sum_{i\ne j}x_i)$ 中逐项用 $\sum_{i\ne j}x_i\ge x_2$。上界把除 $x_1$ 以外的和记为 $b$，用 $2x_1b+b^2\le2b(x_1+b)$ 即得。
+
+**控制高秩尾项。** 对足够大的 $s$，在中间插入 $\Sigma_{\sqrt B\,s}$。最近邻的壳分隔给精确分解
+
+$$
+ T_{s,Bs}=T_{\sqrt B s,Bs}\,T_{s,\sqrt B s}.
+$$
+
+条件期望与群作用等变，故无须在中间额外保留未平均的成分。按推论 14.10 中对固定比例分离集合的相对密度界，两项各自的 Hilbert–Schmidt 范数至多共同常数 $L_B$，与 $s$ 无关。两个 Hilbert–Schmidt 算子的乘积有迹范数至多 $L_B^2$，于是
+
+$$
+ \tau_j\le L_B^2/j,\qquad \sum_{j>m}\tau_j^2\le L_B^4/m .
+ \tag{14}
+$$
+
+同样插入 $k$ 段可把 $\tau_j$ 上界改为 $C_{B,k} j^{-k/2}$，只需各固定倍率的密度界。逐个 $k$ 用奇异值乘积不等式 $\tau_{k(j-1)+1}(T_k\cdots T_1)\le\prod_{i=1}^k\tau_j(T_i)$ 即得。式 (14) 一项已足以通过迹极限。
+
+**固定秩的上极限。** 固定 $m$ 与 $0<4\delta<B-1$，在两张面之间分别选一个位于 $1<|x|<1+\delta$ 的分隔带和一个位于 $B-\delta<|x|<B$ 的分隔带，带与相邻面都留正距，半径用 $s$ 换单位。把[引理 15.7][nn]用于第一张面与第二条带及其以外。任给 $\eta>0$，可固定一个加噪后取有限分箱的读数 $W$，使足够大 $s$ 时，
+
+$$
+ \left|\mathbf E FG-\mathbf E[(P_W F)G]\right|
+    \le \eta\|F\|_2\|G\|_2,\qquad
+ P_W F=\mathbf E[\mathbf E[F\mid W]\mid\text{全部自旋}].
+$$
+
+这是对 (15.21) 先平均得到的结论。$P_W F$ 只读第一条带。第二条带取同样的读数 $W'$，用于第二张面与第一条带及其以内。若需要，对 $P_W,P_{W'}$ 各自取群共轭的平均，记为 $P,P'$，误差不变。分箱可取有限个盒积分的区间，噪声非退化；不同读数的噪声独立。于是对两面任一对测试，
+
+$$
+      |\mathbf E FG-\mathbf E[(P F)(P'G)]|
+      \le 2\eta\|F\|_2\|G\|_2 .
+$$
+
+每个映射都保持均值、保持对称性而且二次范数不增。若把 $F,G$ 取为两面前 $m$ 对单位奇异向量，所得两组传递后读数的 Gram 阵各至多为单位阵。对任意趋于无穷的 $s$ 列，可同时取这 $2m$ 枚向量在有限分箱下的条件均值的收敛子列。确实分箱概率趋于正数，条件均值由其概率负二分之一次幂控制。盒积分的收敛由光滑逼近和二点行和界，分箱后的噪声平均是盒积分的有界连续函数。故两组读数的全部 Gram 阵、交叉配对阵都收敛到连续场两条带上的相应量。各端保持中心化和不变性。
+
+连续场中，经半径 $1+\delta$ 和 $B-\delta$ 的球面条件化，传递即为 $\big((B-\delta)/(1+\delta)\big)^{-D}$ 的双侧压缩，见引理 35.2。两组向量由上面的 Gram 界各给一份从 $\mathbb R^m$ 出发的压缩。原始交叉配对阵与压缩后交叉阵的算子范数误差至多 $2\eta$，因为估计适用于任意单位线性组合。因此
+
+$$
+ \limsup_{s\to\infty} \tau_m
+   \le \left(\frac{B-\delta}{1+\delta}\right)^{-E_m}+2\eta .
+$$
+
+先送 $\eta$，再送 $\delta$ 到零。不需要把立方体的强收敛定理直接用于欧氏球。
+
+**固定秩的下极限。** $E_m<\infty$ 时，在内球的严格内部、外球的严格外部用有界连续磁柱同时逼近前 $m$ 个球面本征向量，见引理 35.2。两组均作中心化和群平均。把这些柱传回格上，再分别预测到两面，所有交叉配对不变而各自 Gram 阵只能减小，故由极小极大原理及任意逼近精度，$\liminf\tau_m\ge B^{-E_m}$。若 $E_m=\infty$ 只需上界。此论证用最近邻全极限。
+
+**判据。** 逐个 $m$ 的收敛与 (14) 给 (12) 前两式。把 (13) 传到极限。若 $E_2\le3$，左边给 $B^6\lim R_s(B)\ge1$。若 $E_2>3$，右边乘 $B^6$ 后当 $B\to\infty$ 趋零，因任意一个固定 $B_0>1$ 的和已有限。$A(B)=0$ 时由 $0\le R_s\le A_s$ 直接处理。证明完毕。
+
+还可把上述量用于**区分阈值上的重数**。设 $E_1$ 单重，$E_2<\infty$ 的重数为 $m$。直接从 (13) 得
+
+$$
+ \lim_{s\to\infty} R_s(B)
+     \sim 2m B^{-2E_2} \qquad(B\to\infty).
+ \tag{15}
+$$
+
+因而若有 $E_2=3$，即使所有第二层与双磁点三点系数都为零，(15) 的乘 $B^6$ 极限仍至少为二。若 $E_1=E_2$ 且其重数为 $m$，相应渐近常数为 $m-1$。没有证明最近邻表满足 (12) 的严格上界。
+
+[nn]: https://hexagonmath.org/2612.02399v2

@@ -1,21 +1,28 @@
-# 小尺度一直靠近最近邻时，应力迹能否消失
+# 远处磁对、径向传递与临界磁化场的局部普适性
 
-本文给出一条有条件的局部普适性证明。新输入只问最近邻场的一个谱秩。旧稿的有限程场估计、应力和两场割线仍按候选数学稿采用，文末列出依赖，本文未形式化。主要新步骤是用**一个远磁对**控制近处的整个偶响应，得到对变核一致的单侧收缩式 (11)。另在原格补出了全尺度的一阶差分 (3)。
+在三维临界铁磁 Ising 模型中，用一对远处自旋控制局部翻号偶的响应。核心不等式 (11) 把近端的整个有号扰动分成一个外部可测的标量与一个按半径比的高于三次幂衰减的余项。由此可将单个大尺度的接近提升为全部大尺度同律。本文为条件定理，明确列出的谱假设 (G)、有限程几何估计及连续场输入尚未在这里全部证明。
 
 ## 命题
 
-取 [finite.md](finite.md) 的 $\mathcal J_{m,c,C}$，另要求对坐标键中镜亦有同侧不同点的差耦合非负。可令 $c\le1\le C$，$m\ge2$，核集记为 $\mathcal J$。本页的所有估计都在该类内各自的临界自由态，常数允许依赖 $m,c,C$。记 $\mu_{J,R}$ 为入口的 $X_{J,1/R}$ 的律，$X$ 为按同一 $p$ 规范的最近邻极限。只要求 $R$ 充分大使方差为正。度量 $d$ 在这些律的紧闭包上给出弱收敛，可用可数 Schwartz 测试的特征函数。
+固定 $m\ge2$ 及 $0<c\le1\le C$。在 $\mathbb Z^3$ 上令 $\mathcal J$ 为所有 $0\le J\le C$、$J(0)=0$、$\operatorname{supp}J\subset[-m,m]^3$、$J(e_1)\ge c$ 的立方对称核，且对坐标站镜、坐标键中镜及面对角站镜有 $J(x-y)\ge J(x-\theta y)$，其中 $x,y$ 在镜 $\theta$ 的同一开侧且不同。每枚核取其自己的精确临界逆温 $\beta_c(J)$、零外场无限体积自由态，二点记 $G(x)=\mathbf E[\sigma_0\sigma_x]$。固定非零非负 Schwartz 函数 $p$，置
 
-在 $X$ 上令 $\mathcal G_1$ 为单位球面任意薄开邻域的场资料之交，$D$ 为[径向传递][sphere]的能量算子。限制到 $L^2(\mathcal G_1)$ 中去均值、全场翻号偶且立方群不变的实子空间 $\mathcal H$。考虑
+$$
+    M_{J,1/R}(f)=\sum_{x\in\mathbb Z^3}f(x/R)\sigma_x,\qquad
+    X_{J,1/R}(f)=\frac{M_{J,1/R}(f)}{\sqrt{\operatorname{Var}M_{J,1/R}(p)}}.
+$$
+
+以 $\mu_{J,R}$ 记 $X_{J,1/R}$ 的律，$X$ 表同一规范的最近邻极限场，度量中也指其律。只取 $R$ 充分大使方差为正。度量 $d$ 在这些律的紧闭包上给出弱收敛，可用可数稠密 Schwartz 测试的特征函数。
+
+在 $X$ 上令 $\mathcal G_1$ 为单位球面任意薄开邻域的场资料之交，$D$ 为径向传递的能量算子。限制到 $L^2(\mathcal G_1)$ 中去均值、全场翻号偶且立方群不变的实子空间 $\mathcal H$。考虑
 
 $$
      \tag{G}
      \dim \mathbf 1_{(0,3]}(D)\mathcal H\le1 .
 $$
 
-这包括端点 $3$ 并计重数。[最近邻全极限][nn]及[方差规范][nnp]只接收一个最近邻临界态。[球面源码][nnspace]在环境 $L^2$ 中取球内、球外闭子空间之交。由球壳 Markov 性及伸缩强连续性，这恰为上述开壳交空间。[低能源码][scalar]的 $\texttt{symmetricLevel}$ 取翻号偶和立方不变，$\texttt{symmetric\_primary}$、$\texttt{symmetric\_scalar}$ 在 $d\le3$ 给初级性和标量性。逐层有限维没有给出 (G)。本页**未证明 (G)**。
+这包括端点 $3$ 并计重数。采用 [Huang，Theorem 1.1、Lemma 35.2、Theorem 35.5](https://hexagonmath.org/2612.02399v2) 的最近邻全极限、球面条件独立、自伴传递 $k^{-D}$ 和离散谱结论，均按该预印本的数学输入使用。该传递在去真空部分能量为正，每个有界能区间的秩有限。[Goel，Proposition 3.1](https://hexagonmath.org/2612.03280v1) 给出最低正偶能量的界。最低层的存在和逐层有限维都没有给出 (G)。
 
-**条件结论。** 采用下述旧稿输入。若 (G) 成立，存在 $\epsilon>0$ 与 $R_0<\infty$，使
+**条件结论。** 采用下文的尺度输入、开壳条件、拼接不等式 (6)、迹条件 (12) 与割线条件 (S)。若 (G) 成立，存在 $\epsilon>0$ 与 $R_0<\infty$，使
 
 $$
      \tag{1}
@@ -35,9 +42,9 @@ $$
 
 证明在首次离开的极限上使用应力迹。若该极限在所有较小尺度靠近 $X$，则它的迹消失，故本身有尺度律。第二步用两份尺度协变场的割线排除不同的邻近固定场。这一步是必需的，单凭给定 $\epsilon$ 下的首次离开比较，即使能证明 $J\to J_{\rm nn},R\to\infty$ 的联合极限，也可能容许固定 $J$ 的极限随 $J$ 连续变化。
 
-## 原格的精细镜像差分
+## 尺度输入与原格差分
 
-写 $q_s=G(\lfloor s\rfloor e_1)$，$g_s=\sqrt{q_s}$，小于一时取一。采用 [Kac 场稿][field]、[镜像稿][vector]的格上输入及 [finite.md](finite.md) 的统一性，包括
+以下假设对 $\mathcal J$ 一致。记 $q_s=G(\lfloor s\rfloor e_1)$，$g_s=\sqrt{q_s}$，小于一时取一。要求 $G(x)\asymp q_{1\vee |x|_\infty}$、深度 $s$ 的全正边界磁化至多 $C g_s$，并有
 
 $$
     \tag{2}
@@ -45,7 +52,9 @@ $$
     \tfrac12<\alpha<\gamma<\tfrac34,\qquad 1\le r\le s .
 $$
 
-本节将镜像稿 (1)、(2) 中原先只对固定物理比例给出的精细上界推到**全部格距**。对坐标镜 $\theta$，点 $x$ 距镜高度为 $h>0$，镜上中点为 $o$。外端读最大范数距 $o$ 至少 $D_0$ 的自旋。对镜像奇的局部 $F$ 及外端任意 $H$，若 $F$ 还翻号偶取 $j=1$，一般取 $j=0$。则
+再假设两个有正相对间距的有界区域的全部自旋联合表，相对其边际乘积有只依赖几何的密度上界，内盒与远处全部外部同样。由条件 FKG，单个空场盒内任一站的条件均值绝对值受全正臂控制。由 GKS、Wick 上盖与 (2)，$M_{J,1/R}(p)$ 的标准差与 $R^3g_R$ 可比，任一 Schwartz 测试的归一二阶矩有统一 Schwartz 半范数上界，全部固定阶绝对矩一致有界。这给出强 $\mathcal S'$ 中的紧性。例如用 Hermite 基，二阶矩随指标至多按固定多项式增长，故足够负阶的 Hermite–Sobolev 范数二阶矩一致有界，再降一阶有紧嵌入。对固定半径 $R$ 另要求 $\mu_{J,R}$ 和各局部矩关于 $J$ 连续。
+
+本节给出一个辅助的微观差分引理，(1) 不依赖它。对坐标镜 $\theta$，点 $x$ 距镜高度为 $h>0$，镜上中点为 $o$。外端读最大范数距 $o$ 至少 $D_0$ 的自旋。对镜像奇的局部 $F$ 和任意外读数 $H$，若 $F$ 还翻号偶取 $j=1$，一般取 $j=0$。在下面的分带上界下有
 
 $$
  \begin{aligned}
@@ -59,7 +68,7 @@ $$
 
 第二行中 $F$ 只读以镜上点为中心的 $r$ 盒。这里 $1/2\le h\le c_0D_0$，$1\le r\le c_0 D_0$，$c_0$ 为固定充分小常数。第一行允许外端按任何实场改权。
 
-**证明。** 令 $L(D_0)$ 为第一行左端除 $g_{D_0}h/D_0$ 后在上述范围内的上确界。先把 $D_0$ 限于有界区间，则由正最近邻路和有限能量，它有统一有限上界。沿用镜像稿 (3)–(7)，以二幂 $B$ 分外片的距镜高度 $b$，单位带含半格。每带至多 $C D_0/B$ 片，单点内端无接线损失。令
+**分带上界的假设。** 以二幂 $B$ 分外侧高度 $b$，单位带含半格。以二幂 $A$ 分内侧高度 $a$。记
 
 $$
  \Delta(h,b,z)=G(|h-b|,z)-G(h+b,z)
@@ -67,16 +76,27 @@ $$
                           (\sigma_y-\sigma_{\theta y})],
 $$
 
-其中 $y$ 为外片相应点，$z$ 是切向位移。第一行左端的上盖是各带
+其中 $y$ 为外片相应点，$z$ 是切向位移，两端距离 $\asymp D_0$。设 $\Delta\ge0$，第一行的左端由下列各带的和上盖
 
 $$
      Cg_{D_0}(D_0/B)^{1-\alpha}
                    \operatorname{Av}\Delta(h,b,z)/q_{D_0}
 $$
 
-之和。此处平均、中心移动、壳厚均取该稿 (5)–(6) 的口径。给定小常数 $\eta>0$，对 $B\ge\eta D_0$ 由该稿 (6) 的一次望远镜，合计至多 $C_\eta g_{D_0} h/D_0$。
+且对第二行的左端除以 $\mathbf E|F|\mathbf E|H|$ 有上盖
 
-其余带有 $|z|_\infty\ge c_2D_0$。取足够小的固定 $\lambda>0$，围绕两个镜上中点作半径 $\lambda D_0$ 的盒，二者相隔大于键程。若 $h>c_0\lambda D_0$，直接用正臂上盖得 $L$ 的常数界，故只须看 $h\le c_0\lambda D_0$。取 $\eta$ 足够小使 $b\le c_0\lambda D_0$。给定两盒外部，盒内独立，内端用 $L(\lambda D_0)$，外端仅用镜像稿 (2) 的原粗界。全盒外条件上盖也适用于两盒并之外的条件，由塔式性质即得。于是逐项有
+$$
+      C(g_{D_0}/g_r)^{1+j}
+       \sum_{A\lesssim r,\ B\lesssim D_0}
+          (r/A)^{1-\alpha}(D_0/B)^{1-\alpha}
+                 \operatorname{Av}\Delta(a,b,z)/q_{D_0}.
+$$
+
+这里平均为带内概率平均，要求 $\operatorname{Av}\Delta\le C q_{D_0}\min(A,B)/D_0$，单点内端用 $h$ 代 $A$。这是镜像折叠中对分片跨越的要求，单独作为假设。先仅用第一种上盖，把 $B\le h$ 与 $B>h$ 分开求和，得 $C g_{D_0}(h/D_0)^\alpha$。
+
+**吸收。** 令 $L(D_0)$ 为 (3) 第一行左端除 $g_{D_0}h/D_0$ 后在上述范围内的上确界。在每个有界尺度区间上该量有限。给定小常数 $\eta>0$，对 $B\ge\eta D_0$ 由平均界，合计至多 $C_\eta g_{D_0} h/D_0$。
+
+其余带有 $|z|_\infty\ge c_2D_0$。取足够小的固定 $\lambda>0$，围绕两个镜上中点作半径 $\lambda D_0$ 的盒，二者相隔大于键程。若 $h>c_0\lambda D_0$，直接用正臂上盖得 $L$ 的常数界，故只须看 $h\le c_0\lambda D_0$。取 $\eta$ 足够小使 $b\le c_0\lambda D_0$。给定两盒外部，盒内独立，内端用 $L(\lambda D_0)$，外端仅用刚得的粗界。全盒外条件上盖也适用于两盒并之外的条件，由塔式性质即得。于是逐项有
 
 $$
       |\Delta(h,b,z)|\le C q_{D_0}
@@ -92,7 +112,7 @@ $$
         \le C_\eta+C'\eta^{2\alpha-1} L(\lambda D_0).
 $$
 
-$C'$ 不依赖 $\eta$。选最后系数小于 $1/2$，向小半径迭代即得第一行。在一般内外两片的高度 $a\asymp A,b\asymp B$ 上，两者都远小于 $D_0$ 时，对上面两个盒同时用精细界，故 $\Delta\le C q_{D_0} AB/D_0^2$。若 $B\gtrsim D_0$，原平均界已足够。把此界送回镜像稿 (7)，余和为
+$C'$ 不依赖 $\eta$。选最后系数小于 $1/2$，向小半径迭代即得第一行。在一般内外两片的高度 $a\asymp A,b\asymp B$ 上，两者都远小于 $D_0$ 时，对上面两个盒同时用精细界，故 $\Delta\le C q_{D_0} AB/D_0^2$。若 $B\gtrsim D_0$，原平均界已足够。把此界送回第二种分带上盖，余和为
 
 $$
        C\sum_{A\lesssim r,\ B\lesssim D_0}
@@ -102,7 +122,7 @@ $$
 
 再乘翻号偶时的一份普通臂即得第二行。$\square$
 
-这项加强可单独使用。下面的应力迹证明在极限场上只需镜像稿的固定比例版本。
+特别地，$h=1/2$ 给任意外部图样下的单格梯度，空间常数与 $D_0$ 无关。
 
 ## 远磁对测出的方向
 
@@ -137,7 +157,7 @@ $$
 
 第二行允许 $H$ 是任意支撑于 $Q_{2ks}$ 的翻号偶读数。下盖不需要微观转移谱。上盖的双臂拼接在下一节说明。
 
-**行列式。** 对任意四端点，令两份独立自旋为 $\sigma,\tau$，在同异号域分别用双倍耦合 FK 实键，如[双域稿][sector]。记 $D'$ 为异号域，$E'$ 为同号域，避免与能量算子混淆。若 $S=(\sigma-\tau)/2,T=(\sigma+\tau)/2$，则
+**行列式。** 对任意四端点，令两份独立自旋为 $\sigma,\tau$，在同异号域分别用双倍耦合 FK 实键。记 $D'$ 为异号域，$E'$ 为同号域，避免与能量算子混淆。若 $S=(\sigma-\tau)/2,T=(\sigma+\tau)/2$，则
 
 $$
  \begin{aligned}
@@ -169,7 +189,7 @@ $$
  \end{aligned}
 $$
 
-每臂止于首次跨过相应边界，固定格数的取整不影响后述比较。只需要 [两端稿][product] 第 (5) 式的**下半边**
+每臂止于首次跨过相应边界，固定格数的取整不影响后述比较。本节假设如下双臂拼接下界
 
 $$
      \tag{6}
@@ -179,14 +199,14 @@ $$
 
 其中 $n,t,R$ 充分大。给出用法后说明此页所采用的有限程移植。无需全偶秩一、双臂极限比例或热临界指数。
 
-首先对 $t\ge C_3n$ 另取 $R'$，在上节的望远镜中令 $L$ 为 $t$ 的充分大固定倍数。由 (5) 下盖，未归一的磁对协方差至少 $c q_t q_n(n/t)^{\beta_*}$。另一方面两种 $F$ 都要求内侧双臂事件，以及 $\pm R'e_1$ 各一枚走出该站半径 $R'/10$ 盒的实臂。先给出每枚小盒外的无号记录，用[双域稿 (2)][sector]的条件单臂上盖，得两项之和至多 $C p_n(t) q_t$。故
+首先对 $t\ge C_3n$ 另取 $R'$，在上节的望远镜中令 $L$ 为 $t$ 的充分大固定倍数。由 (5) 下盖，未归一的磁对协方差至少 $c q_t q_n(n/t)^{\beta_*}$。另一方面两种 $F$ 都要求内侧双臂事件，以及 $\pm R'e_1$ 各一枚走出该站半径 $R'/10$ 盒的实臂。先给出每枚小盒外的无号记录，用条件单臂上盖，得两项之和至多 $C p_n(t) q_t$。故
 
 $$
      \tag{7}
                   p_n(t)\ge c q_n(n/t)^{\beta_*}.
 $$
 
-再令 $t=C_4ks$，$C_4$ 为大固定数。对 $H$ 先给定 $Q_{t/2}$ 外的记录，替换为厚边界上的条件预测，记为 $H'$。它仍翻号偶，$\|H'\|_\infty\le C\|H\|_2$，由[场稿 (2)][field]。对未平均的 $b,d$ 用
+再令 $t=C_4ks$，$C_4$ 为大固定数。对 $H$ 先给定 $Q_{t/2}$ 外的记录，替换为厚边界上的条件预测，记为 $H'$。它仍翻号偶，$\|H'\|_\infty\le C\|H\|_2$，由相对密度上盖。对未平均的 $b,d$ 用
 
 $$
  \operatorname{Cov}(H',\sigma_b\sigma_d)
@@ -196,15 +216,17 @@ $$
 
 展开第二括号为 $2(S_bT_d+T_bS_d)$。若某一外根的相应实簇未碰 $Q_t$，翻该簇即消去。交换两域的概率相同，故绝对值至多 $C\|H\|_2 w_R(t)$。而 (6)、(7) 及立方平均给 $\langle V_s,B_R\rangle\ge c k^{-\beta_*} w_R(t)/q_R$。合用得 (4) 第二行。注意 $R'$ 只用于估计 $p_n(t)$，真正外侧用同一枚 $B_R$ 控制所有固定 $k$。
 
-**(6) 的有限程接口。** 这一步沿用工作稿的候选拼接法。此处补足依赖于最近邻几何的位置。比较常数只涉及 (2)、统一全正臂、内外接线、完整区 Harnack、$m$ 和最近邻键强下界。可先在有限自由宿主做后取极限。两域赋号及电流补边见[命中稿 (4)][hit]。跨到无穷再返回的误差由单站臂上盖消失。
+**拼接不等式的范围。** 这里所用的条件单臂上盖指对完整半径 $r$ 的盒，给定盒外的域标与实键，任一指定域中心站连到盒外的概率至多 $C g_r$。可将外面全换到该域并接线，所得连接率就是两副本取相同或相反全正边界时的单层磁化上盖。单调性由分区权 $Z_{D'}(2K) Z_{E'}(2K)$ 的对数超模性及 FK 单调性得到，$K=\beta_c(J)J$。连接概率的条件上盖不直接给出 (6)，因为两个相反域的路径必须同时保留。可比较 [Goel，§§7–8](https://hexagonmath.org/2612.03280v1) 中最近邻模型的两对电流分量接合。该文的假设和结论均与 (6) 不同。
 
-* [双域局部厚度][sector]、[薄簇估计][thin]在 [Kac 共形接口][conf] 的“观测核和不同信号”一节已改为厚层。各格点与盒的上盖可条件于缓冲外全部无号记录。一条外出路径必碰 $m$ 层边界，扫描时先碰外 $m$ 层，再读盒内。因此事件 $p_n(t)$ 可在 $Q_{t+m}$ 内读取，事件 $w_R(t)$ 可在 $Q_{t-m}^c$ 读取。这些半径改变都在贴边的固定宽度中，不先假定倍径比较。
-* [受限路径][domain]中把 $U=B_{Ls}$ 的外邻层换成 $B_{Ls+m}\setminus B_{Ls}$，决定首次到达的前缀仍在 $U$ 外。删簇后未达到相应允许范围边界的部分，仍用该稿 (3) 中的 $C\delta^\alpha$ 上盖，余量取至少 $d(x)/3$。覆盖和 $A^{n(x,y)}$ 的最大值吸收都只在 $s\gg m$ 时使用，小半径沿完整区中的最近邻路逐站强制。对给定域标，额外长键可指定为闭，其条件概率有一致正下界，所强制的开边只取有统一下界的最近邻。应用时另一条要求保持的路径在移动区外，所用固定比例缓冲远大于 $m$。
-* [命中稿 (2)、(3)][hit]的收缩和未碰分量比较均为有限铁磁图恒等式。密度比支撑在厚边界，相应臂止于厚层。将内侧必要条件换成 $w_R(t')$ 时，所有局部估计盒与 $Q_{t'-m}^c$ 分开，因而原文逐盒条件及翻色仍保留该概率。对固定比例长的曲线用半径 $\delta t$ 的盒覆盖，所费上界仍为 $C\delta^{2\alpha-1}$ 乘双臂与两目标单臂的代价。管先选成正宽度再取格距充分小，可把避让范围增大 $2m$ 个格距。在这一步避免另一条管的是补实键以前的电流根，补边后只保留原路径，未要求整个实簇仍避开。
-* 据此对 [分离稿 (2)–(5)][separation] 及[两端稿 (3)–(4)][product] 的向外、向内两次归纳，使用相同固定公比。记沿行进方向的双臂率为 $a_i$，避开对方锥并分别碰固定两窗的率为 $b_i$。先用受限路径得到 $b_{i+1}\ge c_0 b_i$。当 $a_i\ge\eta a_{i-1}$，薄簇界在中层给两枚质量各 $\gtrsim_\eta t^3g_t$ 的标记簇，所丢概率至多 $\eta a_{i-1}/4$。排除两标记相距 $<\rho t$ 的总费用至多 $C\rho^3 a_{i-1}t^6 q_t$，来自相反域单站臂的反向关联。因此有两枚相距固定比例的端点，其 $F$ 至少 $c_\eta a_{i-1}q_t$。按上一项避开对方管，移到新窗，得某个固定 $l\ge2$ 使 $b_{i+l}\ge c_\eta a_i$。取 $\eta<c_0$，在其余步用 $a_i<\eta a_{i-1}$，即有 $a_i\le C b_{i+l}\le C a_{i+1}$。初值由两枚分离的短单臂及受限延长给出。这里只要内根初距 $\asymp s\to\infty$ 和中间半径 $t\gg s$，不用推向内归纳到一站。接近起始端时以固定倍缓冲取代有限多层即可。
-* [接合稿 (1)–(3)][join]的二访界、GHS 及拆外接线计价不要求最近邻。$B_{Ls}$ 外端点集合换为厚度 $m$ 的环，若外接线经禁止区才识别两端，其允许分量必穿过 $2Ls$ 附近厚壳。因薄簇估计及单站臂，穿越分量的数目有一致紧尾。故限制为 $M$ 个分量时所付仍至多 $2^{2(M+2)}$。先取 $M$ 固定使所丢概率小于给定的 $\epsilon$ 乘必要条件的概率，再按[两端稿 (5)][product]连接。具体地，内强事件到 $t/K_1$ 量级并限制在 $Q_{t/K_0}$ 内，外强事件到 $K_1 t$ 量级并限制在 $Q_{K_0t}^c$，$K_1\gg K_0\gg1$ 固定。二者截断损失均由单臂支付，相对混合保留联合概率 $c p_n(t)w_R(t)$。两域各有独立的几何管通往两个相隔的接合盒，所有管宽、缓冲均为 $t$ 的固定正比例。先延长四臂，再对一域作受限接合，另一域作全图接合。必要条件仅要求内外各自到达先前的两张厚层，概率至多 $C p_n(t)w_R(t)$，故取上述 $\epsilon$ 充分小保留正下界。这给出 (6)。
+一个可能的证明方案如下，列出其所需的几何控制。
 
-所有比例和有限次数的选择均先于 $s\to\infty$，全程没有用新增长键的最小正强度。
+* 要求在完整缓冲内，给定盒外无号记录后，每条跨越尺度 $r$ 的域内实簇在固定倍扩大盒中具有至少 $u r^3g_r$ 个点，例外概率至多 $C\exp(-c u^{-a})$，某个 $a>0$。一条外出路径必碰 $m$ 层边界，扫描时先碰外 $m$ 层，再读盒内。因此事件 $p_n(t)$ 可在 $Q_{t+m}$ 内读取，事件 $w_R(t)$ 可在 $Q_{t-m}^c$ 读取。这些半径改变都在贴边的固定宽度中，不先假定倍径比较。
+* 要求保持另一个域的路径在移动区外时，当前域的路径沿长宽比有界的完整管移动命中窗口，只损失固定倍数。有限程路径的首次到达用宽 $m$ 的外邻层截断。固定小尺度可以沿完整区中的最近邻路强制，额外长键可指定为闭，其条件概率有一致正下界。
+* 要求对固定比例长的曲线，在避开端点固定比例邻域之后，两条带源电流根碰到该曲线 $\delta t$ 邻域的代价至多 $C\delta^{2\alpha-1}$ 乘双臂与两目标单臂的代价。可尝试先将小盒收缩估计单次命中概率，再以 $O(1/\delta)$ 枚小盒覆盖。避让的是补实键以前的电流根，补边后只需保留原路径。
+* 若能核实这些估计，可对向外、向内两次归纳使用相同固定公比。记沿行进方向的双臂率为 $a_i$，避开对方锥并分别碰固定两窗的率为 $b_i$。先用受限路径得到 $b_{i+1}\ge c_0 b_i$。当 $a_i\ge\eta a_{i-1}$，薄簇界在中层给两枚质量各 $\gtrsim_\eta t^3g_t$ 的标记簇，所丢概率至多 $\eta a_{i-1}/4$。排除两标记相距 $<\rho t$ 的总费用至多 $C\rho^3 a_{i-1}t^6 q_t$，来自相反域单站臂的反向关联。因此有两枚相距固定比例的端点，其 $F$ 至少 $c_\eta a_{i-1}q_t$。按上一项避开对方管，移到新窗，得某个固定 $l\ge2$ 使 $b_{i+l}\ge c_\eta a_i$。取 $\eta<c_0$，在其余步用 $a_i<\eta a_{i-1}$，即有 $a_i\le C b_{i+l}\le C a_{i+1}$。初值由两枚分离的短单臂及受限延长给出。这里只要内根初距 $\asymp s\to\infty$ 和中间半径 $t\gg s$，不用推向内归纳到一站。接近起始端时以固定倍缓冲取代有限多层即可。
+* 最后尚需受限的同域接合下界。$B_{Ls}$ 外端点集合换为厚度 $m$ 的环，若外接线经禁止区才识别两端，其允许分量必穿过 $2Ls$ 附近厚壳。因薄簇估计及单站臂，穿越分量的数目有一致紧尾。故限制为 $M$ 个分量时所付仍至多 $2^{2(M+2)}$。先取 $M$ 固定使所丢概率小于给定的 $\epsilon$ 乘必要条件的概率，再连接两域。具体地，内强事件到 $t/K_1$ 量级并限制在 $Q_{t/K_0}$ 内，外强事件到 $K_1 t$ 量级并限制在 $Q_{K_0t}^c$，$K_1\gg K_0\gg1$ 固定。二者截断损失均由单臂支付，相对混合保留联合概率 $c p_n(t)w_R(t)$。两域各有独立的几何管通往两个相隔的接合盒，所有管宽、缓冲均为 $t$ 的固定正比例。先延长四臂，再对一域作受限接合，另一域作全图接合。必要条件仅要求内外各自到达先前的两张厚层，概率至多 $C p_n(t)w_R(t)$，故取上述 $\epsilon$ 充分小保留正下界。若能在每次受限接合得到上述相对误差和固定倍数的下界，便有 (6)。
+
+以上方案不作为已完成的证明。后文也可直接用 (4) 替代 (6)，此时不再需要任何双臂几何输入。
 
 ## 从最近邻球面传递到单侧收缩
 
@@ -217,7 +239,9 @@ $$
                            \quad(k>1).
 $$
 
-同一子列可先对有限组 $F_i$ 取联合弱极限，对其固定实线性组合使用同一线性规则 $F_i\mapsto f$。这是 [薄层传递 (2)–(3)][spectrum] 的上界部分。说明变核时的用法。取 $F_i$ 与格场的联合极限 $(F,X)$，令 $f=\mathbf E[F\mid\mathcal G_1]$。对上极限取子列，以 $P_{ks_i}F_i$ 的单位向量为另一端读数。其支撑在 $\Sigma_{ks_i}$，可再取联合极限。正分离的两层由[端表比较][posterior]相对密度有界，故两端乘积的二阶矩一致有界。对开球壳用[一致有限观测 (4)][markov]，内端及外端均可含额外格函数，先按有限连续集分类再取带独立噪声的有限观测极限。两层之间两道开壳分别压向两端，按[径向稿][sphere]，在 $X$ 的 $L^2$ 中所得投影分别趋于球面投影。于是两端配对极限为 $\langle k^{-D} f,g\rangle$，$\|g\|\le1$。这一论证只用开球壳报告的统一逼近和**极限 $X$** 的径向传递。球壳覆盖取厚度 $2\sqrt3 m$，报告小盒自然边长趋于无穷，按 [Kac 共形接口][conf] 对厚板的处理，分离资料的全微观端表仍可用。对当前列不需要逐个 $J_i$ 有伸缩协变切线。
+这里使用下述**开壳条件**。给定任意变核场收敛列，以及与固定开球壳有正距、分居两侧的任意两组格点读数，若这两组与场联合收敛，则极限中两组读数给定开壳的全部磁场资料后条件独立。允许两端加入额外的光滑磁窗。充分条件是，对每个固定几何，有限个开壳磁窗加独立高斯噪声能使全部微观端表在平均条件总变差中任意接近条件边际乘积，观测的维数与强度依次取大。最近邻情形可参照 [Huang，§15](https://hexagonmath.org/2612.02399v2)。
+
+证明 (8)。同一子列可先对有限组 $F_i$ 取联合弱极限，固定实线性组合用同一线性规则。取 $F_i$ 与格场的联合极限 $(F,X)$，令 $f=\mathbf E[F\mid\mathcal G_1]$。对上极限取子列，以 $P_{ks_i}F_i$ 的单位向量为另一端读数。其支撑在 $\Sigma_{ks_i}$，可再取联合极限。正分离的两层由相对密度上界知两端乘积的二阶矩一致有界。两层之间取两道开壳，依次用开壳条件将两端分别换成对相邻开壳的条件期望。开壳分别压向两端时，在 $X$ 的 $L^2$ 中所得投影趋于球面投影。确实投影范数的上极限用包住它的双侧薄邻域及逆鞅收敛控制，下极限用单位球面读数伸缩至单侧壳的中央，伸缩强连续性允许取极限。于是两端配对极限为 $\langle k^{-D} f,g\rangle$，$\|g\|\le1$。这一论证只对极限 $X$ 使用径向自伴性。
 
 先不加 (G)。让 $U_i/s_i\to\infty$，按 (4) 选 $R_i$，在近端定义
 
@@ -255,18 +279,20 @@ $$
 
 称 $Y$ 为变核极限，若有 $J_i\in\mathcal J$、$a_i\downarrow0$ 使 $\mu_{J_i,1/a_i}\to Y$。令 $Y_{[s]}$ 为 $Y(s\,\cdot)$ 经同一 $p$ 重定方差后的律。对每个固定 $s>0$，相应的 $\mu_{J_i,s/a_i}\to Y_{[s]}$，在 $s$ 的正紧段上一致。验证只需测试换元、二阶半范数一致有界、归一方差下界和 Wick 一致可积。变核极限类紧且对该操作封闭。
 
-**候选引理。** 若 $Y_{[s]}\in\mathcal U$ 对所有 $0<s\le1$ 成立，则 $Y$ 有尺度律。
-
-采用 [Kac 应力稿][stress]、[局部平移][translation]、[点插入 (1)–(2)][point] 的结论。下文 $P_u^Y$ 表给定 $\{|x|>u\}$ 的全部磁场资料。原点应力迹有中心化、翻号偶、立方不变的外部代表 $Z_s$，满足
+**迹条件。** 对每个变核极限 $Y$，令 $P_u^Y$ 表给定 $\{|x|>u\}$ 的全部磁场资料。假设原点应力迹有中心化、翻号偶、立方不变的外部代表 $Z_s$，满足
 
 $$
  \tag{12}
  \|Z_s\|_\infty\le C s^{-3},\qquad
- P_u^Y Z_s= Z_u\quad(u>s),\qquad
+ P_u^Y Z_s=Z_u\quad(u>s),\qquad
  Z_s\in\bigcap_{\epsilon>0}L^2(\mathcal F_Y(s<|x|<s+\epsilon)).
 $$
 
-这里没有使用 $Y$ 的尺度律或反演。简述三个条件如何兼容。先对紧支光滑张量窗按[分离插入 (1)–(4)][separated]得到壳代表，支撑及缓冲按 $s$ 缩放后的代价至多 $C$ 倍单位窗的 $C^2$ 范数。对任意可积外函数的配对，用分离的同心速度环逐次作平移 Ward 微分，代价每个固定阶至多 $C_j s^{-j}$。在单位长度逐轴将点质量写成紧支 $C^2$ 函数的四阶导数加光滑余项，得到缩点时在外部 $L^1$ 对偶范数中的极限，点的体积归一另给 $s^{-3}$。开壳条件独立使任一平滑插入给定外部后的代表只读任意薄的外侧开壳，穿越球面的零厚集合不影响场资料。取极限和塔式性质即得 (12)。[Kac 应力稿][stress]原文只取固定核，但在当前列上用同样证明，固定倍缩放仍为变核极限，所有带噪分离估计的统一性见下节。
+$\mathcal F_Y(O)$ 为所有紧支光滑窗在 $O$ 内的磁读数生成的完备资料。另假设若每个 $Z_s$ 都为零，则 $Y$ 有尺度律，即按同一磁场单位作任意正倍率的伸缩后只差常数倍。下面的证明只用这些性质。
+
+一种得到此条件的途径是对分离磁窗构造平移 Ward 恒等式。若尺度为 $s$ 的光滑矩阵窗在固定比例的外壳上有 $L^\infty$ 代表，范数至多 $C$ 倍单位窗的 $C^2$ 范数，则对外函数的配对可以用互不相交的速度过渡层逐次平移微分，每个固定阶代价至多 $C_j s^{-j}$。在单位长度逐轴将点质量写成紧支 $C^2$ 函数的四阶导数加光滑余项，得外部 $L^1$ 对偶范数中的点插入，体积归一给 $s^{-3}$。开壳条件独立及塔式性质给其余两条。由迹消失推尺度协变还需要小球通量的所有单腿项共用一个磁系数。例如，若 $C_n$ 为分离磁矩，迹消失时有 $\sum_i x_i\cdot\nabla_i C_n+n a_h C_n=o(1)$，其中 $h\downarrow0$ 时各阶使用同一个 $a_h$，则二点确定 $\lim a_h$，积分即得尺度律。最近邻模型的应力与伸缩响应可参照 [Huang，§§31–34](https://hexagonmath.org/2612.02399v2)。这里保留 (12) 及尺度律判据作为有限程假设。
+
+**引理。** 在上述条件和 (G) 下，若 $Y_{[s]}\in\mathcal U$ 对所有 $0<s\le1$ 成立，则 $Y$ 有尺度律。
 
 对 $0<s<1$，取 $s<s'<1$，选中心化且具有相应对称性的有界连续柱函数 $A$，支撑在 $s<|x|<s'$。以相同磁窗在实现列上取 $A_i$，按各自均值中心化。对 $L\ge K_*s'$ 充分大，向 (11) 代入
 
@@ -301,35 +327,31 @@ $$
       (2s)^3\|Z_{2s}\|_2\le q\,s^3\|Z_s\|_2 .
 $$
 
-从任意小的二幂半径向外迭代，$q<1$ 与 $s^3\|Z_s\|_2\le C$ 迫使 $Z_s=0$，对更大半径用塔式性质。由平移不变性每个位置的分离迹插入为零。[迹判据 (6)–(8)][criterion] 以小环带内的同一奇磁首项处理每条腿，再用二点固定该系数，推出所有分离磁矩有同一尺度律。Wick 上盖排除碰撞接触项，得到整场尺度律。$\square$
+从任意小的二幂半径向外迭代，$q<1$ 与 $s^3\|Z_s\|_2\le C$ 迫使 $Z_s=0$，对更大半径用塔式性质。由迹条件得到尺度律。$\square$
 
 ## 变核的固定场孤立
 
-仅靠 (12) 的结论仍可能有别的固定场。这里采用 [两 CFT 割线 (2)][secant]，说明其跨核用法。对所有开壳、平移及噪声输入，使用同一 $\mathcal J$ 的参数。固定一对非零非负分离光滑磁窗 $f,g$，在两个场上分别将 $\mathbf E[X(f)X(g)]$ 定为一。假设存在不同的变核尺度协变场 $Y_i\to X$。此时二点纯幂及固定倍率比给 $\Delta_i\to\Delta$。由 [Kac 共形接口][conf] 两边都有所需共形性。令 $P_i,Q$ 为一只单位开立方上 $W+Y_i,W+X$ 的报告密度，取
+仅靠 (12) 的结论仍可能有别的固定场。这里列出一项单独的充分条件。它要求不同的尺度协变场靠近 $X$ 时，二者的差可以用一个非零的局部一阶响应来探测。
+
+**割线条件 (S)。** 若有不同于 $X$ 的尺度协变变核极限 $Y_i\to X$，则在 $X$ 的单位球面实 Hilbert 空间 $\mathcal H$ 内存在一族 $v_s$，$s>0$，满足 $v_1\ne0$ 及
 
 $$
-   h_i=|\Delta_i-\Delta|+\|P_i-Q\|_{L^1(\Gamma)},\qquad
-   T_i=h_i^{-1/8}.
+      v_{ks}=k^{-D}v_s\ (k>1),\qquad
+      \|v_s\|\le C s^{-3}(1+|\log s|)^M
 $$
 
-$W$ 是白噪声，$\Gamma$ 是纯噪声律。$h_i>0$，否则去噪、平移和同一伸缩律给全空间同律。固定报告域上的核强收敛给 $h_i\to0$。在 $|w|\le T_i$ 内两边均用 $e^{w\Delta}$ 折算，单位偏差至多 $\exp(T_i h_i)-1\to0$，有共同比较窗口。依[割线证明][secant]，存在非零
+对某个有限 $M$ 成立。这里 $v_s$ 是在半径 $s$ 的球面上读出的响应搬回单位球面的向量。
+
+由径向离散谱，对能量 $d$ 的任一投影 $\Pi_d$ 有 $\Pi_d v_s=s^{-d}\Pi_d v_1$。令 $s\to\infty$ 排除 $d<3$，令 $s\to0$ 排除 $d>3$，故
 
 $$
        \tag{13}
-       v\in\ker(D-3)\cap\mathcal H .
+       0\ne v_1\in\ker(D-3)\cap\mathcal H .
 $$
 
-这与 (G) 及 (10) 已给出的严格低于三的方向矛盾。
+这与 (G) 及 (10) 给出的严格低于三的方向矛盾。因此 (S) 与其余条件给出邻域 $\mathcal V$，其中尺度协变的变核极限只有 $X$。也可直接以这种孤立性替代 (S)。
 
-**所采用的前件。** 这里用 [两 CFT 割线][secant] 的第一、二节，不用其末节的单探针单射或任何同一原格轨道连通性。其证明依次比较两种模型在同一份白噪坐标上的局部对数密度增量，在所有单元、位置和截尾下取加权范数 $d_i$，$d_i\ge h_i$。归一差在固定报告盒上强预紧，由[局部作用][action]的两尺度交换给应力型点插入，外部预测为 $O(s^{-3}(1+|\log s|)^{32})$。在共同极限 $X$ 的径向传递中向两端读数，恰余能量三。若该插入为零，[割线积分式][tangent]给全部归一分离磁矩差为零。[强预紧][compact]和二点倍率比较给 $h_i=o(d_i)$，[局部检出][detect]使实现固定份额的增量也为 $o(d_i)$，与定义矛盾。这个非零步骤不能由单场迹消失代替。
-
-对变核使用时有以下转接。
-
-* [Kac 场稿][field]、[Kac 共形接口][conf]、[Kac 应力稿][stress] 的有号磁首项及本页 (2)、(3) 给分离核的共同上盖及一阶差分。局部报告在有界域上的密度和联合插入密度相对纯噪声强收敛，来自 Wick 包络的平方局部可积 $4\gamma<3$、离碰撞点的一致收敛及任意固定强度的双层指数矩。后者可用[分块证明][base]，同色盒的缓冲加宽 $m$。条件密度的正负次矩由小盒证明和任意实场比较取得。局部观测以某一份报告为输入时，计算后验的那一边仍是一枚固定核的实场重权。
-* [跨缝屏蔽][strip] 取完整分隔层厚度 $2\sqrt3m$。在其 (2) 中 $H$ 厚的带容纳 $\asymp H/r$ 张互隔 $30r+O(m)$ 的厚层，每层仍由 $O((R/r)^2)$ 枚 $r$ 盒覆盖。跨缝站带扩大 $O(m)$ 使近缝站数至多 $C R^2(h_*+m)$，$h_*=rN^\beta\gg m$，原 (3) 的负幂仍成立。全外场密度比、分歧簇局部质量与错配高斯分部积分采用 [Kac 共形接口][conf] 同样的厚层版本。先固定窗口、观测长度及外域，再使两边实现列的微观格距各自足够小，故上述预算不需在给定微观格距上同时通过无穷多观测精度。
-* [观测几何][geometry]、[条件提升][lift] 的变长度输入只要求每边在各自原格上有这些估计。高低报告之间的 Mehler 核对两模型相同，后验在每个模型内部计算。固定有界域时先取联合报告密度极限，之后传条件核及其统一密度上界，再按屏蔽力扩大外域。割线两端都已是连续场，不涉及同一微观平移相位。[加强范数][extension]、[降精度][transfer]、[整盒观测][observe] 和[全空间响应][outer] 的余下操作在这些报告律上进行。每条 $Y_i$ 自身可由一列不同核实现，在 $i$ 固定时先送其实现列到极限。所用常数只依赖共同的输入界，误差可在除以 $d_i$ 前取极限，不需任何 $i$ 一致的格距收敛速率。
-
-这给出 (G) 下的孤立邻域 $\mathcal V$，其中变核尺度协变场只有 $X$。
+**(S) 的可行性与限制。** [Huang，Theorems 40.7、40.8](https://hexagonmath.org/2612.02399v2) 对共同观测格上的特定双向变分证明了能量三的结论。若能把两份极限场放入同一可微观测格变换 $T$，给出不同的编码 $q_i\to q$，且 $Tq_i=q_i,Tq=q$，则在 $DT(q)$ 为紧算子时，归一差 $u_i=(q_i-q)/\|q_i-q\|$ 满足 $u_i=DT(q)u_i+o(1)$，有收敛子列和非零极限 $u$。若该变分可用上述定理且具有其检出性，即给 (13)。这个方法还需证明共同变换可用于变核极限并且编码对这些极限单射。不能仅从一个模型的全格距唯一性推出 (S)。
 
 ## 首次离开的量词
 
@@ -337,7 +359,7 @@ $$
 
 由否定量词，存在 $\epsilon>0,\ R_0<\infty$，凡 $R_1\ge R_0,\ d(\mu_{J,R_1},X)<\epsilon$，所有 $R\ge R_1$ 均在 $\eta$ 球内。对此类核取任意 $R_i/R_{1,i}\to\infty$ 的列，任一弱极限的所有固定反向倍率仍在闭 $\eta$ 球内，因此仍为 $X$。这证明 (1)，甚至允许入口尺度变化，只要求末尺度与入口尺度之比发散。混合矩由各阶一致可积性得到。
 
-现在固定满足同律的核 $J_*$，特别允许 $J_*=J_{\rm nn}$。取一枚固定的 $R_1\ge R_0$ 使 $d(\mu_{J_*,R_1},X)<\epsilon/2$。由 [finite.md](finite.md) 的改键估计和临界点连续性，$\mu_{J,R_1}\to\mu_{J_*,R_1}$ 当 $J\to J_*$，于是得到核空间内的相对开放性。这里没有在整个核段上假设统一进入这个小球，故还不能沿那条段连续推到等权核。
+现在固定满足同律的核 $J_*$，特别允许 $J_*=J_{\rm nn}$。取一枚固定的 $R_1\ge R_0$ 使 $d(\mu_{J_*,R_1},X)<\epsilon/2$。由固定半径连续性，$\mu_{J,R_1}\to\mu_{J_*,R_1}$ 当 $J\to J_*$，于是得到核空间内的相对开放性。这里没有在整个核段上假设统一进入这个小球，故还不能沿那条段连续推到等权核。
 
 ## 另一个推论
 
@@ -363,27 +385,37 @@ $$
 
 对于两枚半径 $s$ 内的对称偶观测，只要用一次远端平均磁对将它们配平，余项对任意半径 $T$ 外读数的联合响应就多于体积一次严格幂。这个结论独立于固定场孤立步骤，不要求构造磁场律的导数。若轨道一直留在 $\mathcal U$，可逐 $U$ 用 $\operatorname{Av}_{\rm cube}A_s$ 的响应配平 $Z$。由 (4) 第二行（取一枚固定 $k$）系数一致有界，并有聚点。任取一聚点就有对所有 $T=2^j s$ 的同一余项界，且聚点唯一。若有两个不同聚点，(15) 相减会给 $V_s$ 的预测 $O_s(T^{-3-\tau})$，违反 (4) 第一行与 $\widehat B_R$ 的有界性。这个核上的热系数因而是由当前磁化场格律本身确定的。
 
-### 原格磁矩的收益
+### 原格磁矩的速度条件
 
-对 [原格得分][score] 的格上版本，第一阶条件差分由 (3) 获得。其全域平移消去使用两个不同标签的差分，先在不相交的小盒取条件均值，故不需要格上反射正性。标签最近距离只有 $O(m)$ 时用 $|\sigma|=1$ 支付，小盒互不相邻改成留 $2m$ 格缓冲。孤立对和三标记的分级估计只用奇偶混合与 (3)，高斯错配屏蔽用厚壳版。因此[原格投影][projection]也可传递，得到其中的中心迹 $Z=T_r^{[N^{1/8}]}(0;I)$，$N=R/r\gg1$，$N\le(\log r)^A$ 时
+以下说明若能在原格直接测到一个局部迹和速度关系，还能得到什么。这里的两个附加估计不进入 (1)。
+
+给定 $N=R/r\gg1$，$r$ 为奇整数。先假设有中心化、翻号偶、立方不变的格量 $Z$ 支撑在半径 $O(rN^{1/8})$ 内，对 $N\le(\log r)^A$ 有
 
 $$
           (t/r)^3\|P_t Z\|_2\le C_A
                      \qquad(rN^{1/4}\le t\le RN^2).
 $$
 
-这里依照该稿 $P_t$ 的单层 Markov 性全换为 $\Sigma_t$。平移连续性用 (8) 所用的统一开壳逼近，中心反演奇且翻号偶的一阶偏移费用由 (3) 给 $C(r/t)^{1+2\alpha}$，因而按尺度仍可和。取 $U=RN^2$，若 $[rN^{1/4},R]$ 的各格律都在 $\mathcal U$，从任一 $rN^{1/2}\le t\le R$ 向小端回溯整倍径，用 (14) 得
+取 $U=RN^2$，若 $[rN^{1/4},R]$ 的各格律都在 $\mathcal U$，从任一 $rN^{1/2}\le t\le R$ 向小端回溯整倍径，用 (14) 得
 
 $$
          (t/r)^3\|P_t Z\|_2\le C_A N^{-\zeta},
            \qquad 0<\zeta<\min\{\tau/4,2(3-\beta_*)\}.
 $$
 
-按 [伸缩导数 (2)][velocity]，每个固定分离构形的两点归一平滑 $n$ 点比 $C_n(\log R,\rho)$ 满足 $|\partial_{\log R}C_n|+|\partial_{\log\rho}C_n|\le C_A N^{-c_n}$，其中 $\rho\asymp N^{-2b_n}$，$c_n,b_n>0$ 独立于 $A$。该稿小环带的唯一共同系数用 [Kac 应力稿][stress] 的有号奇首项，或其 (2) 的行列式，以一枚固定距离的正磁窗作分母。分母是原始两点平均，有正下盖。任何单腿的小环带中心移到同一格点模板，取整只付 $O((\rho R)^{-1})$，在二点归一时共同系数相消。
+对任一固定分离构形 $(x_1,\ldots,x_n)$，取同一非负紧支光滑概率窗 $\phi$，记 $w_j(i)=(\rho R)^{-3}\phi((i-R x_j)/(\rho R))$，$B_j=\sum_i w_j(i)\sigma_i$，$C_n(\log R,\rho)$ 为 $\mathbf E\prod_j B_j$ 除以参考构形 $0,e_1$ 的两点均值的 $n/2$ 次幂。第二个附加估计是当上面的 $N^{-\zeta}$ 改善成立时，有
 
-因此对于从一个**统一有界入口半径**开始留在 $\mathcal U$ 的核，原格分离磁矩估计还能给出任意固定的对数负幂速度。确实，令 $N\asymp(\log R)^A$，$\rho=(\log R)^{-2A b_n}$，积分上述导数从 $\log R$ 到无穷花 $O((\log R)^{1-Ac_n})$。由 (3) 去窗只花 $O(\rho+(\rho R)^{-1})$。先定目标幂次，再取 $A$，即得该速度。这个附带论证采用 [原格得分][score] 至 [伸缩导数][velocity] 的候选推导，(1) 不依赖它。
+$$
+        |\partial_{\log R}C_n|+|\partial_{\log\rho}C_n|
+                      \le C_A N^{-c_n},\qquad
+              \rho\asymp N^{-2b_n},\qquad c_n,b_n>0
+$$
 
-**纯幂振幅。** 在 (1) 的核及其统一有界入口条件下，若接受这一附带论证，设 $\Delta$ 为最近邻场的磁维数，则有 $a(J)\in(0,\infty)$ 使对每个 $M<\infty$
+其中 $c_n,b_n$ 独立于 $A$。最近邻模型的有关伸缩公式可参照 [Huang，Theorem 34.1](https://hexagonmath.org/2612.02399v2)。这里不把该定理当成上述两项有限程假设的证明。
+
+对于从一个统一有界半径开始留在 $\mathcal U$ 的核，取 $N\asymp(\log R)^A$，$\rho=(\log R)^{-2A b_n}$，积分导数从 $\log R$ 到无穷花 $O((\log R)^{1-Ac_n})$。由 (3) 去窗只花 $O(\rho+(\rho R)^{-1})$。确实，各腿的相互分离小盒内可先取外条件，单站磁化界为 $C g_R$，移动 $\rho R$ 的额外费用至多 $C\rho g_R$。先定目标幂次，再取 $A$，即得固定分离比任意对数负幂的收敛速度。
+
+**纯幂振幅。** 在 (1) 的核及其统一有界入口条件下，若上述两项速度条件及 (3) 成立，设 $\Delta$ 为最近邻场的磁维数，则有 $a(J)\in(0,\infty)$ 使对每个 $M<\infty$
 
 $$
     \tag{16}
@@ -402,42 +434,97 @@ $$
 
 此处用分离二点核在单位轴距归一后的收敛和 (2) 的可积包络即可。对每个固定的分离点组，$R^{n\Delta}$ 乘原格 $n$ 点矩的极限等于 $a(J)^{n/2}$ 乘单位二点振幅的最近邻分离矩，误差也小于任意对数负幂。式 (16) 用了 (G) 及额外速度估计，单从归一全极限不能推出。
 
-[nn]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Model/UniqueLimit.lean#L29
-[nnp]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Model/Tangent.lean#L74
-[nnspace]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/Space.lean#L28
-[scalar]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Conformal/Radial/ScalarLevel.lean
-[field]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/field.md
-[vector]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/vector.md
-[stress]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/stress.md
-[conf]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/conformal.md
-[sector]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/sector.md
-[thin]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/thin.md
-[domain]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/domain.md
-[hit]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/hit.md
-[product]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/product.md
-[join]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/join.md
-[separation]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/separation.md
-[posterior]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/posterior.md
-[markov]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/markov.md
-[spectrum]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/shell/spectrum.md
-[score]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/shell/score.md
-[projection]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/shell/projection.md
-[velocity]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/shell/velocity.md
-[sphere]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/radial/space.md
-[base]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/field/base.md
-[point]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/local/point.md
-[translation]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/local/translation.md
-[separated]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/stress/separated.md
-[criterion]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/stress/trace.md
-[strip]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/strip.md
-[secant]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/curve.md
-[action]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/action.md
-[tangent]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/tangent.md
-[compact]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/compact.md
-[detect]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/detect.md
-[geometry]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/geometry.md
-[lift]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/lift.md
-[extension]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/extension.md
-[transfer]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/transfer.md
-[observe]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/observe.md
-[outer]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-conformal-locality/choice/drift/secant/outer.md
+
+## 原格频谱和任意有号磁窗
+
+这里不需谱假设 (G)。设 $\mathbb T^3=[-\pi,\pi]^3$ 取归一 Lebesgue 测度 $d_*k$，$\chi_s=\sum_{z\in Q_s}G(z)$，$w(k)=\chi_{\max(1,1/|k|)}$，$k\ne0$。在上面的有限程类有
+
+$$
+ \tag{17}
+    c\,w(k)\le \widehat G(k)\le C\,w(k)\quad\text{几乎处处},\qquad
+    \log\mathbf E\exp\!\left(t\sum_x f_x\sigma_x\right)
+                    \le C t^2\operatorname{Var}\!\left(\sum_x f_x\sigma_x\right)
+$$
+
+对所有有限实权 $f$ 及 $t\in\mathbb R$ 成立。$\widehat G$ 表谱密度，下述证明同时给出绝对连续性。从而任意变核切线也有相同常数的真实方差次高斯界，按 Schwartz 窗的二次范数完备化仍成立。下盖只用正臂和 (2)，无需格上反射正性。
+
+**下盖。** 取边长 $r\gg m$ 的格立方 $B$，以 $3r\mathbb Z^3$ 的子格复制。给定所有这些盒之外的自旋，各盒独立，盒内核只读厚边界。以
+
+$$
+        H_{xy}=\mathbf E\big[\operatorname{Cov}
+                      (\sigma_x,\sigma_y\mid\sigma_{B^c})\big],
+                     \qquad x,y\in B
+$$
+
+记一只盒的平均条件协方差。它是半正定矩阵，且由任意外图样下的 FKG 逐项非负。在中央半盒内，正臂给 $H_{xy}\ge G(x-y)-C q_r$。由 (2) 取小固定 $\lambda>0$，在该半盒内 $|x-y|_\infty\le\lambda r$ 时 $H_{xy}\ge c q_r$。故 $\sum_{x,y\in B}H_{xy}\ge c r^6 q_r$。
+
+用条件方差下盖总方差，再对复制阵列的 $3r$ 周期内平移取平均。对任意有限复权，得到
+
+$$
+     \int|\widehat f(k)|^2\,d\mu_G(k)
+       \ \ge\ \int|\widehat f(k)|^2
+           \underbrace{\frac{1}{(3r)^3}
+                    \sum_{x,y\in B} H_{xy}\cos(k\cdot(x-y))}_{b_r(k)}
+                    \,d_* k .
+$$
+
+$\mu_G$ 是平稳场的谱测度。三角多项式一致逼近连续函数的平方根给出测度序。$b_r\ge0$，而在 $|k|\le c_0/r$ 上每个余弦均至少 $1/2$，故 $b_r(k)\gtrsim r^3q_r$。取可数的二幂 $r$ 即得小频下盖。另取相互间距 $m+1$ 的单站阵列，条件方差由 $\sum_z K(z)$ 有界而有严格正常数下盖，处理剩余全部频率。
+
+**上盖与有号权。** 令 $L_0$ 是远大于 $m$ 的固定整数。用格帽 $\phi_{r,z}(x)=\prod_j(1-|x_j-z_j|/r)_+$ 在每个二幂 $r$ 的随机均匀偏移 $r$ 网格上分解恒一。单站自旋到 $Q_{L_0r}(z)$ 外的条件均值记作 $m_{r,z}(x)$，只读其厚边界。在帽支撑及一格邻域上，$|m_{r,z}|\le Cg_r,\ |\nabla m_{r,z}|\le Cg_r/r$。相邻两尺度的加权增量分解为
+
+$$
+     W_{r,z,z'}=\sum_x f_x \phi_{r,z}(x)\phi_{2r,z'}(x)
+                         \big(m_{r,z}(x)-m_{2r,z'}(x)\big).
+$$
+
+非零项的两盒嵌套，给定大盒外均值为零。读数的系数除 $f_x$ 外有同样的幅度和梯度界，令 $f_0$ 为 $|k|\le 1/r$ 的频率截断，其余写作 $\sum_j\nabla_j^* f_j$，$f_j$ 在高频上的乘子为 $(e^{ik_j}-1)/\sum_l|e^{ik_l}-1|^2$。离散分部求和给出确定上界 $A_{r,z,z'}\ge|W_{r,z,z'}|$，可取 $C g_r\sum_{Q_{r+1}(z)}(|f_0|+r^{-1}\sum_j |f_j|)$。由有界重叠、Cauchy 及 Plancherel，
+
+$$
+    \sum_{z,z'} A_{r,z,z'}^2
+       \le C\chi_r\int |\widehat f(k)|^2
+                       \min\{1,(r|k|)^{-2}\}\,d_* k.
+$$
+
+对数尺度每隔 $k_0$ 取一档，同档再分固定种颜色使大盒及缓冲互不相交。每项只在其大盒不碰同一余类更大尺度的任一厚边界时保留。给定本项两份平移，碰到尺度 $r'>r$ 的概率至多 $C(L_0 r+m)/r'$，故定 $k_0$ 足够大后条件保留率 $\ge1/2$。乘保留率倒数，先固定全部几何，从大到小得到有界鞅差。合并颜色、尺度余类和初始单站项，再对几何用 Jensen 恢复望远镜原和。末端预测由 $g_r\to0$ 消失。于是
+
+$$
+   \log \mathbf E e^{t\sum f_x\sigma_x}
+    \le C t^2\int |\widehat f(k)|^2
+         \left[1+\sum_{r\ \mathrm{二幂}}\chi_r\min\{1,(r|k|)^{-2}\}\right]d_* k
+    \le C't^2\int |\widehat f|^2 w\,d_* k .
+$$
+
+末步使用 $\chi_R/\chi_r$ 在 $(R/r)^{3-2\gamma}$ 与 $(R/r)^{3-2\alpha}$ 的常数倍之间，且 $3-2\alpha<2$。$w$ 局部可积。取 $t\to0$ 再对复权分实虚部即得谱上盖。与已证下盖合并给 (17)。极限场用二阶矩收敛和 Fatou 即可。
+
+
+
+## 从分离速度到任意 Schwartz 窗
+
+给出另一项单独的速率假设。对每个固定阶 $n\ge2$，给定分离构形 $x_1,\ldots,x_n$，写
+
+$$
+   B=2+\max_j|x_j|+\max_{j\ne l}|x_j-x_l|^{-1}.
+$$
+
+设 $C_n^*$ 为最近邻场在单位二点振幅下的分离核。要求某些 $\eta_n>0,\ C_n<\infty$ 对 $R\ge C_n B^{C_n}$ 满足
+
+$$
+   \tag{18}
+   \left|g_R^{-n}\,\mathbf E\prod_{j=1}^n\sigma_{\lfloor R x_j\rfloor}
+                     -C_n^*(x_1,\ldots,x_n)\right|
+                   \le C_n B^{C_n}R^{-\eta_n}.
+$$
+
+对参考双点重做 (16) 的乘法望远镜，振幅余项可用正幂。设 (18) 在所考虑的核上一致成立，则可证明每个固定阶的 Schwartz 混合矩也有幂速度，允许测试支撑重叠。
+
+将格点场写成格胞常值 $R^\Delta\sigma_{\lfloor R x\rfloor}$。在 $|x_j|\le R^\nu$、最小距离 $\ge R^{-\nu}$ 上用上一界，$\nu$ 取充分小，乘积测试的 $L^1$ 范数有界。余下区域用 Schwartz 乘积权作有限测度，原格与极限两边的 $n$ 点核都有一致二次范数。确实 Wick 中每个点只参与一条配对，短距平方包络 $|x-y|^{-4\gamma}$ 可积，长距有界，近点取整下界用 $1\vee|i-j|$。余区测度至多 $C R^{-3\nu}$ 加任意 Schwartz 尾幂。Cauchy 给余区严格负幂。格胞积分改回原始格站求和的费用为 $O(R^{-1})$，用一次测试导数及相同包络。最后用 $p,p$ 的二阶式消去 $a(J)$，得到
+
+$$
+    \tag{19}
+       \left|\mathbf E\prod_{j=1}^n X_{J,1/R}(f_j)
+                         -\mathbf E\prod_{j=1}^n X(f_j)\right|
+                    \le C(n,p,\mathbf f) R^{-\xi_n},
+                    \qquad \xi_n>0 .
+$$
+
+$n=1$ 及全部奇数阶由翻号对称直接为零。(18) 是额外假设，有限程模型的归一极限即使存在也不自动附带该速度。

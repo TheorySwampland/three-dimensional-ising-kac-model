@@ -6,7 +6,7 @@
 
 ## 最近邻端
 
-查阅本机与题给版本一致的 [UniqueCFT 定理](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Comparator/Unique.lean#L13)、[方差单位推论](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Model/Tangent.lean#L74) 与 [全格距化](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Limit/Equivalence.lean#L36)。每次固定同一个最近邻临界自由态 $\nu$。其 [NormalizationTest](https://github.com/TheoryLandscape/three-dimensional-ising-model/blob/0ba07c4ef6e8796826458b18cc4a89f8ba87ed48/QFTModel/Ising3D/Definition.lean#L127) 恰允许题设非零非负 Schwartz 窗。$\nu$ 的这个单位下有非零的唯一全极限 $X_{\rm nn}$。不同耦合的极限不能直接代入同一 $\nu$ 的分类。本单元未重新编译上游 Lean，也未将新增数学稿形式化。
+依据 [UniqueCFT 定理](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Comparator/Unique.lean#L13)、[方差单位推论](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Model/Tangent.lean#L74) 与 [全格距化](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Limit/Equivalence.lean#L36)。每次固定同一个最近邻临界自由态 $\nu$。其 [NormalizationTest](https://github.com/TheoryLandscape/three-dimensional-ising-model/blob/0ba07c4ef6e8796826458b18cc4a89f8ba87ed48/QFTModel/Ising3D/Definition.lean#L127) 恰允许题设非零非负 Schwartz 窗。$\nu$ 的这个单位下有非零的唯一全极限 $X_{\rm nn}$。不同耦合的极限不能直接代入同一 $\nu$ 的分类。这里引用上游定理，新增数学稿未形式化。
 
 ## 现有比较
 
@@ -39,3 +39,7 @@ $$
 * [偶扇区谱界](../work/even.md)从有号场不等式约束磁对读出的各层系数。重数或磁对看不见的层还须另证。
 
 这些局部结论即便建立，也要继续控制参数延拓，才能抵达 24 键等权核。
+
+## 坐标平面的精确分隔
+
+[坐标站镜的装饰变换](../work/decoration.md)适用于坐标跨度至多一的键再加轴向二步键，包含 $0<|z|_1\le2$ 等权情形。把全部二步键同时拆成对称的两条键，每个格点另放三个辅助自旋。原自旋的边际和各阶磁矩完全不变。给定扩充的坐标面，两侧精确独立同律。因而最近邻的两半壳平方根分解可在格上使用。此方法单独给出沿一枚核选取极限的输入，仍须加跨核比较。
