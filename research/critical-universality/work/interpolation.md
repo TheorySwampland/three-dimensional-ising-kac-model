@@ -1,8 +1,9 @@
 # 临界插值、切向热荷与磁场律
 
-本文给出三个不同强度的结果，均在原格坐标下比较。记 $R=a^{-1}$，$A(z)=\mathbf1_{\{|z|_1=1\}}$，$B$ 是对称、非负、有限支撑核，$B(0)=0$，$J_t=A+tB$，$0\le t\le1$。特别可取 $B=\mathbf1_{\{|z|_1=2\}}$。写 $\beta(t)=\beta_c(J_t)$，$K_t=\beta(t)J_t$。无向键在 Boltzmann 指数中计一次。
+本文给出四种结果，均在原格坐标下比较。记 $R=a^{-1}$，$A(z)=\mathbf1_{\{|z|_1=1\}}$，$B$ 是对称、非负、有限支撑核，$B(0)=0$，$J_t=A+tB$，$0\le t\le1$。特别可取 $B=\mathbf1_{\{|z|_1=2\}}$。写 $\beta(t)=\beta_c(J_t)$，$K_t=\beta(t)J_t$。无向键在 Boltzmann 指数中计一次。
 
 * **只用最近邻端与经典不等式。** 对 $t_R\chi_R^{\rm nn}\to0$，两端在各自精确临界点的磁场有相同极限律。$\chi_R^{\rm nn}=\sum_{|x|_\infty\le R}G_{\rm nn}(x)$。允许 $t_R=R^{-2+\epsilon}$，其中 $\epsilon>0$ 取充分小。另有固定任意 $t$ 的全阶原格单调夹逼，夹逼中的最近邻温度一般偏离临界。
+* **单端热首项与正锥的条件推论。** (22)–(31) 在最近邻端识别临界面方向并给严格幂余项，(32)–(38) 用这一余项和多尺度累积量克服普通调温窗口。两步都不要求其它核已有临界幂。
 * **路径上一致热首项的条件推论。** 只要求精确临界点的估计。普通热首项的余量多出任意严格幂，即能识别 $\beta'$，得到 $C^{1,\alpha}$ 正则性，以及比调温窗口 $T_R^{-1}$ 宽一个严格幂的跨核比较。识别使用环面上两个距离的二点比和一维变量代换。无需对无限体积临界能量求导，也无需假设比热发散。
 * **固定两端的充分条件。** 对一枚具体的立方不变有号双键密度，若扣热后的外部条件期望有 $O(r^{-3-\epsilon})$ 界，加上奇通道首项，就推出全律。可将幂界放宽至共同的可和包络。下面给出消去接触项的证明，并允许环面上先走一条有限尺寸调温曲线。
 
@@ -72,7 +73,7 @@ $$
   \tag{4}
 $$
 
-$m_s^+$ 为距离 $s$ 处起全正边界的中心磁化。已对照本机 Lean 的 [严格滑动幂](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Lattice/BubbleFinal.lean#L34)、[根号幂定义](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Lattice/BubbleSliding.lean#L29) 与 [正臂估计](https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Lattice/Wiring/Arm.lean#L67)。其中 $\nu$ 是最近邻临界态，范围为所有半径。在本机源码 `research/ising-i-lean/output/IsingI/Wired/Basic.lean` 的 `wiredArm (r+1)` 为半宽 $r$ 盒的正边界磁化。最近邻 MMS 与 (4) 给 $G_{\rm nn}(x)\asymp g_{1+|x|_\infty}^2$，故 $\chi_R^{\rm nn}\asymp R^3g_R^2\lesssim R^{3-2a_0}$。题设最近邻标准差 $s_R\asymp_p R^3g_R$，下盖取 $p$ 的一个正平台，上盖按单位物理盒分拆求和。于是 $0<\epsilon<2a_0-1$ 可用于上文的显式 $t_R$。
+$m_s^+$ 为距离 $s$ 处起全正边界的中心磁化。所用无限格输入见 [Huang，式 (3.9)、推论 5.5](https://hexagonmath.org/pdf/2612.02399v2#page=39) 与 [定理 14.8](https://hexagonmath.org/pdf/2612.02399v2#page=77)。最近邻 MMS 与 (4) 给 $G_{\rm nn}(x)\asymp g_{1+|x|_\infty}^2$，故 $\chi_R^{\rm nn}\asymp R^3g_R^2\lesssim R^{3-2a_0}$。题设最近邻标准差 $s_R\asymp_p R^3g_R$，下盖取 $p$ 的一个正平台，上盖按单位物理盒分拆求和。于是 $0<\epsilon<2a_0-1$ 可用于上文的显式 $t_R$。
 
 ### 自由盒内的变化
 
@@ -117,7 +118,7 @@ $$
           C_f g_{L/2}/g_R+C_{M,f}\delta_R\chi_L^{\rm nn}.
 $$
 
-先送 $R\to\infty$ 再送 $M\to\infty$ 即可。对有限组窗同时耦合也成立。高阶一致可积性可在每个半宽 $R$ 的小盒中直接取得。对非负有界权，正边界下沿该权加正场，二阶导数至多为自由盒零场方差，由上述行和界至多 $C s_R^2$。正边界初始均值至多 $C s_R$。于是上尾有统一高斯界，下尾用负边界对称，任意实窗可拆正负部。小盒中心任取，所有常数一致。利用单位物理盒上 Schwartz 上确界可和，Minkowski 给各阶尾截断，也给统一二阶 Schwartz 半范数。核空间的 Lévy 连续定理或 Hermite 负阶紧性遂给 $\mathcal S'$ 收敛。最近邻端的极限与规范见[最近邻证明入口](../input/README.md)。
+先送 $R\to\infty$ 再送 $M\to\infty$ 即可。对有限组窗同时耦合也成立。高阶一致可积性可在每个半宽 $R$ 的小盒中直接取得。对非负有界权，正边界下沿该权加正场，二阶导数至多为自由盒零场方差，由上述行和界至多 $C s_R^2$。正边界初始均值至多 $C s_R$。于是上尾有统一高斯界，下尾用负边界对称，任意实窗可拆正负部。小盒中心任取，所有常数一致。利用单位物理盒上 Schwartz 上确界可和，Minkowski 给各阶尾截断，也给统一二阶 Schwartz 半范数。核空间的 Lévy 连续定理或 Hermite 负阶紧性遂给 $\mathcal S'$ 收敛。[Huang，定理 1.1](https://hexagonmath.org/2612.02399v2) 以高斯窗规范给出最近邻临界的全极限与全部混合矩。因任意非零非负 $p$ 在该极限下方差严格为正，方差换元得到这里所用的最近邻场。
 
 ## 只在精确临界处要求的输入
 
@@ -156,7 +157,7 @@ $$
        \tag{8}
    $$
 
-全部 (5)–(8) 只在无限格临界自由态要求。若已有热线性泛函 $\ell_t$，则候选为 $\lambda(t)=\ell_t(B_0)/\ell_t((J_t)_0)$。最近邻旧稿的 [热首项 (1)](https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/rank.md)、[热双臂分离 (1)](https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/separation.md)、[奇首项 (2)](https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/higher/signed.md) 及 [热协向量 (3)–(5)](https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261213-single-source-dynamics/work/thermal.md) 给出对应候选机制。后者所用 $d<2$ 强于这里的 $d<3$。仅知道每个固定核各有一组常数还需交代一致性。
+全部 (5)–(8) 只在无限格临界自由态要求。若已有热线性泛函 $\ell_t$，则候选为 $\lambda(t)=\ell_t(B_0)/\ell_t((J_t)_0)$。本文将 (5)–(8) 视为明确的数学前件。即使最近邻的磁幂与极限已知，热投影尺度、正下盖和有号余量仍需论证。仅知道每个固定核各有一组常数还需交代一致性。
 
 ## 有限环面的热响应
 
@@ -266,7 +267,7 @@ $$
 
 端点取单侧导数。又由 (11)–(13) 知 $|\lambda_L'|\lesssim T_L\lesssim L^{3-e}$。取 $L\asymp |s-t|^{-1/(3-e+\gamma)}$，由 (14) 第一式得 $\lambda\in C^{0,\alpha}$，$\alpha=\gamma/(3-e+\gamma)$，故 $\beta\in C^{1,\alpha}$。此处没有预设真正的热临界指数存在。
 
-## 比热窗口更宽的跨核比较
+## 超出调温窗口的跨核比较
 
 由 (15)，$K'_t=\beta(t)W(t)$。于是再由 (12) 及 (11) 的对数微分，
 
@@ -352,3 +353,377 @@ $$
 取 $q>1$ 使 $2bq<3$，每个配对乘积在 $R^{-3n}$ 倍计数测度下的 $L^q$ 范数一致有界。删掉的集合测度为 $O(\varepsilon^3+R^{-3})$，故 Hölder 足够。保留项按分离比较逐项同一误差上盖。单位物理盒上的磁矩由同一 Wick 界控制，Schwartz 尾可用 Minkowski 去掉。各自 $p$ 方差在这个单位下一致正且有上界，故可同时换回题设单位。Wick 给指数矩确定性和统一二阶半范数，与 (3) 后的紧性论证相同，得到全部联合律及场律比较。
 
 若只在有限环面上走 (18)，使用者仍需给出两端确实趋于各自无限格临界模型的输入。举例而言，在固定 $R$ 先沿 $L\to\infty$，两端耦合趋于所需临界耦合且临界 Gibbs 态唯一，就由局部 DLR 紧性传递全部固定构形。若 $L/R$ 固定、最后再令其趋无穷，需要另有 (9) 式的近似或相应窗口夹逼。仅有端点逆温随 $L$ 趋于临界，没有速率时不能直接将 $R$ 取成 $L$ 的固定比例。
+
+## 单端识别临界曲线的导数
+
+还可以撤掉 (15) 在**其它核**上的全部输入。这里给出不同的证明，使用最近邻的双副本正锥。它得到右导数和带严格幂的局部线性化余项。在最近邻以外的基点，若有同样的正锥估计，改用固定厚度的分隔层即可。下文只陈述最近邻基点，以免把迁移当作已知。
+
+记 $\beta_0=\beta(0)$。假设 (4) 及 (5)–(8) 在 $t=0$ 成立，写 $\lambda_0=\lambda(0)$，$W=B-\lambda_0 A$。增加下文列出的最近邻双副本正锥输入。则对某个 $\kappa>0$ 有
+
+$$
+  \left|(1+t\lambda_0)\beta(t)-(1+s\lambda_0)\beta(s)\right|
+                \le C(t-s)t^\kappa\quad(0\le s\le t\ll1).
+    \tag{22}
+$$
+
+特别 $\beta'(0+)=-\beta_0\lambda_0$，且 $K_t=K_0+\beta_0 t W+O(t^{1+\kappa})$。该结论只依赖基点的投影与正锥，**没有**在另一枚核预设热尺度、临界连续性或临界曲线可微性。正锥的严格配对在下文列作独立前件。
+
+### 任意有限环面上的平移平均
+
+在任意平移不变的铁磁环面上，零外场，边长 $L$，令
+
+$$
+  S=\sum_x\sigma_x,\qquad \chi=L^{-3}E S^2,\qquad
+  N(F)=\operatorname{Cov}(F,S^2),\quad N_A=N(A_0)>0 .
+$$
+
+$N_A$ 正由 GKS 及单键方差得到。对全部位置有
+
+$$
+      0\le N(\sigma_x\sigma_y)\le C |x-y|_1^2 N_A .
+      \tag{23}
+$$
+
+这是 [Goel 的热指数稿 §1，式 (1.10) 前](https://hexagonmath.org/pdf/2612.03280v1#page=4) 中距离观察的有限图版本。由 [Ding–Song–Sun 推论 1.3](https://arxiv.org/abs/2107.09243)，任意两站的截断二点沿任意有号外场方向在零处取最大。故 $(-\kappa_4(\sigma_x,\sigma_y,S,S))_{x,y}$ 为正半定矩阵，办法是对每对固定站沿有号外场求二阶导，再对这两站求和。其对角为 $2\chi^2$，非对角为 $2\chi^2-N(\sigma_x\sigma_y)$，所以 $\sqrt{2N(\sigma_x\sigma_y)}$ 是 Hilbert 距离。每个近邻步的平方距离至多 $2N_A$，沿最短路即得 (23)。不要求核中所有位移强度相同。
+
+用独立副本 $\sigma,\tau$，$\mathcal I F=(F(\sigma)-F(\tau))/\sqrt2$，记 $S_O=\sum_{x\in O}\sigma_x$。对任意子集 $O$ 和读两份自旋在 $Q_M$ 的任意有界函数 $F$，有
+
+$$
+  \left| E^{\otimes2}\big[F\mathcal I(S_O^2)\big]\right|
+              \le C M^8 N_A\|F\|_\infty\qquad(1\le M<L/4).
+     \tag{24}
+$$
+
+确实，令 $D_x=(\sigma_x-\tau_x)/2, C_x=(\sigma_x+\tau_x)/2$，则 $\mathcal I(S_O^2)=2\sqrt2\sum_{a,b\in O}D_a C_b$。给定异号域、同号域并在各域作双倍耦合的 FK 展开，每个簇的符号独立公平。要有贡献，$a,b$ 必须分属异号、同号域且两簇都触及 $Q_M$。对触点 $i,j$ 求和，上盖为 $\|F\|_\infty$ 乘 $\sum_{a,b,i,j}E[D_a C_b D_i C_j]$ 及固定因子。后者各项非负，放宽 $a,b$ 到全图后按 $D_i C_j+C_iD_j$ 合成，至多 $C\sum_{i,j\in Q_M}N(\sigma_i\sigma_j)$，用 (23) 得证。
+
+取 $O=Q_{2M}^c$，$U$ 是支撑在原点固定盒内的有界单副本函数。则
+
+$$
+                |N(U)-\operatorname{Cov}(U,S_O^2)|\le C_U M^3\chi.
+      \tag{25}
+$$
+
+对任意 $a$，若 $b$ 的单副本 FK 簇未触及 $\operatorname{supp} U\cup\{a\}$，翻该簇使 $U\sigma_a\sigma_b$ 的贡献为零。故对 $b$ 求绝对值和至多 $C_U\chi$，减均值项同样。再对 $a\in Q_{2M}$ 求和计入两种顺序。
+
+### 只把内盒换回最近邻
+
+令原环面耦合为 $K$，$\delta=\sup_x\sum_y |K(x,y)-K_0(x,y)|$，作用半径固定。取 $M$ 大于键程的十倍，$L>16M$ 且 $\delta M^{11}\le1$。将所有至少一个端点在 $Q_M$ 的耦合改成 $K_0$，得到非齐次环面 $\widetilde\mu$。改动只读 $Q_{2M}$，双副本 Radon–Nikodym 密度与一的差一致至多 $C\delta M^3$。将密度差放进 (24)，可知在 $Q_{2M}$ 内，有号测度
+
+$$
+       Y(F)=\widetilde E^{\otimes2}[F\mathcal I(S_O^2)]/N_A
+$$
+
+与原环面相应读数的差至多 $C\delta M^{11}\|F\|_\infty$，且 $\|Y\|_{\rm TV}\le C M^8$。分母始终用原环面。由于 $\operatorname{Cov}(A_0,S_O^2)\le N_A$，
+
+$$
+       0\le Y(\mathcal I A_0)\le C,\qquad
+       |Y(\mathcal I U)-N(U)/N_A|
+             \le C_U(\delta M^{11}+M^3\chi/N_A).
+      \tag{26}
+$$
+
+第一项非负也可直接用改后铁磁图的 GKS。换回来的区域内现在是精确的最近邻环带，外部 $S_O^2$ 不改动该区域的条件规格。
+
+### 反向正锥与多项式增长的消去
+
+以下说明所需的双副本条件。取大整数 $D$，$r_j=D^j$，$\Sigma_j=\partial Q_{r_j}$，用临界最近邻无限自由态的双副本面边际 $\pi_j$。在交换两份及交换后同时改号这两种操作下均为奇的空间记作 $\mathscr H_j$。$T_{ij}$ 表从内面 $i$ 到外面 $j$ 的条件期望，伴随 $T_{ij}^*$ 反向。在面上固定两副本重叠标记 $q=\sigma\tau$，内、外配分分别记 $u_j,v_j$，面内边归内侧，$\pi_j\propto u_j v_j$。对第一份自旋取 Fourier 系数。$u_j f$ 系数非负定义正向锥 $\mathscr C_j^+$，$v_j f$ 系数非负定义反向锥 $\mathscr C_j^-$。互为对偶，$T$ 与 $T^*$ 各保持对应的锥。要用的分析输入是
+
+* $\|T_{j-1,j}^*\|_{1\to\infty}\le C$。相邻这里指半径比 $D$，由图样相对密度上盖足够。
+* 对任意 $\eta>0$ 有固定 $m,c_\eta>0$，$i$ 足够大、$j=i+m$ 时，对于 $a\in\mathscr C_i^+,f\in\mathscr C_j^-$，若 $\|a\|_\infty,\|f\|_\infty\le1$，$\|T_{i,i+1}a\|_2,\|T_{j-1,j}^* f\|_2\ge\eta$，则 $\langle T_{ij}a,f\rangle\ge c_\eta$。
+
+置 $a_j=E_{\rm nn}^{\otimes2}[\mathcal I A_0\mid\Sigma_j]/h_{r_j}$，$y_j$ 为 $Y$ 在 $\Sigma_j$ 的密度，相对于 $\pi_j$，只取 $r_j\le M/2$。则
+
+$$
+   a_j\in\mathscr C_j^+,\quad y_j\in\mathscr C_j^-,
+   \quad T_{ij}a_i=(h_{r_j}/h_{r_i})a_j,\quad T_{ij}^* y_j=y_i,
+   \quad \langle a_j,y_j\rangle=Y(\mathcal I A_0)/h_{r_j}.
+   \tag{27}
+$$
+
+传递及末式只用相同的内侧最近邻条件规格。反向锥是此处换内盒的原因。将外部重叠逐一固定后，外部的双副本键权在各域上的 Fourier 系数非负，$\mathcal I(S_O^2)$ 也是非负系数的和。对外部符号求和只保留偶次项。因内配分恰为 $u_j$，除去 $\pi_j$ 后正是 $v_j y_j$ 具有非负系数；无须 $\widetilde\mu$ 的外部和最近邻相同。正向锥同理。
+
+由 (6)，$\|a_j\|_\infty\le C$。由 (7) 和 (4)，$\|a_j\|_2\ge c$，从而 $\|T_{j,j+1}a_j\|_2\ge c'$。说明下盖的一个细节。取 $r$ 为 $r_j$ 足够大的固定倍，把 (7) 中各合格 $z$ 平移到原点，对相应 $\sigma_{-z}\sigma_{re_1-z}$ 求和并除以 $r^3g_r^2$，所得测试在外侧。其二次范数有界，因为 Wick 中同向与交叉配对都可由 $\sum_{Q_{Cr}} G^2\lesssim r^3 g_r^4$ 和 Cauchy 控制；这里用 $b_0<3/4$。与 $A_0$ 的协方差至少 $c h_r$，两个副本作 $\mathcal I$ 即得下盖。
+
+对任意 $\varepsilon>0$，充分大 $j$ 上有
+
+$$
+     \|y_{j-2}\|_1\le\varepsilon \|y_j\|_1+C_\varepsilon/h_{r_j}.
+     \tag{28}
+$$
+
+若第一项不够，令 $f=T_{j-1,j}^*y_j/\|y_j\|_1$，则 $\|f\|_\infty\le C$，$\|T_{j-2,j-1}^*f\|_2>\varepsilon$。与 $a_{j-1-m}$ 用上面的严格配对，常数除回后得到 $\langle a_j,y_j\rangle\ge c_\varepsilon\|y_j\|_1$，再用 (26)、(27) 及伴随的普通一次范数收缩。这里 $m$ 依赖 $\varepsilon$ 但不依赖半径。
+
+从 $r_j\asymp M$ 逆推到 $r_i\asymp\sqrt M$，取同奇偶下标，选 $\varepsilon$ 使 $\varepsilon D^{2d}<1/2$ 且 $\varepsilon<D^{-40}$。初值 $C M^8$ 乘 $\varepsilon^{(j-i)/2}$ 趋零，非齐次项由 (5) 给出 $\|y_i\|_1\le C/h_{r_i}$。将 $\mathcal I W_0$ 先投到 $\Sigma_i$，由 (8) 及相同内规格，
+
+$$
+    |Y(\mathcal I W_0)|\le C M^{-\gamma_0/2}.
+$$
+
+所以 (26) 给出完全有限体积的比值式
+
+$$
+  \boxed{\quad
+     |N(B_0)/N_A-\lambda_0|
+        \le C\left(M^{-\gamma_0/2}
+                  +\delta M^{11}+M^3\chi/N_A\right).
+          \quad}
+    \tag{29}
+$$
+
+在这一推导中，正锥的双向严格配对只对最近邻临界环带使用。若仅知道一个孤立的绝对余项 (8)，则上面的 $M^8$ 初值未必能靠它单独消掉。
+
+### 按易感率水准积分
+
+取 $H\to\infty$ 及充分大的 $L=L(H)\to\infty$ 满足 $L^3>H^2$。在周期环面上，对 $H\le m\le H^2$ 用 $\chi_{L,bJ_t}=m$ 定义 $b=b_{L,m}(t)$。函数自 $1$ 严格增至 $L^3$，正性来自 GKS 和近邻键的本身方差。故隐函数光滑，且
+
+$$
+       \partial_b\chi=N_A+tN(B_0),\qquad
+       b_{L,m}'(t)=-b_{L,m}(t)\frac{u}{1+tu},\qquad
+       u=N(B_0)/N_A\in[0,C_B].
+    \tag{30}
+$$
+
+最后用 (23)。有 $b_{L,m}(t)\to\beta(t)$ 对 $m,t$ 一致。固定 $t$ 时，若 $b<\beta(t)$，由 [Duminil-Copin–Tassion 的有限集判据](https://arxiv.org/abs/1502.03050) 存在固定 $V\ni0$ 的 Simon 出界系数 $\phi_b(V)<1$。环面足够大时该集合的出界和不变，对 Simon 不等式求和得 $\chi\le |V|+\phi_b(V)\chi$。若 $b>\beta(t)$，无限格自由易感率无穷。否则足够大的盒有 $\phi_b(V)<1$，与临界阈值矛盾。为不要求临界附近的定量耗尽速率，选取 $L(H)$ 为如下对角序列。对有理 $t$ 及有理 $b>\beta(t)$ 列成可数表，逐项用固定自由盒使有限个要求的下盖超过 $H^2$，使每一固定要求最终都在表内。对另外一侧同理。由 $t\mapsto b_{L,m}(t)$ 单调和 $\beta$ 连续得到对全部 $m,t$ 的一致收敛。下文只取这样的对角序列。
+
+固定 $t$，按概率 $dm/(m\log H)$ 平均。由 (30) 换元，
+
+$$
+    \frac1{\log H}\int_H^{H^2}\frac{\chi}{N_A}\frac{dm}m
+     =\frac1{\log H}\int_{b_{L,H}(t)}^{b_{L,H^2}(t)}
+                              (1+t u)\,db
+     \le C/\log H .
+    \tag{31}
+$$
+
+因而无需逐点下盖 $N_A/\chi$。对 $0\le s\le v\le t\ll1$，在 $b_{L,m}(v)J_v$ 上有 $\delta\lesssim t+o_H(1)$。令 $M=\lfloor t^{-1/22}\rfloor$，先固定 $t$ 送 $H\to\infty$。由 (29)、(31)，$|u-\lambda_0|$ 的水准平均至多 $C(t^{\gamma_0/44}+t^{1/2})+o_H(1)$。而
+
+$$
+    \frac{d}{dv}[(1+v\lambda_0)b_{L,m}(v)]
+              = b_{L,m}(v)\frac{\lambda_0-u}{1+vu}.
+$$
+
+先在 $[s,t]$ 积分再作水准平均并取极限，给出 (22)，可取 $\kappa=\min(1/2,\gamma_0/44)$。若同一有限支撑内 $B$ 在有界集合中变化，(8) 可由有限多个键基向量线性合成，所有步骤的常数可统一。
+
+## 只在最近邻端得到超出调温窗口的比较
+
+以下使用 (22) 的全部最近邻输入，不需要 (5)–(8) 在 $t>0$ 成立。另有一个有限图输入，具体为从环面两点的局部双侧幂界推出同尺度全正边界磁化上界，见本节末尾。
+
+取 $0<\rho<\gamma_0$ 充分小，使
+
+$$
+    \rho<\kappa(3-d-\rho),\qquad d+2\rho<3,
+    \quad b_s^*=h_s s^{-\rho},\qquad T_s^*=s^3 b_s^* .
+$$
+
+令 $t_R\ge0$ 满足
+
+$$
+                    t_R T_R^*\longrightarrow0 .
+    \tag{32}
+$$
+
+则 $K_{t_R}$ 的任意无限体积 Gibbs 态在最近邻临界标准差下趋于最近邻磁场，全部 Schwartz 混合矩也趋于相同极限。因此自身 $p$ 方差与最近邻方差之比趋一。这里 $T_R^*=T_R R^{-\rho}$，对调温窗口确实多出一个严格幂。证明的核心是把有号插入在分离区域的首项消去，延续到**任意阶**热扰动。接触的纯热低阶累积量允许大于 $T_R^*$ 对应的尺度。
+
+### 单标签的上盖
+
+固定任意大的常数 $M$，令 $L=\lceil MR\rceil$。在最近邻临界环面上，$t=t_R>0$ 时写
+
+$$
+    K_t-K_0=tD,\qquad D=\beta_0 W+O(t^\kappa),\quad
+    U_z=D_z-E_L D_z,\qquad H=\sum_z U_z .
+$$
+
+因 $T_R^*\gtrsim R^{3-d-\rho}$，有 $t^\kappa=o(L^{-\rho})$。故 (6)、(8) 的环面版本给出
+
+$$
+                   \|P_s U_z\|_\infty\le C b_s^*
+                     \quad(1\le s\le L/8).
+    \tag{33}
+$$
+
+$\beta_0 W$ 在此为方向而非改变后的作用量。$t=0$ 时无须比较。以下只用 $D$ 的支撑、范数上界和 (33)。
+
+### 树上权重
+
+以下估计有两点需要说明。第一处是合并两枚以上热标后允许只剩普通热投影 (6)，不再假定 (33)。第二处是允许任意 $d<3$，相应增加扣除阶数。
+
+选 $d+2\rho<q<3$，再取整数 $m\ge3$ 充分大，使
+
+$$
+     q(1+1/m)<3,\qquad 2(b_0+q/m)<3,\qquad 2b_0\le (m-1)q/m .
+    \tag{34}
+$$
+
+起初可将 $q$ 选在 $\max(d+2\rho,2b_0)$ 和三之间。$b_0$ 取 (4) 的磁指数上界。取一组热标 $A'$ 和磁标 $I$，热标 $i$ 置于 $z_i$，磁标 $j$ 置于 $x_j$，允许重合，标号可区分。位置距离 $d_{ij}$ 用环面距离加一。定义
+
+$$
+   H_{A'}=\sum_{\mathcal P}
+          \prod_{C\in\mathcal P}[-\kappa_C]
+          \prod_{i\in A'\setminus\bigcup\mathcal P} U_{z_i},
+      \qquad H_{A',I}=H_{A'}\prod_{j\in I}\sigma_{x_j}.
+$$
+
+$\mathcal P$ 遍历互不相交的热标块族，每块大小从二至 $m$，$\kappa_C$ 为该块的联合累积量。矩与累积量分拆给 $E_L H_{A'}=0$ 当 $1\le|A'|\le m$。在尺度 $l$ 的边权取 $(l/d_{ij})^q$。纯热组记 $\tau_l$ 为生成树的最大权积；有磁标时记为每棵树恰有一枚磁标的覆盖森林的最大权积。孤点树权一。$d_j^I$ 为该磁标到另一磁标最近的距离，单标取无穷。
+
+给 $1\le |A'|+|I|\le m$，令 $s$ 为直径加一，$l$ 大于 $s$ 充分大的常数倍。设 $k=|A'|$，则
+
+$$
+ \begin{aligned}
+   |\kappa_{A'}|&\le C (b_s^*)^k\tau_s
+                                 &&(I=\varnothing),\\
+   \|P_l H_{A'}\|_\infty&\le C (b_l^*)^k\tau_l
+                                 &&(I=\varnothing),\\
+   \|P_l H_{A',I}\|_\infty&\le C (b_l^*)^k\tau_l
+               \prod_{j\in I} g_{\min(l,d_j^I)}
+                                 &&(I\ne\varnothing).
+ \end{aligned}
+    \tag{35}
+$$
+
+投影要求该盒在局部坐标内。若只需当前尺度的界，盒外到标组距离为 $s$ 的固定正比例时，可在各标周围取分开的更小缓冲，同样以 $l\asymp s$ 计。
+
+按总标数归纳。单热标用 (33)，单磁标用正臂或 (6)。取总标数至多 $m$ 的组，在逐次缩小的 $\binom m2+1$ 个固定比值间隔中选一个不含点距的间隔，按较小阈值的近邻图分组，使组间隔开 $c s$，组径比组距小充分多，各小组有互隔盒。先固定 $\mathcal P$ 中所有跨组块。它们有直径 $\asymp s$，各按归纳的第一式处理；正在证明第一式时先略去全组本身。小组的剩余标重新求和正是小组的 $H$，按各自 $cs$ 级的条件上盖相乘。若小组只余一枚磁标，其在组内和全组的截断磁距相差至多常数倍。把纯热树各添一条边接到带磁标的树，或在无磁标时将纯热树接成一棵树，这些新边在 $s$ 级的权至少为固定正常数。于是得到当前尺度的三项上盖。纯热第一项用 $E_L H_{A'}=0$ 解出略去的累积量。有限重合距离的起步由标签有界给出。
+
+若 $l\gg s$，先投到 $s$ 级外壁，再向外传递。纯热 $k\ge2$ 时，(6) 只给普通热比值，但
+
+$$
+     (b_s^*)^k h_l/h_s
+       \le C(b_l^*)^k(l/s)^{(k-1)d+k\rho}
+       \le C(b_l^*)^k(l/s)^{(k-1)q}.
+$$
+
+右侧的幂正好由树中 $k-1$ 条边调整到 $l$ 级获得。纯热 $k=1$ 仍单独用 (33)。有磁标时森林有 $k$ 条边，可直接吸收 $(b_s^*/b_l^*)^k$，唯一磁标还要用 (6) 的奇预测给 $g_l/g_s$。这证 (35)。
+
+### 任意阶与积分
+
+现有 $n$ 个热标和 $k$ 个磁标，$N=n+k$。令 $R_i$ 为第 $i$ 个位置到含自己在内第 $m+1$ 近标的距离，截在 $L$，标不足则取 $L$。有
+
+$$
+ |E_L H_{A',I}|\le C^N(b_L^*)^n
+   \sum_{\mathcal F}
+       \prod_{ij\in\mathcal F}(L/d_{ij})^q
+       \prod_{i\in\mathrm{热根}}(L/R_i)^q
+       \prod_{j\in I}g_{\min(R_j,d_j^I)} .
+    \tag{36}
+$$
+
+森林每棵有根树至多 $m$ 个点，所有磁标均为根。证明先按距小于 $c\min(R_i,R_j)$ 连点。因 $R_i$ 对位置距离为 Lipschitz，$c$ 充分小时每个连通簇至多 $m$ 个标。否则从一枚标开始的最初 $m+1$ 个相连标都比其 $R_i$ 更近。不同簇相距至少为各自 $R_i$ 的固定比例。簇内再用 (35) 的有限间隔选择以得到足够外缓冲。最后小簇的条件盒宽仍与其 $R_i$ 可比，$R_i$ 有界的可不作条件平均。
+
+如同 (35)，固定跨最后小簇的热收缩块并在每个小簇内重新求和。跨块直径至少是该块中任意 $R_i$ 的固定比例。对纯热块或纯热小簇，以 $s$ 表其直径尺度或投影尺度，(35) 中 $(b_s^*)^j\tau_s$ 在换成 $L$ 级边权后只多出一个 $(L/s)^q$，因 $b_s^*/b_L^*\le C (L/s)^q$ 且树有 $j-1$ 条边。把这份代价给任一热根即可。有磁标的簇无此因子。固定选树规则，森林中跨小簇的树恢复跨块，其余树只在小簇内，不另付阶乘。这给 (36)。
+
+给出积分细节。先取 $k=0$ 或 $k=2$ 且磁点固定，按磁标在先、每个父在子前的次序，设 $D_i$ 为到先前标签的最小距离，没有则为无穷。令 $u=L N^{-1/3}$。除去磁对的 $g_{d_{12}}^2$（无磁对取一），有
+
+$$
+ \prod_{i\in\mathrm{热根}} \max(1,u/R_i)^q
+ \prod_{j\in I} \max(1,u/R_j)^{b_0}
+ \le C^N
+       \prod_{i\in\mathrm{热根}}\max(1,u/D_i)^q
+       \prod_{i\in A'}\max(1,u/D_i)^{q/m}.
+    \tag{37}
+$$
+
+在半径 $v\le u$ 计数。$R_i\le v$ 而 $D_i>3v$ 的热根有至少 $m$ 枚更晚热标在其 $v$ 内，互不重叠且均有 $D_j\le v$。其余热根由 $3v$ 处的先前距离支付。任一磁根若 $R_j\le v$，有至少 $m-1$ 个热标在其 $v$ 内，都靠近先前磁标，且不占用前述热根的后标。故两磁根合计的需求由 (34) 支付。对 $dv/v$ 积分，常数三只损失 $C^N$。$u<1$ 时左边为一。
+
+若有 $m_0$ 个热根，把 (36) 中 $L/R_i$ 拆成 $N^{1/3}$ 乘 $u/R_i$ 并上截到至少一。按 $L^{-3}$ 倍计数测度，反次序逐一求和。热根权至多含 $\max(1,u/D_i)^{q+q/m}$，其积分一致有界，因为 $\{D_i\le uv\}$ 比例至多 $C v^3$，$0<v\le1$。非根另有一枚父边 $(L/d_{i,\mathrm{par}})^q$，任意 $C v^3 L^3$ 个点在此加权测度下质量至多 $C' v^{3-q}$，故额外 $q/m$ 次幂也可积。这样每个森林至多付 $C^N N^{(qm_0+b_0 k)/3}$。
+
+任意固定 $k$ 的磁标若也积分，先把各自的 $g_{\min(R_j,d_j^I)}$ 上盖到 $C g_L[(L/R_j)^{b_0}+\max(1,L/d_j^I)^{b_0}]$ 并展开。选择第一项的根参与 (37) 的计数，此时最后的 $q/m$ 次幂给全部标号。每个与先前标分开的根可用 $m$ 个后标，付费为 $q$ 足够；靠近先前标的根用自己的先前距离，磁根至多付 $b_0$。每枚磁标在热标积分后，剩下的奇性因此至多 $\max(1,L/d_j^I)^{b_0+q/m}$。把最近磁标分为最近先前与最近后续两类，两类全乘积用 Cauchy 后分别按两种顺序积分，(34) 的第二项保证有界，常数允许依赖 $k$。
+
+固定 $m_0$ 的森林数至多 $C^N N!/m_0!$，可排列标号再切成有序小组、各选一棵有根树，除掉各热树的重排。因 $n\le m(m_0+k)$ 且 $q<3$，有 $N^{(qm_0+b_0 k)/3}/m_0!\le C_k C^n$。于是 (36) 汇总如下。令 $P_m(z)=\sum_{j=1}^m \kappa_j(H) z^j/j!$。$\exp(zH-P_m(z))$ 的 $n$ 阶零点导数正是把 $H_{A'}$ 对全部热标求和。故对 $F=1$、$F=\sigma_x\sigma_y$ 或 $F$ 为 $k$ 个有界磁窗读数之积（每窗除以 $L^3g_L$），
+
+$$
+ \left|\left.\partial_z^n E_L[F\exp(zH-P_m(z))]\right|_{z=0}\right|
+      \le C_{k,F} C_*^n n! (T_L^*)^n
+        \begin{cases}
+            g_{1+|x-y|_\infty}^2 & F=\sigma_x\sigma_y,\\
+            1 & \text{其余}.
+        \end{cases}
+    \tag{38}
+$$
+
+二点的常数不依赖其位置。$F=1$ 的常数项为一，故在 $|z|T_L^*$ 充分小时分母离零，除回时 $P_m$ 整体消去。由 (32) 取 $z=t_R$，扰动后的环面二点与原环面之差是 $o(g_{1+|x-y|_\infty}^2)$，固定阶磁窗矩之差是 $o(1)$。允许在固定 $M$ 下将 $L^3g_L$ 换回 $R^3g_R$。
+
+### 回到无限体积
+
+由 (9) 与 (38)，每个足够大 $R$ 的扰动环面在 $1\le s\le cL$ 具有 $G_{L,K_t}(x,y)\asymp g_s^2$，$s=|x-y|_\infty$，只要 $c$ 为充分小的固定数。此处 $c$ 与 $M$ 无关。由下述有限图引理，同一耦合在深度 $c'L$ 及以下有全正边界单臂 $\le C g_s$，取固定 $c'>0$。这只需该引理的有限图磁化与分隔补偿两项，不需任何关于其它核临界极限的输入。
+
+对固定紧支窗，取 $M$ 充分大使支撑包含在 $Q_{c'L/2}$。将任意无限格 Gibbs 态与环面律各自在 $Q_{c'L}$ 内条件化，两种外壁所生的读数可由全正、全负边界夹逼。以 $R^3g_R$ 归一后，一次距离至多 $C_f g_{c'L/2}/g_R\lesssim_f M^{-a_0}$。任意单位物理盒上的高阶一致可积性由正臂、GHS 及零场自由盒二点不超过环面二点给出，同 (3) 的边界段。先固定 $M$ 用 (38)，再送 $M\to\infty$，最后去 Schwartz 尾，便得到 (32) 后所述比较。
+
+## 从有限环面二点到同尺度正臂
+
+给出 (38) 后使用的有限图论证。设平移不变零场铁磁环面边长 $L$，键程至多固定 $m_0$，总入射强度有统一上界，且
+
+$$
+      G(x,y)\asymp g_{1+|x-y|_\infty}^2
+            \quad(1+|x-y|_\infty\le c L),
+$$
+
+其中 $g$ 满足 (4) 的两侧幂。则对一些共同常数 $C,c'>0$，有
+
+$$
+       m_s^+\le C g_s\qquad(1\le s\le c'L).
+    \tag{39}
+$$
+
+这里的 $m_s^+$ 是将半宽 $s-1$ 立方外全部自旋钉正所给中心磁化。以下不假设该环面耦合的无限体积极限临界。
+
+### 有限源磁化
+
+在任意有限零场铁磁图上，给非负权 $f,a$，令 $Y=f\cdot\sigma$，$F=Gf$。由 [Huang，命题 2.2](https://hexagonmath.org/pdf/2612.02399v2#page=18)，四个端点用 $\prod f$ 求和并作 Cauchy，公共站权取 $w_i=a_i/F_i^2$（$F_i=0$ 时取零），得
+
+$$
+        \left[\sum_i a_i F_i^2\right]^2
+             \le 6[-\kappa_4(Y)]\sum_{ij}a_i a_j G(i,j)^2.
+$$
+
+常数六来自三种配对、每组的两种定向及 $J=-\kappa_4/2$。令 $M=E_{hf}Y$，$\Gamma_h$ 为场 $hf$ 下的截断二点，$h>0$。有
+
+$$
+       (M-hM')\sum_{ij}a_i a_jG(i,j)\Gamma_h(i,j)
+          \ge \frac{h^3}{18}
+                     \left[\sum_i a_i ((\Gamma_h f)_i)^2\right]^2.
+    \tag{40}
+$$
+
+证明。用一枚自由鬼点和键 $h f_i$ 表示场。抽两份独立无源电流，将鬼边每个单位记作物理端上的一个标，删去鬼边后看并图的物理分量。每个分量各色标数均为偶数。记 $N_{2j}$ 为含 $2j$ 个标的分量数，$D$ 为删掉所有有标分量后的诱导图，删掉的站处各读数补零。则
+
+$$
+   E\sum jN_{2j}=hM,\qquad E G_D=\Gamma_h,
+   \qquad E N_2=h^2 M',\qquad
+   E N_4=\tfrac{h^4}6 E[-\kappa_{4,D}(Y)].
+$$
+
+首式对双配分求导。第二式按二点换源，只留不接鬼的项，揭出所有接鬼分量后余下给 $G_D$。为数 $N_{2j}$，先固定除指定分量以外的所有带标分量，未揭区域用两份无标无源配分作参照，此参照平均正好是 $D$ 的原分布。对 $2j$ 个有序标分别乘 $hf_i$，除以 $(2j)!$，只保留它们在同一物理分量的项。逐色偶数的 $2^{2j-1}$ 种分配可沿连通路径换色而等权。两标全连权为 $G_D$，四标全连权为 $-\kappa_{4,D}/2$，重复站也按标号计。这给后两式。故 $M-hM'\ge h^3 E[-\kappa_{4,D}(Y)]/3$。在 $D$ 上用前述四阶界，先开方再平均。由 Jensen、Cauchy 及 $0\le G_D\le G$ 得 (40)。
+
+取直径至多 $cL-1$ 的方块 $D_0$，令 $a=f=\mathbf1_{D_0}$，$u(h)=M/|D_0|,\ X=u'(h)$。在 (40) 右边再用 Jensen。左边的和在距 $l$ 内以 $G^2$ 上盖，距外用 $C g_l^2\Gamma_h$，即
+
+$$
+          u\ge c_2 h^3 X^4/(l^3 g_l^4+g_l^2 X).
+$$
+
+固定 $r\le cL$，置 $Z=X/(r^3g_r^2)$，取 $l/r=\max(1,Z^{1/(3-2a_0)})$。若超过有效尺度，就只在有效尺度计内段。分母至多 $C r^3 g_r^4(1+Z^\omega)$，其中 $\omega=(3-4a_0)/(3-2a_0)<1$。写 $v(y)=u(y/(r^3g_r))/g_r$，则 $v'=Z$，故
+
+$$
+       v'\le C\left(v^{1/4}y^{-3/4}
+                  + v^{1/(4-\omega)} y^{-3/(4-\omega)}\right).
+$$
+
+用终点值上盖右侧的 $v$ 后自零积分，得 $v(y)\le C(y^{1/3}+y^{(1-\omega)/(3-\omega)})$。对距 $D_0$ 在固定倍盒宽内的单点，放大方块足够的固定倍，原源和测试点同时平移至放大方块内一枚更小的同阶方块的各站，仍有原源包含于放大源。由平移不变及场单调性，单点磁化也受同一上界控制，要求放大方块仍在有效尺度。
+
+### 分隔集上的磁压
+
+在有限图上写 $P_J(H)=\log E_{J,0} e^{H\cdot\sigma}$。取支撑分开的非负源 $A',B'$，$H=A'+B'$，$F$ 是与两源不交的顶点分隔集。若 $F$ 可拆为 $N$ 个补丁，每块内零场二点至少 $q>0$，且 $m_*=\max_{i\in F} E_{J,H}\sigma_i\le c_*\sqrt q$，$c_*$ 为小绝对常数，则
+
+$$
+        0\le P_J(H)-P_J(A')-P_J(B')\le C N m_*^2/q.
+     \tag{41}
+$$
+
+证明。对 $0\le K\le J$，极小化 $P_K(H-b)$，其中 $b\ge0$ 只支在 $F$。由全支撑及强制增长，极小点唯一且连续。记极小值 $V(K)$，$m$ 为相应场的磁化，满足 $m_i\le0$ 于 $F$ 且 $b_i m_i=0$。极值差商与 Ding–Song–Sun 给 $\partial_{K_{ij}} V\le m_i m_j$。在 $V(K)-\epsilon\sum K_{ij}$ 的极大点，每条仍有正强度的边两端满足 $m_i m_j\ge\epsilon$。于是任何碰 $F$ 且仍含边的分量磁化全负，由凸性其磁压至多 $\sum_i (H_i-b_i)m_i\le0$。孤立分隔点也给零。余下各分量只含一种源，故由 GKS 及 $\epsilon\downarrow0$ 有 $V(J)\le P_J(A')+P_J(B')$。此时交互磁压至多 $P_J(H)-V(J)\le\sum b_i m_*$。
+
+当 $b_i>0$ 时，$E_{J,b-H}\sigma_i=0$。由 Ding–Song–Sun 的共同背景影响比较及单调性，$E_{J,b}\sigma_i\le2 E_{J,H}\sigma_i$。在一个补丁上限制 $b$ 为 $w$，总量 $s$。则 $P_J(w)\le2m_* s$，而 $P_J(w)\ge\log(1+q s^2/2)$。若 $s\sqrt q\ge1$，将 $w$ 缩至总量为 $1/\sqrt q$ 再以凸性放回，得下界 $s\sqrt q\log(3/2)$，矛盾。故 $s\le C m_*/q$。求和得 (41)。
+
+### 立方壁
+
+固定充分大整数 $H_0$，在二幂尺度归纳 $m_{H_0r}^+\le g_r$，只要求 $C_0 H_0r\le cL$，$C_0$ 为充分大的几何常数。外源为半径 $3H_0r/4$ 的厚 $m_0$ 正壁，内源为半宽 $H_0r/8$ 的立方场，强度 $y/(r^3g_r)$。由有限源上盖选 $y>0$ 小且固定，使该源单独在内部及中间分隔上的磁化至多 $g_r/4$。中间分隔取半径 $3H_0r/8$ 的厚 $m_0$ 壁。它距外壁至少 $H_0r/4$，故由归纳的 $r/4$ 层和 GHS，合场磁化至多 $C g_r$。初始 $r=1,2$ 用磁化至多一。分隔壁按直径 $\theta r$ 划补丁，先取小 $\theta$ 使 $g_{\theta r}$ 相对 $g_r$ 足够大，再用 (41)，交互磁压至多 $C H_0^2$。对 $r$ 低于固定阈值时直接删去分隔键，磁压变化至多 $C_{m_0,\theta}H_0^2$。硬钉由有限正场单调逼近。
+
+若 $m_{H_0r}^+> g_r$，则内源每个站在仅有外壁时的磁化都大于 $g_r$，由正边界域单调性及外壁确实分开内部与其余环面。沿内源积分，交互磁压至少 $c_3 y H_0^3$，与上盖矛盾。取 $H_0$ 充分大完成归纳，再由固定倍径比较及正边界域单调性得到 (39)。

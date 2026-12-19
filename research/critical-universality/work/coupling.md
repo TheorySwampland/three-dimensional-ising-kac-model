@@ -2,7 +2,7 @@
 
 ## 结论与边界
 
-两层分别取任意固定的核 $i,j$，各自的临界逆温已经吸收入水平键。取独立的零场无限体积自由态 $\sigma,\tau$，对立方格盒 $V$ 定义
+在 $\mathbb Z^3$ 上取两个固定有限程铁磁 Ising 模型，记为 $i,j$。核在平移、坐标置换和独立变号下不变，正键位移生成全格。各自的临界逆温已经吸收入水平键。取独立的零场无限体积自由态 $\sigma,\tau$，对立方格盒 $V$ 定义
 $$
  Z^{ij}_V(t)=E\exp\Big(t\sum_{x\in V}\sigma_x\tau_x\Big),\qquad
  F_{ij}(t)=\lim_{V\uparrow\mathbb Z^3}\frac{\log Z^{ij}_V(t)}{|V|},
@@ -10,40 +10,85 @@ $$
 $$
 相同核也取两份独立样本。这里改变的只有同址竖键 $t$，不调水平温度，也不需要找到双层自己的临界线。$F$ 是加键前后的压强差，每站按一层的体积计。
 
-**判据。** 在下节的单层输入下，设 $j$ 为最近邻，$R=1/a$，每层用题定 $p$ 的实际标准差归一。则
+固定任一非零非负 Schwartz 函数 $p$，对实 Schwartz 函数 $f$ 记
+$$
+    M_{i,R}(f)=\sum_x f(x/R)\sigma_x,\qquad
+    s_i(R)^2=E M_{i,R}(p)^2,\qquad X_{i,1/R}(f)=M_{i,R}(f)/s_i(R).
+$$
+第二层同样定义。
+
+**判据。** 在下节的单层假设下，若 $j$ 为最近邻且归一化磁化场已有全格距极限 $X_{\mathrm{nn}}$，则
 $$
  \boxed{\quad X_{i,1/R}\Rightarrow X_{\mathrm{nn}}
  \quad\Longleftrightarrow\quad
  \lim_{u\downarrow0}\frac{q_{ij}(u)^2}{q_{ii}(u)q_{jj}(u)}=1 .\quad}       \tag{1}
 $$
-此处收敛为全格距 $\mathcal S'$ 场律收敛，同时有全部混合矩收敛。右侧没有 $p$，没有磁指数或振幅，也没有要求先知道另一层存在唯一极限。两层都用一般核时，左侧可改成任意共同格距子列的两个场极限相同。
+这里 $R\to\infty$。收敛为全格距 $\mathcal S'$ 场律收敛，同时有全部混合矩收敛。右侧没有 $p$，没有磁指数或振幅，也没有要求先知道另一层存在唯一极限。两层都用一般核时，左侧可改成任意共同格距子列的两个场极限相同。
 
 比值总是至少一，且对充分小 $u$ 有与 $u$ 无关的上界。**尚缺上极限不大于一**。即使 $F_{ii}$ 和 $F_{jj}$ 各自是同指数的渐近纯幂，异核 $F_{ij}$ 的首项仍须控制。下面还证明，若某组共同子列极限首次在 $n$ 阶不同，则其在固定小竖键下的单位物理体积压强亏损至少为 $c\lambda^n$，见 (14)。
 
-已有的[同核双层压强稿][old-pressure]给出同核弱耦合量级。[单窗配分判据][old-window]将全阶矩写为有限窗配分的 Gram 矩阵。[对角配分差稿][old-sinkhorn]研究保持边缘的核缩放和白噪声观测。这里直接用**齐次、无外场、无边缘修正**的热力学压强，关键是 (7) 的面积误差和 (10) 的双层任意边界估计。由此把 [Ding–Song–Sun 推论 1.3][DSS] 和一个可读出原场的白噪声实验接到三条实变量状态方程。末节另给小强度保边缘耦合的反射障碍。
+若只在一列物理尺度上比值趋一，原尺度上也有对应全律相同，见 (16)–(20)。若比值误差在所有更大尺度上一致受控，(21) 给混合矩的幂次误差。
 
-## 单层输入
+这里直接使用**齐次、无外场、无边缘修正**的热力学压强，关键是 (7) 的一致近似和 (10) 的双层任意边界估计。由此把 [Ding–Song–Sun 推论 1.3][DSS] 和一个可读出原场的白噪声实验接到三条实变量状态方程。式 (15) 附近另给小强度保边缘耦合的反射障碍。
+
+## 单层假设
 
 每层 $i$ 记二点为 $G_i$，尺度函数为 $g_i(r)$，在 $r\le1$ 固定为一。所需前提逐层列出。
 
-* 在 $1\le r\le R$ 上，有 $1/2<\alpha_i<\gamma_i<3/4$ 使
-  $$
+* 存在 $1/2<\alpha_i<\gamma_i<3/4$ 使所有 $1\le r\le R$ 满足
+
+    $$
     c(r/R)^{\gamma_i}\le g_i(R)/g_i(r)\le C(r/R)^{\alpha_i},\qquad
     G_i(x)\asymp g_i(1+|x|)^2.
-  $$
+    $$
 
-* 将一盒外全部钉正时，距外部 $r$ 的单点磁化至多 $C g_i(r)$。把半径 $r$ 盒与半径 $C_0r$ 盒的外部分别收缩为两个自由点，所得二点至多 $1/2$，$C_0$ 固定充分大。前项和后项可以分别用[全尺度泡与正臂][bubble]及[相对混合的接线输入][mix]。允许子集、自由删点及减键，由零场 GKS 上盖回完整图。
-* 场律紧，混合矩随子列收敛，各阶矩核无对角接触质量。按格胞常值延拓的二点核，在任意固定有界域的平方上随子列强 $L^2$ 收敛。这部分用[有限程场稿][field]和[奇观测稿][vector]的“先让微观带退出”。后者的分离点等度连续和 $4\gamma_i<3$ 即可给出二点强收敛，无须在这里输入高阶核强收敛。
+* 将一盒外全部钉正时，距外部 $r$ 的单点磁化至多 $C g_i(r)$。
+* 当磁化场沿一列格距收敛时，按格胞常值延拓的二点核在任意固定有界域的平方上强 $L^2$ 收敛。
 
-按上述旧稿的适用范围，这组候选输入覆盖坐标站镜、面对角站镜、坐标键中镜均满足同侧差耦合非负的核，包括格边距离至多二等权核，见[模型范围][model]。这些有限程输入保留旧稿待核状态。最近邻一侧只额外用[最近邻全格距唯一极限][nn]。本稿的压强论证本身不要求尺度协变、共形或面迹 Markov 性。末节反射障碍另注明所需输入。
+最后一项例如可由坐标镜像序推出。对所有坐标站镜和键中镜 $\theta$，假设同侧不同点满足 $J(x-y)\ge J(x-\theta y)$。在对称有限自由域中折叠两侧自旋，记 $S_x=(\sigma_x+\sigma_{\theta x})/2$，$T_x=(\sigma_x-\sigma_{\theta x})/2$。给定各镜像对为同号或异号后，$T$ 在异号对的诱导图上服从耦合为原同侧键与跨镜键之差两倍的零场铁磁律。故 $G_i(x-y)-G_i(x-\theta y)=2E T_x T_y\ge0$，这里取自由耗尽。用坐标键中镜即得二点函数随任一绝对坐标逐步不增。归一化后在离零紧集上一致有界，对有理点作对角抽取再用单调性夹逼，得到几乎处处收敛的进一步子列。夹逼中可先取细方格，单调函数上下阶梯积分的差按各坐标望远镜求和为格宽的常数倍。格胞内两点的位移与取整位移相差至多一格，仍由同一夹逼处理。$4\gamma_i<3$ 给出共同平方可积上界，场的二阶矩确定极限，遂得强收敛。格边距离至多二等权核满足此坐标镜像序。
 
-设
+场律紧性和混合矩收敛已由第一项的二点上界与零场 Wick 上界推出。具体地，归一化后的格胞二点由 $C(1+|x-y|^{-2\gamma_i})$ 控制，故每个 Schwartz 窗的二次范数受固定 Schwartz 半范数控制。特征泛函在原点等度连续，核空间的 Lévy 连续定理给出紧性。Wick 配对上界给混合矩统一可积，且极限的各阶矩核无对角质量，因为每个配对乘积只有互不重合的局部可积二点因子。格点取值和格胞积分的替换误差按同一半范数趋零。
+
+压强判据不要求尺度协变、共形或面迹 Markov 性。对具体的有限程核，应用前仍须另行建立前两项。式 (15) 的反射障碍另注明其前提。
+
+## 双层小盒的一致估计
+
+以下所有常数可依赖两层核。记
 $$
- s_i(R)^2=E\Big(\sum_x p(x/R)\sigma_x\Big)^2,\quad
- Q_{ij}(R)=R^3g_i(R)g_j(R),\quad
+ Q_{ij}(L)=L^3g_i(L)g_j(L),\quad
  t_{ij,R}(\lambda)=\frac{\lambda R^3}{s_i(R)s_j(R)} .
 $$
-则 $s_i(R)\asymp R^3g_i(R)$，$t_{ij,R}(\lambda)\asymp\lambda/Q_{ij}(R)$。上界用二点包络和 Schwartz 尾，下界在 $p$ 严格正的一对分离小盒上求和。以下主证明先用整数 $R$。任意实 $R$ 换成整数部分时，两次测试的 Schwartz 差趋零，二点半范数上界及标准差下界给出均方误差趋零。
+二点的正上下界给 $s_i(R)\asymp R^3g_i(R)$，故 $t_{ij,R}(\lambda)\asymp\lambda/Q_{ij}(R)$。上界用二点包络和 Schwartz 尾，下界在 $p$ 严格正的一对分离小盒上求和。主证明先用整数 $R$。任意实 $R$ 换成整数部分时，两次测试的 Schwartz 差趋零，二点半范数上界及标准差下界给出均方误差趋零。定量式 (17)、(21) 可直接使用实 $R$，其中边长按最近整数取整，中心始终取格点。
+
+在边长 $L$ 的盒内，两层各用原水平键，竖键可逐站任取 $s_x\in[0,t]$。若 $tQ_{ij}(L)\le c_0$，$c_0$ 充分小，则在居中半盒的点 $z$ 对任意外部两层自旋配置都有
+$$
+ |E\sigma_z|\le C g_i(L),\qquad |E\tau_z|\le Cg_j(L),\qquad
+ |E\sigma_z\tau_z|\le Cg_i(L)g_j(L).                               \tag{2a}
+$$
+盒内不另加外场。令 $A=\operatorname{diag}(A_i,A_j)$，其中 $A_l$ 为单层盒内自由零场二点矩阵，$P$ 为交换两层的置换矩阵。用 $G_s$ 表齐次竖键 $s$ 下的双层自由零场二点矩阵，$m_s$ 表全正外部下的双层磁化列向量。对竖键求导，Lebowitz 四点界和 GHS 给出逐项微分不等式
+$$
+           G'_s\le G_s P G_s,\qquad
+           m'_s\le G_s P m_s .
+$$
+第一式来自保留竖键的两种交叉配对。第二式用 $\partial_{J_{uv}}m_z\le m_u\operatorname{Cov}(\sigma_z,\sigma_v)+m_v\operatorname{Cov}(\sigma_z,\sigma_u)$，再以零场自由协方差上盖。全正外部在内图上只产生非负场。非负矩阵的微分比较给
+$$
+       G_s\le (1-sAP)^{-1}A,\qquad
+       m_s\le (1-sAP)^{-1}m_0.                                     \tag{2b}
+$$
+右侧恰解相应的等式。对 $D=\operatorname{diag}(g_i(L)I,g_j(L)I)$，
+$$
+  \|D^{-1}APD\|_{\infty\to\infty}\le C Q_{ij}(L),\quad
+  \max_{x,y}|(D^{-1}APA D^{-1})_{x,y}|\le C Q_{ij}(L).
+$$
+前者用单层二点行和，后者由 Cauchy 和
+$\sum_{|x|\le 2L}G_l(x)^2\le C L^3 g_l(L)^4$ 得到，依赖 $4\gamma_l<3$。把 (2b) 的第一式从一次项求和，即得 $G_s-A$ 的任意 $l,k$ 块逐点至多 $C s Q_{ij}(L) g_l(L)g_k(L)$。
+
+令 $d_y$ 为点 $y$ 距盒外的距离。全正边界假设给出 $m_0(l,y)\le C g_l(d_y)$，故
+$$
+             \|D^{-1}APm_0\|_\infty\le C Q_{ij}(L).
+$$
+确实第 $i$ 层求和项至多为
+$C g_i(L)g_j(L)(L/(1+|z-y|))^{2\gamma_i}(L/d_y)^{\gamma_j}$。按最近的面与 $d_y$ 分层，每层的切向和对 $z$ 一致为 $O(L^2)$，因 $2\gamma_i<2$，余下 $\sum_{d\le L}(L/d)^{\gamma_j}=O(L)$。对一阶以后的 Neumann 级数求和，结合内区零阶项即得全正磁化上界。逐点不齐次竖键用 GKS 增到 $t$，任意外部再用全正和全负的 FKG 夹逼。对条件截断二点，以 [Ding–Song–Sun 推论 1.3][DSS] 上盖于同盒自由零场二点，再增键至 $t$。由跨层项 $A_{ij}=0$ 得 (2a) 的最后一式。
 
 ## 压强的量级
 
@@ -53,13 +98,17 @@ $\log Z_V$ 对不交并超可加，因为竖键的强度非负，指数展开用
 $$
  E T_B^{2m}\le [(2m-1)!!]^2 [C Q_{ij}(L)]^{2m}.
 $$
-确实单层每个配对平方和分解成 $m$ 份 $\sum_{x,y\in B}G_i(x-y)^2\le C L^6 g_i(L)^4$，依赖 $4\gamma_i<3$。奇矩为零。因 $[(2m-1)!!]^2/(2m)!\le1$，当 $tQ_{ij}(L)\le c$ 时，
+确实单层每个配对平方和分解成 $m$ 份 $\sum_{x,y\in B}G_i(x-y)^2\le C L^6 g_i(L)^4$。奇矩为零。因 $[(2m-1)!!]^2/(2m)!\le1$，当 $tQ_{ij}(L)\le c$ 时，
 $$
              E e^{tT_B}\le1+C(tQ_{ij}(L))^2 .                       \tag{2}
 $$
 同样适用于自由删边子图。
 
-边长 $R$ 盒的二阶项由宏观分离的点对给出 $E T_B^2\ge c Q_{ij}(R)^2$。上界把全部空间铺成边长 $L$ 的盒，用固定数 $b$ 种颜色保证同色盒距至少 $3C_0 L$。Hölder 后每色竖键变成 $bt$。对同色的盒逐个积分，每一层在给定其它同色盒后，本盒的图样概率至多为原来的常数倍，见下一节的 (5) 或[相对混合][mix]。用 (2) 得 $F_{ij}(t)\le C L^{-3}$，只要 $btQ_{ij}(L)\le c$。固定 $A>0$，取 $L=\lfloor R/m\rfloor$，$m=m(A)$ 足够大，因为
+边长 $R$ 盒的二阶项由宏观分离的点对给出 $E T_B^2\ge c Q_{ij}(R)^2$。上界对任意有限竖键集 $V$ 求导。只要 $tQ_{ij}(L)\le c_0$，在每个被求导的点周围取边长 $L$ 的小盒，给定其外全部自旋，(2a) 给
+$$
+            \partial_t \log Z^{ij}_V(t)\le C |V|g_i(L)g_j(L).
+$$
+固定 $A>0$，取 $L=\lfloor R/m\rfloor$，$m=m(A)$ 足够大，因为
 $$
  Q_{ij}(L)/Q_{ij}(R)\le C (L/R)^{3-\gamma_i-\gamma_j}.
 $$
@@ -71,38 +120,60 @@ $$
 $$
                q_{ij}(R^{-3})\asymp Q_{ij}(R)^{-1}.                 \tag{4}
 $$
-下界用凸性把 (3) 中一次固定上界压到一以下，上界在二阶下盖中取大常数。上文取同色盒的步骤也可在任意 $\lambda\ge1$ 下给出 $R^3F_{ij}(t_{ij,R}(\lambda))\le C\lambda^{3/(3-\gamma_i-\gamma_j)}$，取 $m\asymp\lambda^{1/(3-\gamma_i-\gamma_j)}$。若 $m>R/2$，直接用 $F(t)\le t$ 和 $g_i(R)^{-1}\le CR^{\gamma_i}$ 即可。
+下界用凸性把 (3) 中一次固定上界压到一以下，上界在二阶下界中取大常数。取任意 $\lambda\ge1$，令 $m\asymp\lambda^{1/(3-\gamma_i-\gamma_j)}$，则
+$R^3F_{ij}(t_{ij,R}(\lambda))\le C\lambda^{3/(3-\gamma_i-\gamma_j)}$。若 $m>R/2$，直接用 $F(t)\le t$ 和 $g_i(R)^{-1}\le CR^{\gamma_i}$ 即可。
 
-## 薄缓冲的整盒密度比
+## 任意外场下的边界费用
 
-先在有限铁磁图上取不交站集 $A,B$，两组自旋图样的正联合表为 $P(a,b)$。允许任意外场。令 $d$ 表先去场，再把 $A,B$ 各自收缩为一个自由站所得的二点。则
+在有限单层图上，记 $m_x(h)$ 为实外场 $h$ 下的磁化。对非负外场 $\eta$ 定义
 $$
- 0\le\log\frac{P(+,+)P(-,-)}{P(+,-)P(-,+)}
-      \le 4\operatorname{artanh}d.                                   \tag{5}
+  R_\eta(h)=\log E_\eta e^{\sum_x h_x\sigma_x}
+                       -\log E_0 e^{\sum_x h_x\sigma_x}.
 $$
-全同号四项就是收缩图两站边际的四个权。边际可写为常数乘 $\exp(Kxy+h x+k y)$。铁磁性给出 $K\ge0$。对收缩图两站再分别加 $-h,-k$ 抵消线性项，截断二点恰为 $\tanh K$，由 [Ding–Song–Sun 推论 1.3][DSS] 至多是零场 $d$。原对数比为 $4K$。
-
-铁磁表的边际仍对数超模，可由两站条件协方差非负逐个二元子表检查。令 $W(a,b)=P(a,b)P(-,-)/[P(a,-)P(-,b)]$，对数超模给 $1\le W\le W(+,+)$。按边缘求和后，$P/(P_A P_B)$ 介于 $W(+,+)^{-2}$ 与 $W(+,+)^2$。同样的常数可用于两个任意非负函数的乘积期望。
-
-在一层临界自由态中取边长 $K R$ 的格盒，$K$ 为正整数。令 $A$ 为其固定相互作用宽度的内侧边界，$B$ 为距该盒至少 $R$ 的任意有限站集。将 $A$ 切为 $N\le C K^2$ 片，每片直径不大于 $R/(4C_0)$。在 (5) 左侧中，把 $A$ 的全负图样逐片改为全正。每步固定其余片，等价于删去它们并施加外场。这一步的交叉差由 (5) 上盖，去场后的接线二点至多 $1/2$，因为可还原删点、用完整小盒和全部远处站集分别接线来上盖。相加后 $\log W(+,+)\le C K^2$。用内侧边界分隔盒内其余站点并取自由耗尽，得到整盒与外部的双向密度比界
+由 [Ding–Song–Sun 定理 1.1][DSS] 和 FKG，对任意有号 $h$，
 $$
-           e^{-C K^2}\le \frac{dP_{\mathrm{box},B}}
-                  {d(P_{\mathrm{box}}\otimes P_B)}\le e^{C K^2}.     \tag{6}
+ R_\eta(h)+R_\eta(-h)\le0,\qquad
+ 0\le\partial_{h_x}R_\eta(h)\le 2m_x(\eta).                         \tag{5}
 $$
-$C$ 与 $R,K$ 无关，$R$ 只需超过固定微观阈值。两份独立层照样成立。
+确实，在第一式左侧将 $\eta$ 换成 $s\eta$ 后对 $s$ 求导，每个系数是
+$m_x(h+s\eta)-m_x(h-s\eta)-2m_x(s\eta)\le0$。第二式用
+$m_x(h+\eta)-m_x(h)\le m_x(h+\eta)-m_x(h-\eta)$。此处需要任意有号背景下的磁化差上界。
 
-## 压强的面积误差
-
-令 $B$ 为边长 $K R$ 的盒。在 $0\le\lambda\le A$、$t=t_{ij,R}(\lambda)$ 时有
+取边长 $K R$ 的盒 $B$，$K$ 正整数，外加厚度 $\lfloor R/3\rfloor$ 的缓冲得 $\Omega$。只在 $B$ 内加竖键 $t=t_{ij,R}(\lambda)$，$0\le\lambda\le A$。给定 $\Omega$ 外两层自旋图样 $\xi$，记在原两层独立条件律下的指数期望为 $Z_B^\xi$。则对 $\alpha=\min(\alpha_i,\alpha_j)$，
 $$
- 0\le R^3 F_{ij}(t)-K^{-3}\log Z^{ij}_B(t)\le C_A/K.                \tag{7}
+                Z_B^\xi\le e^{C_A K^{3-\alpha}} Z_B^{ij}(t).       \tag{6}
+$$
+先把两层外部都改为全正。任意固定外符号下的内部自旋单项期望绝对值不超过全正外符号时的期望。可由 FK 表示证明，把外部端点全部接线，在全正外部的边律下限制没有相反指定符号被实路连通。此限制为递减事件，故内部边律被全正边律支配。单项在给定边后的条件期望绝对值是未触外端的每个簇都含偶数个标号的指标，该事件递增。此处接线只用于给定边界的有限图表示。展开竖键指数即得全正上界。
+
+用 $Z(\eta_i,\eta_j)$ 表两层在 $\Omega$ 的自由水平图上分别加非负边界场 $\eta_i,\eta_j$ 后的竖键指数期望，边界场可以取全正外部所诱导的场或零。先只改变第一层。把 $R_{\eta_i}$ 的变量取作支撑在 $B$ 上的 $t\tau$，记加竖键及两边界场后的期望为 $E_{++}$。则
+$$
+ \begin{aligned}
+  \log\frac{Z(\eta_i,\eta_j)}{Z(0,\eta_j)}
+    &=-\log E_{++}\exp\{-R_{\eta_i}(t\tau)\}\\
+    &\le E_{++}R_{\eta_i}(t\tau)
+     \le \tfrac12 E_{++}[R_{\eta_i}(t\tau)-R_{\eta_i}(-t\tau)] .
+ \end{aligned}
+$$
+最后一步用 (5)。取正负两种边界场的单调耦合，利用 (5) 的梯度上界，上式至多
+$$
+       2t\sum_{x\in B}m_x(\eta_i) E_{++}\tau_x
+          \le C_A t\sum_{x\in B}g_i(d_x)g_j(R)\le C_A K^{3-\alpha},
+$$
+$d_x$ 为距 $\Omega$ 外的距离。第二步对每个 $x$ 取边长 $c_A R$ 的小盒用 (2a)，并使小盒不碰边界场。最后一步用
+$\sum_{x\in B}g_i(d_x)\le C(KR)^2 R g_i(R)K^{1-\alpha}$。在第二层撤去 $\eta_j$ 也如此。最后 $Z(0,0)\le Z_B^{ij}(t)$ 由自由增域的 GKS 得到，证明 (6)。
+
+## 热力学极限的一致近似
+
+在 $0\le\lambda\le A$、$t=t_{ij,R}(\lambda)$ 时有
+$$
+ 0\le R^3 F_{ij}(t)-K^{-3}\log Z^{ij}_B(t)\le C_A/K^{\alpha}.       \tag{7}
 $$
 左侧来自平铺超可加性。右侧以周期 $(K+1)R$ 放置边长 $KR$ 的盒，在盒外不开竖键。每个站被所有整数平移的平均覆盖率为 $\theta=(K/(K+1))^3$。竖键表的对数配分是凸函数，均匀 $t$ 是这些平移表在盒内使用 $t/\theta$ 的平均。在大有限体积先用 Jensen，再把残缺的边盒补齐，GKS 只使上界变大。同一平移内所有盒用 (6) 逐次分离，取大体积极限得
 $$
      R^3 F_{ij}(t)\le (K+1)^{-3}
-           \big[\log Z^{ij}_B(t/\theta)+ C K^2\big].
+           \big[\log Z^{ij}_B(t/\theta)+ C_A K^{3-\alpha}\big].
 $$
-$1/\theta\le8$ 且 $1/\theta-1=O(1/K)$，由凸性和 $\log Z^{ij}_B(8t)\le |B|F_{ij}(8t)\le C_A K^3$，把 $t/\theta$ 换回 $t$ 的误差是 $O_A(K^2)$。这证明 (7)。若直接按原格切断水平键，花费会多 $R^2$，不能给这个结论。
+$1/\theta\le8$ 且 $1/\theta-1=O(1/K)$，由凸性和 $\log Z^{ij}_B(8t)\le |B|F_{ij}(8t)\le C_A K^3$，把 $t/\theta$ 换回 $t$ 的误差是 $O_A(K^2)$。这证明 (7)。若直接按原格切断水平键，花费会多出微观面积量级，不能给这个结论。
 
 **同律方向。** 定义格胞常值场 $\Xi_i(x)=R^3\sigma_{\lfloor Rx\rfloor}/s_i(R)$，两层独立。在 $D=[0,K)^3$ 上，
 $$
@@ -153,28 +224,10 @@ $$
 
 ## 小竖键下任意边界的内区比较
 
-本节为同核双层，略去 $i$，写 $Q(L)=L^3g(L)^2$。取边长 $L$ 的立方盒，两层内部各用原临界水平键，同址竖键由零增到 $t$。对所有 $tQ(L)\le c_0$，若 $z$ 位于居中半盒，全正外部下有
+本节为同核双层，略去 $i$，写 $Q(L)=L^3g(L)^2$。取边长 $L$ 的立方盒，内部用同址竖键 $t$。由 (2a)，对所有 $tQ(L)\le c_0$，若 $z$ 位于居中半盒，全正外部下有
 $$
                   m_t(z)\le C g(L).                                 \tag{9}
 $$
-给出有限图证明。用双层站点作索引，令 $P$ 为两层交换的置换矩阵，$A$ 为两份盒内自由单层二点的块对角矩阵。$G_s$ 表竖键 $s$ 下双层自由零场二点矩阵，$m_s$ 表全正外部的双层磁化列向量。Lebowitz 四点界和 GHS 分别给出逐项微分不等式
-$$
-           G'_s\le G_s P G_s,\qquad
-           m'_s\le G_s P m_s .
-$$
-第一式来自对一条竖键微分后保留两种交叉配对。第二式用 $\partial_{J_{uv}}m_z\le m_u\operatorname{Cov}(\sigma_z,\sigma_v)+m_v\operatorname{Cov}(\sigma_z,\sigma_u)$，再以零场自由协方差上盖。全正外部在内图上只产生非负场。非负矩阵的微分比较给
-$$
-       G_s\le (1-sAP)^{-1}A,\qquad
-       m_s\le (1-sAP)^{-1}m_0.
-$$
-右侧恰解相应的等式，$\|AP\|_{\infty\to\infty}\le C Q(L)$，取 $c_0$ 足够小即可在全段比较。
-
-令 $d_y$ 为点 $y$ 距盒外的距离。由全正臂上盖 $m_0(y)\le C g(d_y)$，故
-$$
-             \|APm_0\|_\infty\le C Q(L)g(L).
-$$
-事实上求和项至多为
-$C g(L)^3 (L/(1+|z-y|))^{2\gamma}(L/d_y)^\gamma$。按最近的面与 $d_y$ 分层，每层的切向和对 $z$ 一致为 $O(L^2)$，因 $2\gamma<2$，余下 $\sum_{d\le L}(L/d)^\gamma=O(L)$。对一阶以后的 Neumann 级数求和，结合内区 $m_0(z)\le C g(L)$ 即证 (9)。此处不积外壁磁化的平方，$2\gamma>1$ 时后者在壁附近会损失幂次。
 
 令 $L=KR$，$f$ 为支撑落在居中半盒的固定光滑紧支物理测试，以盒内某一格点为原点，写
 $$
@@ -189,7 +242,7 @@ $$
 $$
 先不动竖键，比较任意外场边界与双层自由盒。两者均被全正与全负外部按 FKG 夹住，通过各自与全正的单调耦合，各点自旋的平均绝对差至多 $4m_{t_i}(z)$。因此磁窗一次均值误差至多 $C_f g_i(L)/g_i(R)$。再在自由盒中撤去竖键，由 (2) 用双倍强度，密度与一的二次距离至多 $C t_i Q_{ii}(L)$，可直接控制特征函数。最后用零竖键时同样的边界比较从自由盒回到无限体积。
 
-还可将 (10) 左侧的特征函数同时换成任意固定有限个此类磁窗的乘积，右侧换为 $C(K^{-\alpha_i/3}+t_iQ_{ii}(L))$。各窗口在任意固定外部下有一致各阶矩界，因为 [Ding–Song–Sun][DSS] 在任意实场中把截断二点逐项上盖于 $G_{t_i}$。对 $G_{t_i}$ 在 $R$ 大小测试上，零阶项 $A$ 用原二点估计，高阶项核逐点至多
+还可将 (10) 左侧的特征函数同时换成任意固定有限个此类磁窗的乘积，右侧换为 $C(K^{-\alpha_i/3}+t_iQ_{ii}(L))$。各窗口在任意固定外部下有一致各阶矩界，因为 [Ding–Song–Sun][DSS] 在任意实场中把截断二点逐项上盖于 $G_{t_i}$。对 $G_{t_i}$ 在 $R$ 大小测试上，(2b) 中的零阶项 $A$ 用原二点估计，高阶项核逐点至多
 $$
         C t_i\,\max_z\sum_y A(z,y)^2\le C t_i L^3g_i(L)^4
                            \le C g_i(L)^2 .
@@ -246,7 +299,7 @@ $$
 
 ## 保边缘的反射障碍
 
-以上压强论证绕开了构造联合反射正概率测度的问题。这里额外采用[平面磁迹和面 Markov 性][plane]，给出一种貌似直接的构造为什么失效。取两个独立极限 $X,Y$，$\theta$ 关于 $x_3=0$ 反射，$\mathcal G_0$ 为 $X$ 的平面磁迹。令 $h$ 非负、平滑、紧支、关于 $\theta$ 对称，仅在离平面正距的两个互为反射的小球上非零。取
+以上压强论证绕开了构造联合反射正概率测度的问题。本节额外假设每层有从两侧按二次均值连续逼近的平面磁迹，且给定本层整面迹时，两开半空间的场条件独立。再假设两点核离开对角时光滑。取两个独立极限 $X,Y$，$\theta$ 关于 $x_3=0$ 反射，$\mathcal G_0$ 为 $X$ 的平面磁迹。令 $h$ 非负、平滑、紧支、关于 $\theta$ 对称，仅在离平面正距的两个互为反射的小球上非零。取
 $$
                      B=\int h(z)X(z)Y(z)\,dz.
 $$
@@ -261,7 +314,7 @@ $$
        f(z)=\mathbf1_{z_3>0}h(z)\int E[Y(z)Y(u)]g(u)\,du,\qquad
        F=X(f)-E[X(f)\mid\mathcal G_0].
 $$
-$F$ 是正半空间的二次可积读数，面迹可从这一侧逼近。由 $X$ 的面 Markov 性，$E[F\theta F]=0$；保边缘使这个零值不变。可加反射正性与反射不变会强迫 $E_{L_\lambda}[F Y(g)]=0$。可是
+$F$ 是正半空间的二次可积读数，面迹可从这一侧逼近。由 $X$ 的面 Markov 性，$E[F\theta F]=0$。保边缘使这个零值不变。可加反射正性与反射不变会强迫 $E_{L_\lambda}[F Y(g)]=0$。可是
 $$
       E_{L_\lambda}[F Y(g)]=
                    \lambda E[F X(f)]+o(\lambda)
@@ -269,24 +322,136 @@ $$
 $$
 这里 $E[F X(z)]=0$ 在负半空间以分布意义成立，故恰得到上述 $f$。选正侧小球半径 $r$ 足够小、球心到面距离固定，二点下盖使 $\|X(f)\|_2\gtrsim r^{-\alpha_i}\|f\|_1$，而给定平面磁迹的预测二次范数至多 $C\|f\|_1$。后者可在原格用全正臂夹住给定远处厚板的单点条件均值，再以有界迹柱函数检验和取极限。于是 $E F^2>0$，出现矛盾。
 
-例如设 $L_\lambda=U(X)V(Y)e^{\lambda B}$，其中 $U,V$ 分别翻号偶、总积分相同为 $m$，并保持两份原边缘。这涵盖[正核缩放][old-sinkhorn]。由 $1/U=E_Y[V\cosh(\lambda B)]$ 及对应反向式，得 $U,V\le m^{-1}$，$m\le1$。Hölder 用 $E U^{3/2},E V^{3/2}\le m^{1/2}$ 给 $1\le m^{2/3}(E e^{3\lambda B})^{1/3}$，故 $m=1+O(\lambda^2)$。对任意固定有限 $s\ge1$，
+例如设 $L_\lambda=U(X)V(Y)e^{\lambda B}$，其中 $U,V$ 分别翻号偶、总积分相同为 $m$，并保持两份原边缘。由 $1/U=E_Y[V\cosh(\lambda B)]$ 及对应反向式，得 $U,V\le m^{-1}$，$m\le1$。Hölder 用 $E U^{3/2},E V^{3/2}\le m^{1/2}$ 给 $1\le m^{2/3}(E e^{3\lambda B})^{1/3}$，故 $m=1+O(\lambda^2)$。对任意固定有限 $s\ge1$，
 $$
    \|1/U-m\|_s\le m^{-1}\|\cosh(\lambda B)-1\|_s=O_s(\lambda^2).
 $$
-所以 $\|U-1\|_s+\|V-1\|_s=O_s(\lambda^2)$，(15) 成立。此障碍在两个核相同时仍成立；它不排除强耦合的奇异极限。
+所以 $\|U-1\|_s+\|V-1\|_s=O_s(\lambda^2)$，(15) 成立。此障碍在两个核相同时仍成立。它不排除强耦合的奇异极限。
+
+## 一次物理尺度的压强误差
+
+下面加强 (1)。记
+$$
+      d(R)=\frac{q_{ij}(R^{-3})^2}{q_{ii}(R^{-3})q_{jj}(R^{-3})}-1,
+      \qquad \alpha=\min(\alpha_i,\alpha_j).
+$$
+只要一列 $R\to\infty$ 满足 $d(R)\to0$，该列**原尺度**的两份归一场在任意共同极限上就相同。特别地，
+$$
+  \liminf_{R\to\infty} d(R)=0
+   \quad\Longleftrightarrow\quad
+  \text{有一条共同格距的两场切线同律}.                               \tag{16}
+$$
+必要性沿那条子列用 (7)。若已经另证两核各自全格距唯一，(16) 的左端便足够。固定 $R$ 取 $t_l=q_{ll}(R^{-3})$，$\lambda_l=t_l s_l(R)^2/R^3$，$l=i,j$。由 (4) 这两个物理强度都在正紧段。对每个固定实 Schwartz 测试 $f$，有
+$$
+  |\phi_{i,R}(\sqrt{\lambda_i} f)-\phi_{j,R}(\sqrt{\lambda_j} f)|
+      \le C_f\,[\log(2+1/d(R))]^{-\alpha/3}.                       \tag{17}
+$$
+右侧在 $d=0$ 时按零解释。常数也允许 $f$ 在固定有界标量段内放缩。若沿所给子列取共同场极限，并抽取 $\lambda_l$ 的极限，两场在这些幅度下同律。$p$ 方差强制两个幅度相同，证明 (16) 的充分性。无需先知道两份幅度比的收敛。
+
+### 盒内只保留一层信号
+
+沿用 (8)，但在大盒 $V$ 内选一枚边长 $4KR$ 的盒 $B$，内盒 $A$ 同心、边长 $2KR$，$K$ 充分大。先考虑一份单层的噪声似然在 $B$ 上的条件形式
+$$
+  p_l^h(w)=E_l^h\exp\left(\sqrt{t_l}\sum_{x\in B}w_x\sigma_x-
+                                           t_l |B|/2\right).
+$$
+这里 $h$ 是支撑在 $B$ 外任意有限集合上的任意实磁场，$E_l^h$ 按单层加场后的归一律。定义 $u_l=p_l^h/\|p_l^h\|_{2,\gamma_B}$，两层可有不同的外场。记 $P$ 为在 $L^2(\gamma_B)$ 中投影到只读 $B\setminus A$ 的子空间。则
+$$
+                         \|P u_l\|_2\ge e^{-C K^3} .                 \tag{18}
+$$
+实际上其平方是两份带相同 $h$ 的单层分别加上 $B\setminus A$ 和全 $B$ 竖键后的配分比。把 $A$ 内竖键同时从零增至 $t_l$。在任一步，对每个 $z\in A$，给定以它为心、边长 $cR$ 的小盒外全部双层自旋，$c>0$ 取小到 $t_l Q_{ll}(cR)\le c_0$。小盒没有内部额外外场，(9) 与 FKG 给两份条件磁化的绝对值至多 $C g_l(R)$。任意介于 $0,t_l$ 的不齐次竖键也可用这个上界，因正边界下 GKS 允许增键。根据 [Ding–Song–Sun][DSS]，条件截断二点不超过同盒零场全强度的二点。用 (2b) 的矩阵级数，其跨层项至多 $C t_l(cR)^3g_l(cR)^4\le C g_l(R)^2$。所以 $|E\sigma_z\sigma'_z|\le C g_l(R)^2$。积分至多花费 $C |A|t_l g_l(R)^2\le C K^3$，即得 (18)。这个论证只在内盒撤去竖键，避免了外界可把盒缘直接钉死的问题。
+
+取共同的非负单位向量 $q=P u_i/\|P u_i\|_2$。在归一密度 $q u_l/\langle q,u_l\rangle$ 下读内盒的 $W$，则给定外圈加权后的自旋，$A$ 内仅有**原单层**的高斯噪声观测。确实 $q$ 不读 $A$，外圈高斯积分只能给 $B\setminus A$ 自旋增添非负权重。对于 $f$ 支撑在居中 $KR$ 盒内，
+$$
+   \frac{\langle q,e^{\mathrm i R^{-3/2}\sum f(x/R)W_x}u_l\rangle}
+                 {\langle q,u_l\rangle}
+     = e^{-\sum f(x/R)^2/(2R^3)}
+              \left[\phi_{l,R}(\sqrt{\lambda_l} f)+O_f(K^{-\alpha})\right].
+$$
+这是零竖键的边界夹逼。中心取格点，舍入可在各边留一格余量。对一般 Schwartz 窗先截到居中 $KR$ 盒，丢掉尾部的均方代价为任意负幂，常数用 Schwartz 半范数控制。
+
+以 $b$ 记 (17) 左侧，上式所给两个归一读数之差乘 $\langle q,u_i\rangle$ 至多 $2\|u_i-u_j\|_2$。不需要先知道 $\langle q,u_j\rangle$ 的下盖。利用 (18) 得对任意外场一致的局部亲和度估计
+$$
+                     \langle u_i,u_j\rangle\le1-\epsilon,\qquad
+          \epsilon=c_f e^{-C K^3}(b-C_f K^{-\alpha})_+^2 .           \tag{19}
+$$
+
+### 任意共同外场下的远边界稳定性
+
+在 $V$ 中放置 $N\ge c|V|/(MKR)^3$ 个边长 $4KR$ 的盒，任意两盒距离至少 $MKR$，$M$ 充分大。它们的并为 $S$。在 $\rho_l$ 下先给定 $V\setminus S$ 上的全部观测，再逐盒读出。每一步给定的观测在两份自旋上诱导相同的单层外场 $h_x=\sqrt{t_l}w_x$。未读出的盒内则保留双层竖键。这个条件律由高斯积分直接得到。
+
+考察当步的盒 $B$，在外侧取距它 $MKR/3$ 的整圈厚壁，厚度超过作用范围。给定壁上两份自旋 $\xi,\xi'$ 后，其内部只有 $B$ 带有竖键。当步的噪声观测密度（以 $\gamma_B$ 为基准）正比于
+$$
+                    p_l^{h,\xi}(w)p_l^{h,\xi'}(w).
+$$
+两个因子分别是单层在给定壁上自旋后的似然。这里 $h$ 可以直接延拓到所有已读出的站。若不指定壁，而所有其它未读盒也不加竖键，则密度恰为 $(u_l)^2$，其中 $u_l$ 用此前全体已知观测所给的 $h$ 定义。证明这两种密度的距离在 $M$ 大时一致小。
+
+令 $a,b$ 为任意两种壁上双层自旋配置所给的归一观测密度。由 [Ding–Song–Sun 定理 1.1][DSS] 和全正臂上界，
+$$
+         |\partial_{w_x}\log(a/b)|\le C\sqrt{t_l} g_l(MKR),
+                            \qquad x\in B .
+$$
+确实对 $\log p_l^{h,\xi}$ 求导给 $\sqrt{t_l}$ 乘单层后验磁化。在任意共同场 $h+\sqrt{t_l}w$ 下，改变壁上自旋，磁化变化不超过去掉该共同场后的正负壁差。
+
+为比较 $a,b$ 下 $\log(a/b)$ 的均值，先把产生观测的双层自旋各自单调耦合到壁上两层全正的情形，再使用相同的噪声。对每个 $x\in B$，这两次耦合的自旋差一次均值都至多 $C_A g_l(R)$。这里在**双层**图上用上述任意场不等式，去掉共同外场 $h$，保留 $B$ 上的竖键。对去场后的正壁磁化，应用 (2a) 于边长 $c_A R$ 的小盒，允许小盒跨越 $B$ 的边界。故两次耦合的噪声观测差一次均值至多 $C_A\sqrt{t_l}g_l(R)$。由逐坐标梯度界得到
+$$
+ \begin{aligned}
+  D_{\rm KL}(a\Vert b)+D_{\rm KL}(b\Vert a)
+      &=E_a\log(a/b)-E_b\log(a/b)\\
+      &\le C_A |B| t_l g_l(MKR) g_l(R)
+       \le C_A K^3 M^{-\alpha}.
+ \end{aligned}
+$$
+给定壁的混合权不受限制。相对熵的联合凸性允许把 $a,b$ 分别换为实际的条件密度和上述 $(u_l)^2$，二者仅在壁上自旋的混合权上有别。因此它们的非负平方根在 $L^2(\gamma_B)$ 中的距离至多 $C_A K^{3/2}M^{-\alpha/2}$。
+
+### 相隔观测的累积
+
+若 (19) 中 $\epsilon>0$，取 $M\asymp (K^3/\epsilon)^{1/\alpha}$，常数足够大。由三角不等式，两种模型的当步真实条件密度平方根的距离至少为 $\sqrt{2\epsilon}/2$。因而两条件律的 Hellinger 亲和度至多 $1-\epsilon/4$，并且这个上界对给定的全部观测一致。从最后一盒倒序积分到第一盒，再用 Cauchy 积分 $V\setminus S$ 上的观测，得到全体亲和度至多 $(1-\epsilon/4)^N$。送 $V$ 到全格后，由 (8) 和 (12) 的凸性估计，
+$$
+             C d(R)\ge R^3 D(t_i,t_j)
+                      \ge c K^{-3-9/\alpha}\epsilon^{1+3/\alpha}.     \tag{20}
+$$
+当 $b>0$ 时取 $K\asymp_f b^{-1/\alpha}$ 足够大而使 $b-C_f K^{-\alpha}\ge b/2$。代入 (19)–(20) 得 $d(R)\ge c_f\exp(-C_f b^{-3/\alpha})$，即 (17)。
+
+## 从多尺度压强误差得到混合矩的幂次估计
+
+若可取比 $R$ 大的物理半径，能把 (17) 的对数改成幂次。任取固定偶数 $n\ge2$ 及实 Schwartz 测试 $f_1,\dots,f_n$。第一行对任意充分大的 $H$ 成立，第二行取第一行对 $H$ 的下确界。
+$$
+ \begin{aligned}
+  \left| E\prod_{a=1}^n X_{i,1/R}(f_a)-E\prod_{a=1}^n X_{j,1/R}(f_a)\right|
+   &\le C\left(H^{-\alpha/6}+H^{n-3/4}\sqrt{d(HR)}\right)\\
+   &\le C'\left(\sup_{S\ge R}d(S)\right)^{\alpha/(12n-9+2\alpha)}
+             \quad\text{优化后}.                        \tag{21}
+ \end{aligned}
+$$
+此处仅用前述单层上界，不要求已经取极限。零场奇阶矩两边都为零。
+
+用 (12) 的 $u=(HR)^{-3}$、$\lambda_*$ 和 $r_l$，从 (3)–(4) 及凸性得 $R^3D(t_i,t_j)\le C H^{-3}d(HR)$。取 $K\asymp H^{1/2}$，则
+$$
+     \lambda_*\ge c H^{-2},\qquad
+     \lambda_*\le C H^{-3/2},\qquad
+     t_l Q_{ll}(KR)\le C H^{-3/4}.
+$$
+先证明一枚窗的 $n$ 阶矩，窗截到居中半盒，记 $w=R^{-3/2}\sum f(x/R)W_x$，$v=R^{-3}\sum f(x/R)^2$。把 $(2-2\cos z)^{n/2}$ 写成有限余弦和 $\sum_{k=0}^{n/2}c_k\cos(kz)$。对 $w$ 读
+$$
+                   \sum_{k=0}^{n/2}c_k e^{k^2v/2}\cos(kw).
+$$
+这是有界测试，给定自旋后均值恰为 $(2-2\cos(\sqrt{\lambda_l}U(f)))^{n/2}$。由于该函数在原点首项为 $z^n$，余项全局至多 $C_n|z|^{n+2}$，按 (10) 后的矩界和乘积比较，给定外部后的均值除以 $\lambda_*^{n/2}$ 为
+$$
+           E\big[r_l(X_{l,1/R}(f)+X'_{l,1/R}(f))\big]^n
+                                   +O_f(H^{-\alpha/6}).
+$$
+右侧两份是独立临界样本。对 Schwartz 窗，(10) 后的边界费用用内区 $g_i(KR)\sum |f(x/R)|/s_i(R)$，自由零阶二点项用原 Schwartz 二次半范数，高阶项用 $\sum|f(x/R)|=O_f(R^3)$。因此截窗的常数可取一致，尾项仍为任意负幂。
+
+由 (11)，两个独立和场的上述矩差至多
+$$
+       C H^{-\alpha/6}
+          + C K^{3/2}\lambda_*^{-n/2}\sqrt{R^3 D(t_i,t_j)}.
+$$
+代入 $K$ 和 $\lambda_*$ 即得 (21) 第一行的量级。先在 $p$ 的二阶矩上用同一式，得 $|r_i^2-r_j^2|$ 也受这个量控制。因 $\max r_l=1$，可以消去两个幅度。展开独立和的 $n$ 阶矩，除去两项原样本的 $n$ 阶矩，其它项都是低阶矩的乘积，按偶阶由低到高归纳即可。最后极化。对第二行，记 $E_R=\sup_{S\ge R}d(S)$，在 $E_R$ 足够小时取 $H\asymp E_R^{-1/(2n-3/2+\alpha/3)}$，$E_R=0$ 时直接送 $H$ 到无穷大。
 
 ## 未决的标量问题
 
 取 $u\downarrow0$，同时把两个同核双层的压强调到同一增量 $u$。须证明在竖键为这两种竖键的几何平均时，异核双层达到 $u-o(u)$。由 (3)–(4) 可得到 $cu\le F_{ij}(\sqrt{q_{ii}(u)q_{jj}(u)})\le u$，其中 $c>0$ 依赖两枚核。(12) 和凸性表明首项系数达到一等价于 (1)。上述论证没有从单层幂律或各自唯一性推出这个系数。
 
-[old-pressure]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/core/bilayer.md
-[old-window]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/core/selection.md
-[old-sinkhorn]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/transport/diagonal.md
-[bubble]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/bubble.md
-[mix]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/fk/mixing.md
-[field]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/field.md
-[vector]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/vector.md
-[model]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/model.md
-[plane]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/plane.md
-[nn]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Comparator/Unique.lean#L13
 [DSS]: https://arxiv.org/pdf/2107.09243#page=2

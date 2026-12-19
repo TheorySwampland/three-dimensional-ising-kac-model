@@ -13,20 +13,24 @@ d_{R,N}(\lambda)
 $$
 
 * 对任意预定的 $\lambda>0$，沿任何同时给出场切线 $X,Y$ 的 $R\to\infty$ 子列，以及任何 $N\to\infty$，(1) 有仅取决于 $X,Y$ 的共同极限。该极限为零当且仅当 $X,Y$ 同律。该结论可用一张平面，也可用一列互相平行的方块。后者不需要单面重建。
-* 取 $B=\mathrm{nn}$ 时，题设全律比较等价于 $d_{R,\lfloor R\rfloor}(1)\to0$。亦可先取 $N\to\infty$。有限长度到无限长度的误差一致为 $O(N^{1-2\alpha})$，$\alpha>1/2$ 来自两端的滑动幂。
+* 取 $B=\mathrm{nn}$ 时，全格距场律比较等价于 $d_{R,\lfloor R\rfloor}(1)\to0$。亦可先取 $N\to\infty$。有限长度到无限长度的误差一致为 $O(N^{1-2\alpha})$，$\alpha>1/2$ 来自两端的滑动幂。
 * 若 $X,Y$ 不同，取它们首次有差异的偶数阶面矩 $k$，平行方块版取体矩。则在这条子列上，对某个 $c>0$、全部充分小的 $\lambda>0$ 和全部充分大的 $R,N$，有 $d_{R,N}(\lambda)\ge c\lambda^{2k}$。这里 $R,N$ 的下界无须随 $\lambda\downarrow0$ 增大。
 
-这些是下面在明确输入下证明的比较和归约。尚未对题设的不同核证明 (1) 的上极限为零。特别是，Cauchy–Schwarz 只给所需比较的相反方向。
+这些是在下面假设下证明的比较和归约。尚未对含较远邻键的目标核与最近邻证明 (1) 的上极限为零。Cauchy–Schwarz 只给所需比较的相反方向。
 
-## 采用的输入
+若另外有对稀有图样的相对混合，[复耦合展开](series.md)把充分小 $\lambda$ 时的长度误差改进到 $O(\lambda^2\log(2N)/N)$，并证明第一个不同的矩恰好给 $\lambda^{2k}$ 的严格正首项。[条件二点和双剂量比较](ghost.md)给出 (1) 的另一侧上盖，以及所有有限铁磁图都适用的单窗单调性。
 
-用 $R=a^{-1}$、$D_{K,R}^2=\operatorname{Var}_K M_{K,1/R}(p)$、$g_{K,R}^2=G_K(\lfloor R\rfloor e_1)$。下列有限程结论按[输入说明](../input/README.md)所列版本的候选手稿使用，不把它们标为 Lean 结论。
+## 假设
 
-* 核非负、有限程、立方对称，正键生成全格。加用[站镜的差耦合序][reflection]和[键中镜补充条件][vector]，即相应同侧不同点 $u,v$ 满足 $J(u-v)\ge J(u-\theta v)$，镜面取坐标站镜、坐标键中镜及面对角站镜。[核的范围][model]给出的充分条件是立方对称范数的非增剖面，含 $0<\|x\|_1\le2$ 等权的 24 键核。
-* [尺度 (4)][scale]、[场 (1)][field]给 $D_{K,R}\asymp R^3g_{K,R}$，$G_K(x)\asymp g_{K,|x|_\infty}^2$。可取两端公用的 $1/2<\alpha<\gamma<3/4$，使 $c(r/s)^\gamma\le g_{K,s}/g_{K,r}\le C(r/s)^\alpha$，$1\le r\le s$。取较小下指数和较大上指数即可。采用场律子列紧性、混合矩收敛、Wick 上盖和无接触项。
-* [平面磁迹][trace]及[镜像奇稿][vector]给任意固定面矩形的迹收敛、从两侧用体窗逼近、各阶分离点矩连续。平面二点包络在近对角至多 $C|x-y|^{-2\gamma}$。它在二维上局部可积，故分离矩与 Wick 上盖确定所有面读数。面矩形的格边取整方式不影响结论。采用[厚板稿][reflection]的极限反射正性，**不要求有限程原格逐层反射正**。
-* 一张平面版另采用[单面重建][single]。其前提包含长方体六面分隔、任意实场下的片迹分离比较、正侧和负侧均可恢复迹，以及 OS 谱条件。有限程原格的一层通常不能分开两侧。该稿在极限用薄盒有界插入实现局部投影，再由半侧模平移恢复法向群。若不采用这条候选长链，下文平行方块版仍给全律判据。
-* 只在最后把 $B$ 专取为最近邻时用同核唯一性。[最近邻声明][unique]的 [ClassifiesNonzeroLimits][classify] 在固定 $\nu$ 下量化非零弱极限，倍数来自归一比。Wick 界给参考窗二次矩一致可积，各子列都满足 $E X(p)^2=1$，所以倍数固定。这个 Lean 结论没有量化另一枚核。
+在 $\mathbb Z^3$ 上取固定非负有限程核 $K$，正键位移生成全格，核在坐标置换和独立变号下不变。记 $G_K(x)=E_K\sigma_0\sigma_x$。用 $R=a^{-1}$、$M_{K,1/R}(f)=\sum_x f(x/R)\sigma_x$、$D_{K,R}^2=\operatorname{Var}_K M_{K,1/R}(p)$、$g_{K,R}^2=G_K(\lfloor R\rfloor e_1)$。场切线指 $M_{K,1/R}/D_{K,R}$ 在温和分布空间的子列弱极限。以下条件逐核假定。
+
+* 有 $D_{K,R}\asymp R^3g_{K,R}$，$G_K(x)\asymp g_{K,1\vee|x|_\infty}^2$。存在两端公用的 $1/2<\alpha<\gamma<3/4$，使 $c(r/s)^\gamma\le g_{K,s}/g_{K,r}\le C(r/s)^\alpha$，$1\le r\le s$。两端指数起初不同时取较小下指数和较大上指数。
+* 归一场律子列紧，沿弱收敛子列有全部 Schwartz 混合矩收敛。极限平移不变且在坐标平面反射下保持不变，分离点矩连续，矩测度无接触项。奇矩为零，偶矩密度非负并由所有二点配对的乘积之和上盖，二点近零由 $C|x|^{-2\gamma}$ 上盖。
+* 任意有限组固定坐标面矩形的磁迹与体窗共同收敛，面矩为上述分离点矩在对应面上的积分。允许矩形端点在极限中作趋零位移。每张迹可从对应任一开侧用体窗均方逼近。这里近对角的二点界在二维上局部可积。假定极限满足坐标反射正性，不要求有限程原格逐层反射正。
+* 一张平面版单独假定**单面重建**，即同一张坐标平面上所有磁迹读数的联合律相同就推出整场律相同。未作此假设时，这一版只判定面律。平行方块版无此要求。
+* 专取 $B=\mathrm{nn}$ 时假定最近邻所有非零弱极限只差一个正倍数。二次矩一致可积及 $E X(p)^2=1$ 使倍数固定。此条件只用于把子列比较转成全格距结论。
+
+这些假设将连续极限正则性与本文的跨核比较分开。一个目标核类为立方对称范数的非增有限程剖面，例如在 $0<\|x\|_1\le2$ 等权的核。它具有基本镜像序 $K(u-v)\ge K(u-\theta v)$，其中 $u,v$ 是坐标站镜、坐标键中镜或面对角站镜 $\theta$ 同侧不同点。事实上若二者到镜面的距离为 $a,b>0$，$S$ 是线性反射，$w=u-\theta v$，则 $u-v=(aw+bSw)/(a+b)$，由范数凸性即得。本文不从镜像序单独推出上列假设。
 
 以下推导还用 [Ding–Song–Sun 推论 1.3][dss]。任意实场下的两点协方差介于零和零场二点之间。先对有限自由图使用，固定每次有限的附加图及 $R,N$ 后自由耗尽。
 
@@ -38,7 +42,7 @@ $$
 S_i=\{4i\}\times[y_i,y_i+r_i)\times[z_i,z_i+r_i).
 $$
 
-一张平面版用 $\mathbb Q\times\mathbb N_{\ge1}$ 的同样枚举，改取 $S_i=[4i,4i+r_i)\times[y_i,y_i+r_i)\times\{0\}$。以下只用枚举覆盖性与每个标号的周期重复。若使用[场稿][field]中分离矩实解析性，可在任一版把有理横向偏移全部限制到 $(0,1)$，使整列只占固定宽度。
+一张平面版用 $\mathbb Q\times\mathbb N_{\ge1}$ 的同样枚举，改取 $S_i=[4i,4i+r_i)\times[y_i,y_i+r_i)\times\{0\}$。以下只用枚举覆盖性与每个标号的周期重复。若另有分离矩实解析性，可在任一版把有理横向偏移全部限制到 $(0,1)$，使整列只占固定宽度。
 
 在格上取 $R\ge2$。首坐标起点取 $4i\lfloor R\rfloor$，其余起点坐标乘 $R$ 后逐一向下取整，两条边各取 $\lfloor Rr_i\rfloor$ 站，记所得集合 $S_{i,R}$。首坐标约定使整段平移时相对位置精确不变。允许空方块。定义
 
@@ -169,7 +173,7 @@ $$
 
 若 $a=0$ 但有某窗重复，则 $4b\ge2l+2$。故总余项是 $O_{x,l,\lambda}(r^{2l+2-2\gamma})$，把配对上盖中剩余的 $r$ 幂换成一后由有限维高斯指数级数求和。主项按分离点连续性给所述极限。
 
-第一坐标互异、有理横移的点表稠密。由无接触项和 Wick 矩确定性，平行方块版得整个场律相同，一张平面版得整张迹律相同，再调[单面重建][single]。若横移限定在 $(0,1)$，先用互异点矩的实解析性延拓。三维或二维标号互异点构形空间均连通。这证明固定 $\lambda$ 的充要性。
+第一坐标互异、有理横移的点表稠密。由无接触项和 Wick 矩确定性，平行方块版得整个场律相同，一张平面版得整张迹律相同，再用单面重建假设。若横移限定在 $(0,1)$，先用互异点矩的实解析性延拓。三维或二维标号互异点构形空间均连通。这证明固定 $\lambda$ 的充要性。
 
 ## 第一次不同的矩给出幂次下界
 
@@ -303,13 +307,4 @@ $$
 * $d_*(\lambda)$ 在零处小于每个幂次，即对每个 $n$ 都有 $o(\lambda^n)$，当且仅当全律同一。正向用 (12) 后的下界。反向由 (7) 与固定段收敛，事实上每个固定 $\lambda$ 都有 $d_*(\lambda)=0$。
 * 直接的缺失命题仅为一项下界，即对 $N=\lfloor R\rfloor$ 和 $\lambda=1$，证明 $Z_{AB}\ge e^{-o(N)}\sqrt{Z_{AA}Z_{BB}}$。三图有相同辅助自旋，不同之处在两侧原格和各自真实单位。两端的临界性、相同二点或分别唯一，均未在这里推出这项下界。
 
-[model]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/model.md
-[scale]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/scale.md
-[field]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/field.md
-[reflection]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/reflection.md
-[vector]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/vector.md
-[trace]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/plane.md
-[single]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/single.md
-[unique]: https://github.com/TheoryLandscape/three-dimensional-ising-model-lean/blob/f339630163792719524599b8a05268244be3bf3a/UniqueCFT/Comparator/Unique.lean#L13
-[classify]: https://github.com/TheoryLandscape/three-dimensional-ising-model/blob/0ba07c4ef6e8796826458b18cc4a89f8ba87ed48/QFTModel/Ising3D/QuantumFieldTheory/ScaleAndConformalCovariance/Definition.lean#L32
 [dss]: https://arxiv.org/pdf/2107.09243#page=2
