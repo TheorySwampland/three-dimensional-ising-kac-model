@@ -1320,6 +1320,279 @@ $$
 
 这项重构以同一份标记划分上的二、四阶系数的**联合取值**为输入。它不把 (67) 的全部双线性估计化为二、四阶线性测试的单独协方差。
 
+
+## 双流避开事件的拼接
+
+这一节是独立的有限图结果，使用[避开核与逆矩阵的归约 (42)–(49)](equivalence.md#用两个避开点检验逆矩阵)的记号。取任意有限零场铁磁图，键强度有限，$G$ 为二点矩阵，$D=G^{-1}$。在源 $ij$ 加真空的两份电流中记完整根为 $C_i$，置
+$$
+ H_S(i,j)=G_{ij}\Pr^{ij,0}(C_i\cap S=\varnothing),\qquad
+ B_S=D H_S .
+$$
+缺零二点的项一律取零。记两种逐项比较为
+$$
+ \begin{array}{ll}
+  \mathrm{(a)}& B_S\le I \quad\text{对所有 }S,\\
+  \mathrm{(b)}& H_{S\cup T}\ge H_S D H_T\quad\text{对所有 }S,T .
+ \end{array}                                                        \tag{81}
+$$
+(b) 蕴涵 (a)，因为取 $T$ 为一枚站的补集，其 $H_T$ 只有一项非零，且为正。(a) 蕴涵 $D$ 非对角非正，由同一特例得到。下面证明 (a) 在单点拼接下封闭，并证明树上完整的 (b)。一般双连通图上的 (a)、(b) 仍未解决。
+
+### 单点拼接
+
+令 $F=F_1\cup F_2$，两图只交于 $o$。所有矩阵都可在各自图外补零。由分隔性，
+$$
+                  D=D_1+D_2-e_oe_o^{\mathsf T}.
+$$
+事实上跨块二点为 $G_1(i,o)G_2(o,j)$，直接乘回即得。记
+$$
+ A_k=H^{(k)}_{S\cap F_k},\quad A_k^0=H^{(k)}_{(S\cap F_k)\cup\{o\}},
+ \quad s_k=A_k(o,o),\quad \alpha_k=(D_k A_k)_{oo}.
+$$
+则
+$$
+ \begin{aligned}
+ (H_S)_{F_1,F_1}&=A_1^0+s_2(A_1-A_1^0),\\
+ (H_S)_{F_1,F_2}&= A_1(\cdot,o)\,A_2(o,\cdot).
+ \end{aligned}                                                       \tag{82}
+$$
+第一行两源同在第一图时，第二图只承载两真空。第一图的源分量若碰 $o$ 才须再要求另一图的 $o$ 分量避开对方的禁集。跨块时两图各自有一条以 $o$ 为端的源，完整根是两部分的并。因两份电流在两图间只有这一个割点，给定全图源已确定各部分全部奇偶条件，故两部分独立。交换两图同理。
+
+假定两图各满足 (a)。对 $i\in F_1\setminus\{o\}$，$(D H_S)_{ij}$ 在 $j\in F_1$ 时由两个本块项凸组合，在 $j\in F_2\setminus\{o\}$ 时为 $(D_1 A_1)_{io} A_2(o,j)\le0$。对 $o$ 的对角项，
+$$
+                 (D H_S)_{oo}=s_2\alpha_1+s_1\alpha_2-s_1s_2
+                                     \le 1-(1-s_1)(1-s_2)\le1 .
+$$
+对 $o$ 行其余项，先在第一图内写 $\Delta=A_1-A_1^0$。由[双流删除 (43)](equivalence.md#用两个避开点检验逆矩阵)和一访，
+$$
+       \Delta(i,j)=\mathbb E[\widetilde G(i,o)\widetilde G(o,j)]
+                     \le G_1(i,o) A_1(o,j),
+$$
+其中 $\widetilde G$ 是删去所有触及 $S\cap F_1$ 的双真空分量后的二点，删点填零。在 $i=o$ 等号成立。因 $D_1$ 非对角非正，$(D_1\Delta)_{oj}\ge A_1(o,j)$。故 $j\in F_1\setminus\{o\}$ 时
+$$
+ (D H_S)_{oj}
+     =(D_1 A_1)_{oj}-(1-s_2)(D_1\Delta)_{oj}
+                               +(\alpha_2-s_2) A_1(o,j)\le0 .
+$$
+交换两图完成 (a) 的拼接。单边直接满足 (a)，断开图按块对角处理，所以只需检验双连通块。对于只要求 $|S|\le2$ 的版本，(82) 所需的 $A_k^0$ 在另一图存在非割点禁标时至多仍有两个禁标，否则 $1-s_{3-k}$ 为零或 $o$ 本身已禁。此时上面的证明另外需要 $D_k$ 非对角非正。
+
+### 树上侧枝的协方差
+
+在有限树上取正键，记 $t_e=\tanh J_e$，$p_e=t_e^2$。两点 $G(i,j)$ 为路径上 $t_e$ 的乘积。给定源 $ij$ 加真空，源间唯一路径必开，非路径边各自两色都为偶，总数为正的概率为 $1-\cosh^{-2} J_e=p_e$，彼此独立。因而可在独立的参数 $p_e$ 的边图中，把从 $i$ 至 $j$ 的路径全开来读取 $H_S(i,j)/G(i,j)$。
+
+先看一株根为 $o$ 的侧树。令 $s$ 为从根出发的簇避开 $S$ 的概率，$s_v$ 为强开 $o$ 至 $v$ 的路径后的同一概率。对禁集 $T$ 记相应的量为 $t,t_v$，$u$ 表同时避开两者的原概率。若 $v^-$ 为父站，$p_v$ 为父边的开率，则
+$$
+ u-st\ \ge\
+     \sum_{v\ne o}\frac{G(o,v)^2}{1-p_v}
+                       (s_v-s_{v^-})(t_v-t_{v^-}) .                 \tag{83}
+$$
+每一项非负。对根在任一禁集中的情形两侧同为零。否则，对根的每条出枝，设其子树三概率为 $s',t',u'$，入边开率 $p$。单枝的三概率为 $a=1-p+p s'$、$b=1-p+p t'$、$c=1-p+p u'$，满足
+$$
+                     c-ab=p(1-p)(1-s')(1-t')+p(u'-s't').
+$$
+第一项是该父边对 (83) 的贡献，第二项由归纳给出更深全部贡献。在若干枝的乘积中，将 $\prod c-\prod ab$ 按非负的 $c-ab$ 展开，至少保留每次只取一枝差的项。其余枝的 $\prod ab$ 恰对应 (83) 各差未改变的其它出枝，故得 (83)。
+
+### 树上两端的完整比较
+
+记 $i$ 至 $j$ 的路径依次为 $x_0,\ldots,x_n$，$p_a$ 是路径第 $a$ 条边的开率。删去这些路径边，得到以 $x_a$ 为根的各侧树，含根本身。在第 $a$ 株用 $s_a,t_a,u_a$ 表示 (83) 的三概率，禁集按各树限制。下标区间表示连乘，例如 $S_{\le a}=\prod_{b\le a}s_b$，$T_{\ge a}=\prod_{b\ge a}t_b$。则 $H_{S\cup T}(i,j)/G(i,j)=\prod_a u_a$。对树中任意站 $v$ 定义
+$$
+ k_v=H_S(i,v)/G(i,v),\qquad l_v=H_T(v,j)/G(v,j).
+$$
+在主路径上简写为 $k_a,l_a$，则
+$$
+ k_a=S_{\le a} b_a,\quad l_a=T_{\ge a} c_a,\qquad
+ b_n=c_0=1,\quad
+ b_{a-1}=1-p_a+p_a s_a b_a,\quad c_a=1-p_a+p_a t_{a-1}c_{a-1}.
+$$
+对任意两个向量 $f,g$，根取 $i$，有
+$$
+ f^{\mathsf T}Dg=f_i g_i+
+     \sum_{v\ne i}
+       \frac{(f_v-\sqrt{p_v}\,f_{v^-})(g_v-\sqrt{p_v}\,g_{v^-})}{1-p_v} .
+$$
+这是每站减去父站线性预测后的逐项正交分解，或直接乘 $G$ 检验。取 $f_v=H_S(i,v)$、$g_v=H_T(v,j)$ 再除以 $G(i,j)$。根和主路径边给出
+$$
+ \begin{aligned}
+ k_0 l_0+\sum_{a=1}^n
+             (k_a-k_{a-1})\frac{l_a-p_a l_{a-1}}{1-p_a}
+             &=k_0 T_{\ge0}+\sum_{a=1}^n(k_a-k_{a-1})T_{\ge a}.
+ \end{aligned}
+$$
+在第 $a$ 株侧树，$k_v$ 为其局部的强开避率乘 $S_{<a} b_a$，$l_v$ 为另一避率乘 $T_{>a} c_a$。因此全部侧枝项由 (83) 上盖于
+$$
+                       \sum_a S_{<a} b_a T_{>a} c_a(u_a-s_a t_a).
+$$
+两个显示式右边的和对每个主路径 $p_a$ 都是仿射的，因为 $b_a$ 与 $c_a$ 使用不交的主路径边。只需在每一 $p_a\in\{0,1\}$ 处证它不超过 $\prod_a u_a$。这一步仅在上盖的多项式上代值，不需要原逆矩阵在退化参数处存在。
+
+将 $p_a=1$ 的相邻站并成连续块，余下各块间 $p_a=0$。每块的三个量仍写 $s_j,t_j,u_j$，分别为块内各侧树三概率的乘积。$k_a$ 同块恒为到该块为止的 $s$ 之积，$l_a$ 同理。侧枝上盖在每块按非负差展开，至多为 $S_{<j}T_{>j}(u_j-s_jt_j)$。因而若共有 $m_*$ 块，从一开始编号，所求归结为
+$$
+    \sum_{j=1}^{m_*} S_{<j}T_{>j}u_j
+       -\sum_{j=1}^{m_*-1} S_{\le j}T_{>j}
+                             \ \le\ \prod_{j=1}^{m_*}u_j .          \tag{84}
+$$
+取块间独立的事件对 $(A_j,B_j)$，其两概率与交概率分别为 $s_j,t_j,u_j$。对 $0\le j\le m_*$，令 $I_j$ 表前 $j$ 块全满足 $A$、其余全满足 $B$ 的指标。$I_j=1$ 的下标构成一个可能为空的整数区间。第一和为 $\sum_{j=1}^{m_*}E[I_{j-1}I_j]$，第二和为 $\sum_{j=1}^{m_*-1}E I_j$。逐记录相减，只有从零到末端全为一时差才为一，其余均至多零。这证明 (84)，从而证明树上 (81)(b)。$i=j$ 对应单块，无路径边时即为 (83)。
+
+
+### 插入一枚度二站
+
+下面给出 (81)(a) 对串联边的精确化简。取原图上一条 $xy$ 边，允许另有与它平行的边。将该边换成 $x$、新站 $z$、$y$ 的两段，令两段耦合双曲正切为 $a,b$，原边的为 $l=ab$。未插点时的量写 $G,H_S,B_S$，插点后在上方加波浪号。以下 $z\notin S$。记
+$$
+  c_x=\frac{a(1-b^2)}{1-l^2},\qquad
+  c_y=\frac{b(1-a^2)}{1-l^2},\qquad c_i=0\ \ (i\notin\{x,y\}).
+$$
+给定旧站，$z$ 的磁化正是 $c_x\sigma_x+c_y\sigma_y$。按旧站、$z$ 的次序有
+$$
+ \widetilde B_S=
+    \begin{pmatrix}
+          B_S & B_S c-\lambda c\\
+            0 & \lambda
+    \end{pmatrix},\qquad
+ \lambda=1-\frac{l^2}{1+l^2-2lG_{xy}}\,
+       \Pr^{0,0}(x\longleftrightarrow S,\
+                  y\longleftrightarrow S,\ x\not\longleftrightarrow y).
+                                                                        \tag{85}
+$$
+概率取旧图的双真空。若旧图已有 (a)，则插点后的 (a) 只剩 $(B_Sc)_i\le\lambda c_i$ 在 $i=x,y$ 处的两项。尤其 $(B_S)_{xx},(B_S)_{yy}\le\lambda$ 足够。公式没有断言此条件在一般图上成立。
+
+证明。先固定两色电流的逐边奇偶，按高温展开计权。双偶边在并图中打开的概率为该边耦合的双曲正切平方，各边独立。若有一色为奇则必开。$z$ 不带源时，两段在每一色奇偶相同，按是否在并图中接通 $x,y$ 的局部通道合并，恰为旧边，因为双偶时两边都开的概率为 $l^2$。所以 $\widetilde H_S$ 旧站块为 $H_S$。
+
+若第一色带 $zj$ 源、第二色无源，$j$ 为旧站，第一色两段一奇一偶。设 $xz$ 为奇，则在其余边上第一色应有 $xj$ 源。该项的第一色局部权是 $a=c_x+c_y l$，分别对应旧图以 $xj$ 为源、旧边为偶和以 $yj$ 为源、旧边为奇。第二色的共同奇偶照旧。若第二色奇，局部均接通。若第二色偶，$z$ 到 $y$ 的边未开的权为 $a(1-b^2)=c_x(1-l^2)$，恰对应旧图不给局部接通的权。接通部分由相减得到。交换两段的证明相同，故 $\widetilde H_S(j,z)=(H_Sc)_j$。现在置
+$$
+ d=1-c^{\mathsf T}Gc
+     =\frac{(1-a^2)(1-b^2)}{(1-l^2)^2}(1+l^2-2lG_{xy}),\qquad
+ d_S=\widetilde H_S(z,z)-c^{\mathsf T}H_Sc .
+$$
+分块消元给出 (85) 中的块式及 $\lambda=d_S/d$。
+
+为求 $d_S$，在旧图两真空中删去接触 $S$ 的分量，余图二点记为 $Q$，删点填零。记 $A$ 为 $x,y$ 都留存，$A_x,A_y$ 为只留存相应一站。设 $p_0$ 为旧边在并图中未开的概率，$\rho=(1-a^2)(1-b^2)/(1-l^2)$。在 $A$ 上 $z$ 必留存，在 $A_x$ 上旧边必闭，条件于该闭边，$z$ 留存的概率为 $(1-b^2)/(1-l^2)$，交换同理。两站都删时只有旧边未开且其两段全闭才会留存 $z$，后者在旧边未开的条件下概率为 $\rho$。在 $A$ 上给定已删记录，余图仍有旧边，双偶两色均为零的概率为 $(1-l Q_{xy})^2/(1-l^2)$，由删单键的配分比即得。故
+$$
+ \begin{aligned}
+ \widetilde H_S(z,z)={}&\rho p_0
+       +E\left[\mathbf1_A\left(1-\rho\frac{(1-l Q_{xy})^2}{1-l^2}\right)\right]\\
+        &+\frac{a^2(1-b^2)}{1-l^2}\Pr(A_x)
+          +\frac{b^2(1-a^2)}{1-l^2}\Pr(A_y).
+ \end{aligned}
+$$
+用 $H_S=EQ$，逐类减去 $c^{\mathsf T}H_Sc$，得到
+$$
+ d_S=\rho p_0+\frac{\rho l^2}{1-l^2}
+                 \left(\Pr(A\cup A_x\cup A_y)-E Q_{xy}^2\right).
+$$
+最后一项 $E Q_{xy}^2$ 等于旧图 $x,y$ 在同一留存分量的概率，因为余图双真空二点连通率为二点平方。与 $S=\varnothing$ 的同一等式相减，恰好只留下两站都删且分居不同分量的概率，故得 (85)。
+
+
+### 三臂星与等价三角
+
+取一枚新站 $z$ 及三枚旧站 $A=\{i,j,k\}$。仍取 $z\notin S$。以 $F_0$ 表不含新站的原始图。新站到三端的键强度的双曲正切分别为 $a,b,c\in(0,1)$，所得星图记 $F_\star$。消去 $z$，在 $F_0$ 上另加三角三边，所得图记 $F_\triangle$。三角形的 $jk,ki,ij$ 边的双曲正切分别记 $\alpha,\beta,\gamma$，置
+$$
+  t=\alpha\beta\gamma,\qquad
+  h_i=bc=\frac{\alpha+\beta\gamma}{1+t},\quad
+  h_j=ca,\quad h_k=ab,\qquad
+  \delta=\frac{t(1-\alpha^2)(1-\beta^2)(1-\gamma^2)}{(1+t)^3}.
+$$
+$h_j,h_k$ 的分式由循环置换得到。星三角等价性在这里指两元权按平均常数归一后在三端上都为
+$$
+              L(\sigma)=1+h_i\sigma_j\sigma_k
+                        +h_j\sigma_k\sigma_i+h_k\sigma_i\sigma_j .
+$$
+事实上对新站求和后取对数，只有常数与两两相互作用，正性由边际的铁磁格条件，展开三角形的三条边即得上述分式。以 $N=\langle L\rangle_{F_0}$ 为共同配分因子。旧站的二点函数完全相同。
+
+在 $F_0$ 的两真空中记 $\mathcal D$ 为全部触 $S$ 的完整分量之并，$Q=G^{-\mathcal D}_{F_0}$。定义旧站上的三份核
+$$
+ \mathcal L_i(x,y)=\frac1{N^2}\mathbb E^{0,0}_{F_0}
+      [\mathbf1_{\{j,k\in\mathcal D,\ j\not\leftrightarrow k\}}\,
+                              Q(x,i)Q(i,y)] .                       \tag{86}
+$$
+$\mathcal L_j,\mathcal L_k$ 循环定义，均逐项非负且半正定。则两图的避开核相差
+$$
+     H_S^\triangle(x,y)-H_S^\star(x,y)
+                  =\delta\sum_{l\in A}\mathcal L_l(x,y),
+                          \qquad x,y\text{ 为旧站}.                  \tag{87}
+$$
+特别地，增加星心并将等价的三角形抽去，按两种矩阵序都只使旧站避开核减小。
+
+对一般奇集 $A$ 定义
+$$
+   K_S^A(y)=\langle\sigma_A\sigma_y\rangle\,
+         \Pr^{A\triangle\{y\},0}(C_y\cap S=\varnothing),
+$$
+$C_y$ 总标记 $y$ 所在分量，即使它在消去重标后无源。取上述三元组时两图中的 $K_S^A(y)$ 一致。写
+$$
+  \mathbb E_\star[\sigma_z\mid \text{旧站}]
+           =u_i\sigma_i+u_j\sigma_j+u_k\sigma_k-v\sigma_A .
+$$
+则 $v>0$，$u_i/v=(1+\alpha^2)/(2\alpha)$，另两项循环。新站行有
+$$
+ H_S^\star(z,y)=\sum_{l\in A}u_l H_S^\triangle(l,y)
+         -v K_S^A(y)-\frac{v\delta(1+t)}2
+                \left(\frac{\mathcal L_i(i,y)}{\beta\gamma}
+                     +\frac{\mathcal L_j(j,y)}{\gamma\alpha}
+                     +\frac{\mathcal L_k(k,y)}{\alpha\beta}\right).
+                                                                        \tag{88}
+$$
+右边的三个修正系数同号。
+
+**局部计数。** 固定 $F_0$ 部分的两色总电流，按可辨单位重分两色。给定局部第二色在三端的奇偶集 $J$，它可行当且仅当每个外部分量碰 $J$ 为偶数，可行时外部分法数相同。局部第一色的三端奇偶集 $I$ 由 $J$、总电流奇偶和原指定源唯一确定。$I,J$ 都偶时，局部一色空集权为一，两点 $jk$ 的权为 $h_i$，另两对循环。若 $I\ne J$，则两图的局部三端连通划分同律。两色各为不同点对时三端必连。只有一色为 $ij$、另一色为空时，$k$ 留在外面的条件概率是
+$$
+ 1-c^2=\frac{\gamma (1-\alpha^2)(1-\beta^2)}
+                         {(1+t)(\gamma+\alpha\beta)} ,
+$$
+取两条临 $k$ 边的两色均零即得。
+
+若 $I=J=\varnothing$，两图的三对连通率相同，均为 $h_l^2$。三端全连概率在星图为 $a^2b^2c^2$，在三角形为
+$$
+   \frac{2t-t^2+\alpha^2\beta^2+\beta^2\gamma^2+\gamma^2\alpha^2}{(1+t)^2}.
+$$
+三角形只要一色有奇边即全连，余下两色各边皆偶时按开边率 $\alpha^2,\beta^2,\gamma^2$ 独立取边即可。相减恰为 $\delta$。故从星到三角，三端全分离的概率增加 $2\delta$，每一种只连一对的概率减少 $\delta$，全连增加 $\delta$。
+
+若三端中 $i,j$ 在外部已经相连，$k$ 另在一簇，$I=J$ 时还须合计 $I=J=\{i,j\}$。这个分支的总权为 $a^2b^2$，其中 $k$ 未接入的权从 $a^2 b^2(1-c^2)$ 变为 $\gamma^2(1-\alpha^2)(1-\beta^2)/(1+t)^2$，差为 $-\delta$，恰抵消空集分支上 $k$ 未接入概率的增量。若三端在外部同簇，则局部连通无关。
+
+所以只剩外部三端分离、$I=J=\varnothing$。当原源为 $x\triangle y$（即 $\{x\}\triangle\{y\}$）时，两旧标记已在外部同一簇。只有该簇避 $S$ 并含某一个 $i$，另两端各自触 $S$ 时，局部改变才会增加避开权，增量为 $\delta$。先在 $F_0$ 揭 $\mathcal D$，余图的 $xy$ 根一访 $i$ 正是 $Q(x,i)Q(i,y)$。这就得到 (86)–(87)。若原源为 $A\triangle\{y\}$，外部三端分离且 $I=J=\varnothing$ 不可能，因为 $y$ 至多使其中一簇的标记数变为偶。因此 $K_S^A$ 保持。
+
+**带星心的一行。** 以下把 $H_S^\star(z,y)$ 与 $\sum_{l\in A}u_l H_S^\star(l,y)-vK_S^A(y)$ 作逐项比较。固定外部总电流 $m$，写 $L_*=\partial m\triangle\{y\}$。它须为 $A$ 的奇子集，$y$ 分量须含 $L_*$ 的奇数枚标记，其余分量各含偶数枚。若 $y$ 已触 $S$，全部为零。若另外没有触 $S$ 的三端分量，则只需在相同 $J$ 下用星心条件期望。具体地，$u_l,v$ 的方程是
+$$
+ \begin{aligned}
+ a&=u_i+ab u_j+ac u_k-bc v,\\
+ abc&=bc u_i+ca u_j+ab u_k-v
+ \end{aligned}
+$$
+及第一行的循环式，由将星心条件均值乘 $L$ 后取系数得到。它们保证对每个 $J$ 的局部权恒等。
+
+为列出剩余情形，若 $i,j$ 已在外面同簇且 $k$ 另为一簇，记
+$$
+ P=1+a^2 b^2-c^2(a^2+b^2),\qquad Q_*=2ab(1-c^2).
+$$
+此处合计 $J=\varnothing,\{i,j\}$ 两项。假设不含 $y$ 的那一簇碰 $S$。各原标记所在行的局部权为
+
+| $y$ 所在簇 | $L_*$ | $z$ | $i$ | $j$ | $k$ | $A$ |
+|---|---|---:|---:|---:|---:|---:|
+| $i,j$ | $i$ | $a(1+b^2)(1-c^2)$ | $P$ | $Q_*$ | $0$ | $0$ |
+| $k$ | $k$ | $c(1-a^2)(1-b^2)$ | $0$ | $0$ | $P$ | $Q_*$ |
+| $k$ | $A$ | $0$ | $0$ | $0$ | $Q_*$ | $P$ |
+
+例如 $z$ 行要求第一色局部三端奇偶为 $L_*\triangle J$，第一行分别为 $i$ 和 $j$，必须令 $k$ 的臂闭合。其余各列将第一色三端奇偶再对称差该列标记。各行代入 $u_l,v$ 的方程后正好相等，特别是 $v/u_k=Q_*/P$。故 $u_k/v=(1+\gamma^2)/(2\gamma)$，因 $\gamma\in(0,1)$，由星心条件均值在全正图样严格为正可知 $v>0$。
+
+若三端在外部分离，取 $y$ 同 $i$，故 $L_*=\{i\}$、$J=\varnothing$。令 $p_x=x^2$，两种情形的局部权为
+
+| 另外碰 $S$ 的端 | $z$ | $i$ | $j$ | $k$ | $A$ |
+|---|---:|---:|---:|---:|---:|
+| $j$ | $a(1-p_b)$ | $1-p_a p_b$ | $0$ | $ac(1-p_b)$ | $bc(1-p_a)$ |
+| $j,k$ | $a(1-p_b)(1-p_c)$ | $1-p_a(p_b+p_c-p_b p_c)$ | $0$ | $0$ | $bc(1-p_a)$ |
+
+第一行仍是原等式。第二行中 $\sum_l u_l H^\star(l,y)-v K_S^A(y)$ 的局部权减去 $z$ 列为
+$$
+ \lambda_i=u_i[1-p_a(p_b+p_c-p_b p_c)]
+                   -vbc(1-p_a)-a(1-p_b)(1-p_c).
+$$
+这恰乘以 $\mathcal L_i(i,y)$。将 $H^\star$ 通过 (87) 换成 $H^\triangle$ 时，$H^\star(i,y)$ 的修正只含 $\mathcal L_i(i,y)$，因为在其它项中 $i$ 已删去。最后
+$$
+ \frac{\lambda_i}{v}=\frac{h_i}{2}
+            (1-h_i^2+h_j^2+h_k^2)-h_jh_k,\qquad
+ \frac{\lambda_i+u_i\delta}{v}
+       =\frac{(h_i-h_j h_k)(1-\alpha^2)}2
+       =\frac{\delta(1+t)}{2\beta\gamma}.
+$$
+这证得 (88)。
+
 [boxsl]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/scale/boundary.md
 [sep]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/separation.md
 [prod]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/product.md

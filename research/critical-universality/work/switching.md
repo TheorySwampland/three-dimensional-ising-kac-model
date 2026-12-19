@@ -369,3 +369,361 @@ $$
 两侧选择可任意组合。事实上 $x$ 在 $\bar H$ 的传递商空间中必非零，否则与 $y$ 的同侧内积为零。对 $y$ 在 $\bar H^\perp$ 中也一样，该关系同样有传递秩一。这两个传递条件都只需一维商空间中唯一的非零向量对应到非零向量。故在无向分配上有一个等权的二乘二矩形。若方向之差确定，其线性表达式可延拓到各侧坐标的直和，因而是入端分配的一个比特加出端分配的一个比特。由 (18) 前的计算，$C_{12}$ 本身有这种形式。前后各作一次槽置换，先将非零行列送至指定位置，再分别调节两个活跃分配的方向。每侧有一个未用分配，可自由补成偶数次翻转。故矩形恰由第二类实现。若方向之差不确定，可在其中一侧同时翻转两个活跃方向，再与原矩形平均。秩零已经由 (22) 排除。至此证明 (27)。
 
 **相继作用。** 把任意若干四槽段按 (27) 展开后，(18) 的消去仍逐项有效。若两个相邻的秩一段在中间割处允许的两种无向分配相同，而它们规定的方向函数在这两个分配上的相对差不同，就整项消去。若允许的分配只有一种相交，则这个割处没有这种消去。此处可直接按 (20) 的两个线性空间从给定图计算每一段的秩和方向，避免列举四电流的所有分法。
+
+## 混合 Ptolemy 不等式
+
+(27) 对任意有限零场铁磁图给出一个不含附加事件的比较。以下写 $K(ab;ef)=\operatorname{Cov}(\sigma_a\sigma_b,\sigma_e\sigma_f)$。对共享端点的 $ef,eg$ 令
+$$
+ S(ab|cd)=K(ab;ef)K(cd;eg)+K(ab;eg)K(cd;ef).
+$$
+则
+$$
+ \boxed{\qquad
+                S(ab|cd)\le S(ac|bd)+S(ad|bc).
+ \qquad} \tag{28}
+$$
+确实，出端四槽取 $e,f,e,g$。把两枚 $e$ 分在同一行时，该行偶源为空，故 (2) 在每个 $M,q$ 上均无贡献。由 (27) 的非负性，第一类生成元不可能出现。第二类在 (15) 的和通道上是两行两列的等权矩形，每列的三个数必满足三个方向的三角不等式。固定出端为 $ef|eg$，对 $M,q$ 求和即得 (28)。允许 $f=g$，此时说明函数 $K(ab;ef)$ 满足通常的 Ptolemy 不等式。
+
+更一般地，对 $w\ge0$ 及 $B=(\sum_x w_x\sigma_x)^2$，函数 $K_B(a,b)=\operatorname{Cov}(\sigma_a\sigma_b,B)$ 满足
+$$
+          K_B(a,b)K_B(c,d)
+          \le K_B(a,c)K_B(b,d)+K_B(a,d)K_B(b,c).
+ \tag{29}
+$$
+这次在和通道上对三个输出分配求和。两类生成元所得的三个行和分别为等值三元组，及有两个相等正项和一个零项的三元组，所以仍满足三角不等式。乘以四个外槽的 $w$ 权之积后求和，每种外端分配贡献相同。这里无需假设不同槽的站点互异。
+
+### 有外场的有限差
+
+令 $H,h,k$ 为同一图上的三个非负外场，$H\ge h,k$ 逐点成立。记
+$$
+       d_h(a,b)=\langle\sigma_a\sigma_b\rangle_H-
+                         \langle\sigma_a\sigma_b\rangle_h ,
+$$
+$d_k$ 同理。则
+$$
+ S_H(ab|cd)=d_h(a,b)d_k(c,d)+d_k(a,b)d_h(c,d)
+$$
+也满足 (28) 中的三个不等式。
+
+为证此式，加三个鬼点 $e,f,g$，与原图间的耦合向量依次为 $(h+k)/2,(H-h)/2,(H-k)/2$，再给 $ef,eg$ 各加耦合 $L$，扩图用零场。给定 $s=\sigma_e\sigma_f,t=\sigma_e\sigma_g$，原图偶函数的期望等于外场
+$$
+               (h+k)/2+s(H-h)/2+t(H-k)/2
+$$
+下的期望。所以 $(s,t)=(+,+),(-,+),(+,-)$ 三格的场依次为 $H,h,k$。当 $L\to\infty$，四格权依次为正的常数乘 $e^{2L},1,1,e^{-2L}$，顺序按上面三格及最后一格 $(-,-)$。因此扩图中
+$$
+ \frac{K(ab;ef)}{2\Pr(s=+)\Pr(s=-)}\longrightarrow d_h(a,b),
+ \qquad
+ \frac{K(ab;eg)}{2\Pr(t=+)\Pr(t=-)}\longrightarrow d_k(a,b).
+ \tag{30}
+$$
+将 (28) 除以这两个分母的乘积再取极限即得结论。特别地，任意两枚可比非负外场的二点函数之差满足 Ptolemy 不等式。取 $h=k=0$，由于
+$$
+  d_0(a,b)=
+  \frac{\operatorname{Cov}_0(\sigma_a\sigma_b,\cosh(\sum_x H_x\sigma_x))}
+       {\langle\cosh(\sum_x H_x\sigma_x)\rangle_0},
+$$
+也得到 $\cosh$ 磁窗版本。这些有限图比较都可沿自由耗尽移到存在相应极限的两点函数上。
+
+## 热系数给出的 Ptolemy 度量
+
+采用[热泛函 (15)–(17)](finite-rank.md) 的条件和记号，令 $d(z)=\mathcal L(\sigma_0\sigma_z)$，以 $d(e_1)=1$ 归一化。则 $d(x-y)$ 是平移不变的 Ptolemy 度量，且
+$$
+ \boxed{\qquad
+        d(z)^2\le \sum_{i=1}^3 d(z_i e_i)^2\le |z|_2^2,\qquad
+        d(2e_1)+2d(e_1+e_2)\le 2+2\sqrt2-\delta .
+ \qquad} \tag{31}
+$$
+这里 $\delta>0$ 对具有上述一致估计的核族可取统一值。
+
+取外侧的两个分离点 $e,f$，两点彼此和离原点的距离都与 $R$ 可比。按[热系数 (15) 的构造](finite-rank.md)，$K(ab;ef)$ 除以同一最近邻参考协方差后随 $R\to\infty$ 收敛到 $d(a-b)$。在 (28) 中取 $g=f$，除以参考协方差平方，即得 $d$ 的 Ptolemy 不等式。正定距离分离性由同文 (15) 的下盖得到。由该文的条件负定性，$\sqrt{d}$ 是 Hilbert 空间中的距离。又 $d(z)\to\infty$，故对任一固定 $a$，有 $d(z-a)/d(z)\to1$。在 Ptolemy 不等式中将第四点送至无穷并除以 $d(z)$，即得 $d$ 本身的三角不等式。因此
+$$
+                        |d(x)-d(y)|\le d(x-y).
+$$
+
+平行四边形 $0,x,x+y,y$ 给出
+$$
+                        d(x+y)d(x-y)\le d(x)^2+d(y)^2 .
+$$
+当 $x,y$ 的非零坐标集不交，独立变号使左边为 $d(x+y)^2$。分离三个坐标，再对每个轴用三角不等式，得到 (31) 的前半。
+
+为见后一式的严格性，记 $a_j=d(je_1)$，$a_0=0,a_1=1$。四点 $0,e_1,2e_1,(j+1)e_1$ 给出
+$$
+                  a_{j+1}+a_{j-1}\ge a_2 a_j,\qquad j\ge1 .
+$$
+若 $a_2=2$，即有 $a_j\ge j$，与[严格次线性上盖](finite-rank.md)矛盾。定量地，写 $\Delta=2-a_2\ge0$。由 $a_j\le j$，二阶差分下盖为 $-\Delta j$，求和给
+$$
+                  a_N\ge N-\Delta\,\frac{N(N^2-1)}{6}.
+$$
+固定足够大的 $N$ 使统一上盖给 $a_N\le N/2$，即有 $\Delta\ge3/(N^2-1)$。再用 $d(e_1+e_2)\le\sqrt2$，证毕。在[临界曲线公式 (18)](finite-rank.md) 的前提下，可直接使用这个较小的斜率上盖。
+
+### 四个固定异点的严格性
+
+对四个互异格点 $a,b,c,d$，设核有统一正下界的最近邻键，有限程及总键强度有统一上界。则
+$$
+ d(a-b)d(c-d)+d(a-d)d(b-c)-d(a-c)d(b-d)
+ \ \ge\ c_{a,b,c,d}>0 .
+ \tag{32}
+$$
+同理可指定另一个配对为减项。这里的常数可依赖四点的整个相对构型。以下证明不要求原格镜像比较。
+
+**删键下盖。** 在充分大的有限自由盒内取远处两点 $e,f$，简记 $K_{ij}=K(ij;ef)$。令
+$$
+                         S=K_{ab}K_{cd}+K_{ad}K_{bc}-K_{ac}K_{bd}.
+$$
+(28) 的证明逐个 $M,q$ 成立，所以 $\mathcal Z^4 S$ 对所有边强度的幂级数系数非负。删去固定有限批边得到 $G_0$，对应的量加上标 $0$。因配分之比至多为被删边总强度的指数，
+$$
+                         S\ge(\mathcal Z^0/\mathcal Z)^4 S^0
+                            \ge c S^0 .
+ \tag{33}
+$$
+
+**局部图的选择。** 保留某个固定立方盒外部 $B$ 上的原图，在盒内只留两株最近邻树。第一株含 $a,c$，第二株含 $b,d$。树各用一条最近邻边接到 $B$ 上两个不同的根 $p,q'$，内部所有站都分到两树之一。
+
+这种布置在三维可以如下完成。先取略小的盒 $Q_s$ 包含四点，用四条互不交的最近邻路送到其表面。按 Menger 定理，只需注意删掉至多三点时有一枚未删起点，而从它出发的六条坐标射线至少三条未被截断。四个出口各沿一条向外的法向坐标射线继续，这四条延长线彼此不交。在 $\partial Q_{s+1}$ 接合第一对出口，避开其余两个出口。在 $\partial Q_{s+2}$ 接合第二对出口，避开第一对中选定的一条继续延伸的射线。两对各选一条射线通至 $\partial Q_{s+3}$ 的根。所用方盒表面删去至多两点后仍连通。事实上侧面各水平截圈若分别至多删一点，则都连通且相邻截圈有竖边相接。若两点在同一截圈，可经相邻截圈绕开。上下底面的每个其余站有四条到周边的坐标线段，至少两条可用。最后把 $Q_{s+2}$ 内的空余站逐个附在已有树上，每次只留一条附着边。
+
+取 $e,f$ 都在 $B$。对树上一站 $i$，用 $\alpha_i$ 表从它到对应外根的路径上 $\tanh J$ 的乘积。树边的自旋积相互独立且与外图独立。于是 $K^0_{ac}=K^0_{bd}=0$，跨两树的一对有 $K^0_{ij}=\alpha_i\alpha_j K^0_{p q'}$，故
+$$
+                 S^0=2\alpha_a\alpha_b\alpha_c\alpha_d
+                                  (K^0_{p q'})^2 .
+ \tag{34}
+$$
+
+**比较删键前后的局部响应。** 对固定局部偶函数 $F$，有
+$$
+ \left|\operatorname{Cov}_{G_0}(F,\sigma_e\sigma_f)\right|
+                 \le C_F K^0_{p q'} .
+ \tag{35}
+$$
+这里 $e,f$ 只须在一个由局部构造及 $F$ 决定的有限盒外。证明时给 $ef$ 临时增加强度 $t\ge0$，用普通自由 FK 图在 $0,t$ 的单调耦合，写 $\Delta$ 为后者减前者。记边 $b'$ 的参数为 $p_{b'}=1-e^{-2J_{b'}}$。沿 $G_0$ 内固定的最近邻路可将 $F$ 展成有限个边自旋积的多项式，系数由 $\|F\|_\infty$ 及固定支撑控制。对固定局部边集 $T$，
+$$
+ \left\langle\prod_{b'=ij\in T}\frac{1+\sigma_i\sigma_j}{2}\right\rangle
+        =\left(\prod_{b'\in T}p_{b'}^{-1}\right)\Pr(T\subseteq\omega),
+ \qquad
+ 0\le\Delta\Pr(T\subseteq\omega)
+                 \le \sum_{b'\in T}\Delta\Pr(b'\in\omega).
+$$
+所以只须比较有限条局部最近邻边的开率差。悬树上的开率差为零。
+
+在 $B$ 内所有这些最近邻边的开率差均由 $C\Delta\Pr(p\leftrightarrow q')$ 上盖。具体说，选一条从 $p$ 到 $q'$ 的固定简单最近邻路及路上一条边 $b_*$。外部最近邻图删去任一点仍连通，可由上述方盒表面及相邻表面间的连接直接看出。因此任一待比较边 $b'\ne b_*$ 与 $b_*$ 在一条固定有限简单圈上。用两份 FK 配置的共同均匀数依次作单边热浴更新。条件开率是 $p_l$ 或 $p_l/(2-p_l)$，分别对应删掉该边后两端连通或不通。每次更新保持边际及顺序。在 $b'$ 原来有差的事件上，先把圈上除 $b',b_*$ 的边都设成开，其余与圈相接的边都设成闭，未动 $b',b_*$。这要一个固定正概率。再更新 $b_*$，因两份配置中其端点的连通性不同，该边以固定正概率有差。于是 $\Delta\Pr(b'\in\omega)\le C\Delta\Pr(b_*\in\omega)$。同样把选定简单路上除 $b_*$ 外的边设成开，接触该路的其余边设成闭，就将 $b_*$ 的差传到 $p\leftrightarrow q'$。所有更新只用固定有限区域，临时增加的边没有接触它。各下界由最近邻键下界和总键上界统一控制。除以 $t$ 再令 $t\downarrow0$，由 $\Pr(p\leftrightarrow q')=\langle\sigma_p\sigma_{q'}\rangle$ 得 (35)。
+
+记 $A=\exp(\sum_{\rm deleted} J_{ij}\sigma_i\sigma_j)$。对原图选定的一枚局部最近邻边积 $\varepsilon$，
+$$
+ \operatorname{Cov}_{G}(\varepsilon,\sigma_e\sigma_f)
+ =\frac{\operatorname{Cov}_{G_0}(A\varepsilon,\sigma_e\sigma_f)
+       -\langle\varepsilon\rangle_G
+                    \operatorname{Cov}_{G_0}(A,\sigma_e\sigma_f)}
+       {\langle A\rangle_{G_0}}
+ \le C K^0_{p q'} .
+$$
+结合 (33)–(35)，$S$ 至少为原图参考协方差平方的固定正倍。先取自由耗尽，再将两枚分离外点送到无穷，便得 (32)。取单位正方形四角，特别有 $d(e_1+e_2)\le\sqrt2-\delta'$，$\delta'>0$ 一致。
+
+### 无镜像的远端一阶差分
+
+设 $D=d(x),E=d(y)$，$0<D\le E/4$，沿用[严格次线性估计](finite-rank.md) 的 $\omega>0$，可减小使 $\omega<1$。则
+$$
+                  |d(y+x)-d(y)|\le C D(D/E)^\omega .
+ \tag{36}
+$$
+令 $b_j=d(y+jx)$。四点 $0,x,y+x,y+(j+1)x$ 的 Ptolemy 不等式给
+$$
+                     b_1 b_j\le E b_{j+1}+D d(jx).
+$$
+若 $b_1\ge E$，取 $N=\lfloor E/(2D)\rfloor$。对 $0\le j<N$ 有 $b_j\ge E/2$，故
+$$
+ \frac N2(b_1-E)\le b_N-E+\frac D E\sum_{j<N}d(jx)
+                   \le C D N^{1-\omega}.
+$$
+末步用了三角不等式和 $d(jx)\le C j^{1-\omega}d(x)$。若 $b_1<E$，改由 $y+x$ 往 $-x$ 走，因 $b_1\ge3E/4$，同一计算仍成立。
+
+同样取 $j=1$ 并用另外一个配对方向，得到
+$$
+           |d(y+x)^2-d(y)d(y+2x)|\le d(x)^2 .
+ \tag{37}
+$$
+从而一阶差分还受 $|d(y+2x)-d(y)|+d(x)^2/d(y)$ 控制，允许将已有的偶步估计转到奇步。
+
+在[热谱 (16)](finite-rank.md) 的记号下，(36) 及 $d(z)\gtrsim|z|^\omega$ 给出
+$$
+ |\widehat\rho(z)|=
+ \frac16\left|\sum_{j=1}^3[d(z+e_j)+d(z-e_j)-2d(z)]\right|
+            \le C(1+|z|)^{-\omega^2}.
+ \tag{38}
+$$
+因此对每个非零格向量 $h$，$0<\delta<1$，
+$$
+       \sup_\theta \rho\{k:\operatorname{dist}(k\cdot h-\theta,2\pi\mathbb Z)
+                                      \le\delta\}\le C\delta^{\omega^2}.
+$$
+取 $N=\lfloor\delta^{-1}\rfloor$，该集合上 $N^{-2}|\sum_{j=0}^{N-1}e^{ij(k\cdot h-\theta)}|^2$ 有正的常数下界，积分并用 (38) 即可。这排除了热谱在任一这样的仿射子环面上带质量，不用半整数或整数镜像条件。
+
+### 三角不等式的一致严格性
+
+存在 $\epsilon>0$ 使任意 $x,y\ne0$ 满足
+$$
+ d(x+y)\le d(x)+d(y)-\epsilon\min\{d(x),d(y)\}.
+ \tag{39}
+$$
+由 (36) 可先把 $d(x)/d(y)$ 限制在一个紧的正区间内。若 (39) 仍不成立，取一列反例，令 $R=\max(|x|_\infty,|y|_\infty)$，按 $R$ 缩空间并除以 $d(Re_1)$。两点离原点均有正的统一相对距离。若 $R$ 有界就取固定格上的子列。若 $R\to\infty$，三角不等式和两向严格幂给有界盒上的一致连续模，在极限中得到 $\mathbb R^3$ 上的平移不变 Ptolemy 度量。两种情形记极限为 $d_*$，仍有一致的两向幂和同距比较。极限中的两枚非零点记作 $x,y$，有
+$$
+ D=d_*(x)>0,\qquad E=d_*(y)>0,\qquad d_*(x+y)=D+E .
+$$
+四点 $0,x,x+y,x+w$ 给出
+$$
+ d_*(w)\le\mathbb E d_*(w+\xi),\qquad
+ \Pr(\xi=x)=E/(D+E),\qquad \Pr(\xi=-y)=D/(D+E).
+$$
+设 $m=\mathbb E\xi$。若 $m\ne0$，取 $w_n$ 在 $-nm$ 的有界距离内，迭代 $n$ 次并除以 $d_*(w_n)$。右侧自变量为中心化独立增量和加一个有界误差，二阶矩为 $O(n)$，长度至多 $C n$。由同距比较和严格下幂，右侧比值至多 $C n^{-\omega/2}$，矛盾。
+
+若 $m=0$，则 $y=(E/D)x$。在这条直线上以 $x$ 为一步，取任一固定正整数 $j$ 为起点，在坐标离开 $(0,N)$ 时停止。增量均值零，有界，且固定 $N$ 下几乎必然退出，例如连续 $N$ 步向右即可。右端退出概率至多 $(j+E/D)/(N+E/D)$。对上述次鞅用停时，左端退出时距离有统一上界，右端退出时距离至多 $C N^{1-\omega}$。令 $N\to\infty$，得到 $d_*(jx)$ 对所有 $j$ 一致有界，仍与严格下幂矛盾。
+
+## 对称改键与热谱的严格性
+
+以下论证只用对称改键及 [Ding–Song–Sun 推论 1.3](https://arxiv.org/pdf/2107.09243#page=2)。它不需要前面的 Ptolemy 不等式，也不需要镜像序。
+
+### 有限图上的传播
+
+在任意零场有限铁磁图上，令 $\theta$ 是保持键权的对合。取 $B=\sigma_a\sigma_{\theta a}$，相应正键强度为 $J_B$，并取 $A=\sigma_x\sigma_{\theta x}$，$A$ 不必对应图中的边。$Y$ 是在 $\theta$ 下变号的实线性自旋和。若 $0<t\le\tanh J_B$，则
+$$
+ \boxed{\quad
+ -\operatorname{Cov}(Y^2,A)
+ \ge \frac{t^2\operatorname{Cov}(B,A)}{1-t^2\langle B\rangle^2}
+                       [-\operatorname{Cov}(Y^2,B)]
+ \ge \frac{2t^2\operatorname{Cov}(B,A)}
+                   {1-t^2\langle B\rangle^2}
+                       \langle Y\sigma_a\rangle^2 .
+ \quad} \tag{40}
+$$
+事实上，在沿 $Y$ 加实外场时，$\sigma_x,\sigma_{\theta x}$ 的截断协方差在场零处取最大。求二阶导数有
+$$
+ \operatorname{Cov}(Y^2,A)\le
+ 2\langle Y\sigma_x\rangle\langle Y\sigma_{\theta x}\rangle
+                        =-2\langle Y\sigma_x\rangle^2 .
+$$
+这也适用于 $x=a$，结合 GKS 即得第二个不等式。对改权 $1+sB$，$s=\pm t$，相应键强度为 $J_B+\operatorname{arctanh}s$，仍非负且对合保持。写 $\langle\cdot\rangle_s$ 为改权后的期望。对改权模型应用第一个二阶导数上盖，只用非正性。乘回 $1+s\langle B\rangle$ 得
+$$
+ \operatorname{Cov}(Y^2,A)+s\operatorname{Cov}(BY^2,A)
+                \le s\langle Y^2\rangle_s\operatorname{Cov}(B,A).
+$$
+对两个符号求平均，右边恰为
+$t^2\operatorname{Cov}(Y^2,B)\operatorname{Cov}(B,A)/(1-t^2\langle B\rangle^2)$，证明 (40)。
+
+### 热谱支配
+
+回到平移不变核，在任一正键 $a,b$ 的中点作反演 $\theta z=a+b-z$。取保持该反演的自由耗尽，在 (40) 中取相距内端及彼此均为 $R$ 量级的 $x,\theta x$。先取自由极限，再除以同一最近邻参考协方差、令 $R\to\infty$。对任意实有限零和线性自旋和 $F$，令 $Y=(F-F\circ\theta)/2$。由 $\mathcal L$ 的反演不变性和[条件负定性 (15)](finite-rank.md)，$-\mathcal L(F^2)\ge-\mathcal L(Y^2)$。所以
+$$
+ -\mathcal L(F^2)
+   \ge \frac{t^2 d(a-b)}
+              {2(1-t^2G(a,b)^2)}
+              \langle F(\sigma_a-\sigma_b)\rangle^2 .
+ \tag{41}
+$$
+若左边为零，$\langle F\sigma_a\rangle$ 在正键图上恒定，零和给 $\langle F^2\rangle=0$。有限能量遂迫使 $F$ 的各项系数全为零。
+
+记 $\mu$ 为普通磁二点 $G$ 的谱概率，$\rho,\Lambda$ 取[热谱 (16)](finite-rank.md) 的记号，$dk$ 为归一化环面 Haar 测度。假设正键位移生成全格，对核族的一致结论可取有统一正下界的有限生成位移集。用固定生成路径和 Cauchy，(41) 也给每个单位步 $h$ 的
+$$
+                 |\langle F(\sigma_0-\sigma_h)\rangle|^2
+                       \le C[-\mathcal L(F^2)].
+$$
+分别对实部和虚部应用此式，取 $F$ 的系数多项式为 $f(k)(1-e^{ik\cdot h})$，其中 $f$ 是任意复三角多项式。按三个单位步相加，得
+$$
+ \boxed{\quad
+        \left|\int f\Lambda\,d\mu\right|^2
+                       \le C\int |f|^2\,d\rho .
+ \quad} \tag{42}
+$$
+故 $\Lambda\mu$ 对 $\rho$ 绝对连续，密度的 $L^2(\rho)$ 范数一致有界。
+
+另外 $\mu\ge c\,dk$。把格按大于作用程的固定周期分成有限个类，任一类的自旋给定类外后条件独立，条件方差一致有正下界。逐类用条件方差下盖再平均，普通磁二阶矩支配系数平方和。用连续函数的一致三角逼近即可。因 $\Lambda$ 仅在零点消失，(42) 特别给 $dk\ll\rho$。
+
+由 (42) 对任意非负有界 Borel 函数 $g$ 有
+$$
+              \int g\,d\rho\ge c
+                 \left(\int \sqrt g\,\Lambda\,dk\right)^2 .
+$$
+对实对称有限程权 $W$，$W(0)=0$，令 $D_W(k)=\sum_z W(z)(1-\cos(k\cdot z))$。若 $D_W\ge0$，取 $g=D_W/\Lambda$，零点值任选，则
+$$
+ \boxed{\quad
+                  \sum_z W(z)d(z)
+                \ge c\left(\int\sqrt{D_W(k)\Lambda(k)}\,dk\right)^2 .
+ \quad} \tag{43}
+$$
+对固定跨度，由有限维紧性，右边至少为 $c_m\|W\|_\infty$。于是[有限程乘子严格性 (22)](finite-rank.md) 无需原格镜像序。此证明并未给出该文 (21) 的角能量上盖。
+
+同理，若 $F=\sum_{j=1}^N v_j\sigma_{z_j}$，点两两不同、$\sum v_j=0$，记 $P(k)=\sum_j v_j e^{ik\cdot z_j}$，取 $g=|P|^2/\Lambda$，得到
+$$
+ -\mathcal L(F^2)\ge c\left(\int |P|\sqrt\Lambda\,dk\right)^2
+                       \ge c' N^{-5/3}\sum_j v_j^2 .
+ \tag{44}
+$$
+事实上 $\|P\|_\infty\le\sqrt N\|P\|_2$。在零点删去半径 $c_0N^{-1/3}$ 的球，取固定足够小的 $c_0$，余下至少一半平方质量，且 $\sqrt\Lambda\gtrsim N^{-1/3}$。由此得到末式。此下盖不随最小点距增长，不代替[分开磁点的增长下盖 (23)](finite-rank.md)。
+
+## 分开点的增长下盖
+
+结合对称改键与 Ptolemy 不等式还可去掉[分开磁点下盖 (23)](finite-rank.md) 对镜像差分的要求。仍令 $D(r)=d(\lfloor r\rfloor e_1)$。减小两向幂中的 $\omega$ 使 $0<\omega\le1/2$，从而对 $s\ge r\ge1$，
+$$
+          c(s/r)^\omega\le D(s)/D(r)\le C(s/r)^{1-\omega}.
+$$
+若 $N$ 个站点的最小欧氏间距为 $r\ge1$，$\sum v_j=0$，则
+$$
+ \boxed{\qquad
+      -\mathcal L\left(\left(\sum_{j=1}^N v_j\sigma_{z_j}\right)^2\right)
+                     \ge c N^{-1/\omega}D(r)\sum_j v_j^2 .
+ \qquad} \tag{45}
+$$
+这里只需 $N\ge2$，常数不依赖最大点距。
+
+**局部二阶差分。** 将 (37) 的中心换到 $z$，再用 $|d(z\pm h)-d(z)|\le d(h)$，得到
+$$
+       |d(z+h)+d(z-h)-2d(z)|\le 2d(h)^2/d(z)
+                   \qquad(z\ne0).
+ \tag{46}
+$$
+在 $z=0$ 处二阶差分恰为 $2d(h)$。选 $k$ 使 $|v_k|=\max |v_j|$，令 $F=\sum v_j\sigma_{z_j}$，
+$$
+             B_h=\sigma_{z_k+h}+\sigma_{z_k-h}-2\sigma_{z_k}.
+$$
+由 (46) 及同距比较，
+$$
+ |\mathcal L(F B_h)|
+ \ge |v_k|\left(2d(h)-C N\frac{d(h)^2}{D(r)}\right).
+ \tag{47}
+$$
+若 $r\ge C_0 N^{1/\omega}$，取 $h=\lfloor c_0 r N^{-1/\omega}\rfloor e_1$，先取 $c_0$ 充分小，再取 $C_0$ 充分大。两向幂使 (47) 括号至少为 $d(h)$，并有
+$$
+               d(h)\ge c N^{-(1-\omega)/\omega}D(r).
+$$
+由条件负定性和 $-\mathcal L(B_h^2)\le 8 d(h)$，Cauchy 给出
+$$
+              -\mathcal L(F^2)\ge |v_k|^2d(h)/8 ,
+$$
+这即 (45)。
+
+若 $1<r<C_0 N^{1/\omega}$，则 $(1-e^{ik_1})P(k)$ 在各 $z_j$ 处的 Fourier 系数仍为 $v_j$，因为没有单位步长的两点。因此 $\int |P|\sqrt\Lambda\,dk\ge c\max |v_j|$。由 (44) 首式及 $D(r)\le C N^{(1-\omega)/\omega}$ 得 (45)。$r=1$ 时直接用 (44) 末式即可。
+
+**稀疏的非负乘子。** 若 $\{0\}\cup\operatorname{supp}W$ 有 $N$ 点，最小间距 $r$，$D_W\ge0$，$W\ne0$，则
+$$
+       \sum_z W(z)d(z)\ \ge\
+            c N^{-1/\omega}D(r)\,
+             \frac{|\sum_z W(z)|^2+\sum_z W(z)^2}{\|D_W\|_\infty}.
+ \tag{48}
+$$
+将 (45) 用于多项式 $D_W$ 的零和系数向量，再以 $D_W^2\le\|D_W\|_\infty D_W$ 代入谱积分即可。
+
+**角向估计的范围。** (46) 取单位步长将 (38) 改进为 $|\widehat\rho(z)|\lesssim (1+|z|)^{-\omega}$。在原点附近的任一固定形状光滑环带亦有相同相对幂。具体地，取 $\varphi\in C^\infty_c(\mathbb R^3\setminus\{0\})$，$s$ 充分大，$\nu_s$ 为
+$$
+              \frac{s^2}{D(s)}\,\varphi(sk)\,d\rho(k)
+$$
+经 $k\mapsto sk$ 的推前，则
+$$
+                   |\widehat\nu_s(\xi)|\le C_\varphi(1+|\xi|)^{-\omega}.
+ \tag{49}
+$$
+为证此式，固定小的 $b>0$ 使 $b\max_{\operatorname{supp}\varphi}|u|<1$，令 $l=\lfloor bs\rfloor$。对测度
+$$
+                  d\eta_s(k)=\frac{\Lambda(lk)}{D(s)\Lambda(k)}\,d\rho(k)
+$$
+用 (46) 的三条轴向 $l$ 步差分及平凡上盖 $2d(le_j)$，得到 $|\widehat\eta_s(z)|\le C(1+|z|/s)^{-\omega}$。另一方面
+$$
+       \frac{s^2\Lambda(u/s)\varphi(u)}{\Lambda(lu/s)}
+$$
+在环带上各阶导数一致有界，延拓为光滑紧支函数。将它在 $u=sk$ 处乘 $e^{i\xi\cdot sk}$ 作周期 Fourier 展开，各项系数绝对值至多 $C_n s^{-3}(1+|\xi-z/s|)^{-n}$，与 $\widehat\eta_s$ 配对即得 (49)。此衰减排除弱极限在任一仿射平面上的质量，但幂仍低于[原格镜像下的估计 (21)](finite-rank.md)。

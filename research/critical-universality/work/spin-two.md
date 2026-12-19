@@ -358,3 +358,113 @@ $$
 对充分接近的两个核可用同一适用探针对，由有限开覆盖的 Lebesgue 数，或用第一枚核上的最大奇异值选择及上述改变量。矩阵求逆与 (23) 中的除法均在一致有界、分母远离零的区域内。取 $a=\alpha/(3+\alpha)$，$R\asymp \delta^{-a/(\lambda+3+2\gamma+3a)}$，(23) 就给出 (18)，可取 $\nu=\lambda a/(\lambda+3+2\gamma+3a)$。$\delta=0$ 时可对任意 $R$ 直接比较，$\delta$ 远离零时用有界性。
 
 同一证明还说明，(23) 中 $M,b$ 都可改在半径 $L=R^B$、固定边界的有限盒上求，取 $B>1+(3+2\gamma+\lambda)/\alpha$ 即仍有 $O_F(R^{-\lambda})$ 误差。此处由条件化只需 (24) 的第一项。所需探针和测试的存在性是定性的，未给出一套带显式起始半径和常数的数值认证。
+
+## 均匀微扰的一阶仿射公式
+
+另有一个只用沿固定方向的二点响应的系数公式。它来自对全部分离磁矩的线性响应定理。沿用 (1)–(2) 的输入。$F$ 为一枚固定支撑的上述极化读数，$F(z)$ 表其格平移。对偶数个互异中心 $\mathbf x=(x_l)_{l=1}^n$，取最近格点 $p_l$ 于 $R x_l$，写
+$$
+ \begin{aligned}
+   q_R&=\mathbf E_J\sigma_0\sigma_{\lfloor R\rfloor e_1},\\
+   \mathcal R_R(F,\mathbf x)
+       &=q_R^{-n/2}\sum_z
+                   \mathbf E_J\!\left[F(z)\prod_l\sigma_{p_l}\right].
+ \end{aligned}                                                       \tag{25}
+$$
+约定 $\nabla_l$ 对实中心求导。以 $\Psi_{R,x}$ 表[磁窗估计](trace.md#统一折扣与磁窗)中的格胞场窄窗，宽 $R^{1-2b}$，$b>0$ 固定且充分小。用未随位置变化的轴二点单位，记
+$$
+         m_R^\circ(\mathbf x)=q_R^{-n/2}\mathbf E_J\prod_l\Psi_{R,x_l},
+          \qquad \mathcal A_A=\sum_l (A x_l)\cdot\nabla_l .
+$$
+则 (25) 绝对收敛，且对某个 $\tau>0$ 有
+$$
+          \boxed{\quad
+          \mathcal R_R(F,\mathbf x)=
+             \ell_J(F)\,\mathcal A_A m_R^\circ(\mathbf x)
+                                         +O_{F,\mathbf x}(R^{-\tau}).
+          \quad}                                                    \tag{26}
+$$
+常数在固定分离构形紧集上一致，指数可与点数无关。在 (25) 中先把求和截到任意有限站集，等价于以这些站上的 $tF(z)$ 同时加到 Gibbs 指数、对未改二点单位下的磁矩在 $t=0$ 求导。因为 $\mathbf E F=0$，其导数就是相应和式。再穷尽全格时极限与顺序无关。这里并未假定可先在某个 $t$ 邻域取热力学极限再求导。
+
+若格律沿某列趋于 $Y$，以 $S_Y^*$ 表单位轴距二点振幅下的分离磁矩，则
+$$
+             \mathcal A_A m_R^\circ(\mathbf x)
+                       \longrightarrow\mathcal A_A S_Y^*(\mathbf x)
+                                                                    \tag{27}
+$$
+在相同紧集上一致。因此任一变核场极限上的均匀无迹各向异性线性响应只给出共同空间坐标的仿射变动。对规范化磁场的比值，还须将同一变动施于分母。
+
+### 远尾与每枚磁点附近的抵消
+
+由 (2)、(5)，$\|P_t F\|_\infty\le C_F t^{-3}$，$t\ge1$。对距全部标记很远的环带 $|z|\asymp t\gg_{\mathbf x} R$，将各磁点先投到各自互离的小固定倍 $R$ 球外，合计代价 $O_{\mathbf x}(q_R^{n/2})$。把 $F(z)$ 投到自己半径 $c t$ 的层上。两端仍有正距，用翻号偶混合界 $p_0=2\alpha>1$，该环带在 (25) 的绝对和至多
+$$
+                         C_{F,\mathbf x}(R/t)^{p_0}.              \tag{28}
+$$
+这给绝对收敛。固定 $R$ 时原格磁点可重复，直接把内端当作固定局部读数即可。
+
+对一个磁点 $p_l$，有 $1\le t\le c_{\mathbf x}R$。在它周围 $t$ 到 $2t$ 的环带上取模长至多一的径向权，允许硬截断。令 $\rho$ 为各项 $F(z)$ 投到自身 $t/8$ 外首厚层后的加权和，$t$ 充分大。它在 $p_l$ 周围 $O(t)$ 内，模长至多 $C_F$，且保持该极化类型。以 $B$ 为 $\sigma_{p_l}$ 向其 $t/4$ 外的预测，模长至多 $C g_t$，$g_t=\sqrt{q_t}$。此时相应环带贡献等于 $q_R^{-n/2}\mathbf E[\rho B H]$，其中 $H$ 为其余 $n-1$ 个磁点各自向分离小固定倍 $R$ 球外的预测之积，模长至多 $C_{\mathbf x}g_R^{n-1}$。另取 $H_0$ 为距 $p_l$ 约 $R$ 的六个轴向参考自旋各自向小固定倍 $R$ 球外预测后的平均。则
+$$
+        \mathbf E[\rho B H_0]=0,\qquad
+        \mathbf E[B H_0]=q_R,\qquad \|H_0\|_\infty\le Cg_R .
+$$
+第一式由立方对称和 $\rho$ 的非平凡类型。用[奇预测行列式](trace.md) (27)，
+$$
+       q_R^{-n/2}|\mathbf E[\rho B H]|
+                                  \le C_{F,\mathbf x}(t/R)^\xi .   \tag{29}
+$$
+确实按两行 $\rho B,B$ 和两列 $H,H_0$ 估计，行列式上盖中有 $(t/R)^\xi q_R/q_t$，两行各付 $C_Fg_t$，两列合计付 $C_{\mathbf x}g_R^n$，约去参考二点即可。$t$ 有界的全部项连同 $z=p_l$ 合并，用原自旋代替 $B$、未预测的局部加权和代替 $\rho$，同一证明只把 $g_t$ 换成常数。故半径 $uR$ 内整个小孔的**有号**贡献为 $O_{F,\mathbf x}(u^\xi)$，$R^{-1}\le u\le c_{\mathbf x}$。这里每一磁腿的抵消都在原格完成。
+
+
+### 对应力用仿射速度
+
+取 $a=R^{-b},\,M=R^b$，$\chi$ 光滑径向，在单位球为一、二球外为零，令
+$$
+       w(x)=\chi(x/M) A x
+          -\sum_l \chi((x-p_l/R)/a) A(x-p_l/R).
+$$
+在[小孔估计](trace.md) (73) 中可以用该速度。事实上该式证明只用至多三阶的速度导数界、支撑及在磁窗近旁为常速的条件，不用共形速度方程。将两边共同改为 $q_R^{-n/2}$ 的单位。以 $T^{[R]}$ 表在半径 $R^\beta$ 内截断的局部应力本，$3/(3+\kappa)<\beta<1$，取 $b$ 小到 $\beta<1-b$。则
+$$
+ \begin{aligned}
+   \mathcal A_A m_R^\circ(\mathbf x)
+      &= q_R^{-n/2}\sum_{|z|\le MR}
+             \left(1-\sum_l\chi((z-p_l)/(aR))\right)
+               \mathbf E\!\left[(T^{[R]}(z): A)
+                                        \prod_l\Psi_{R,p_l/R}\right]
+                +O_{\mathbf x}(R^{-\tau_1})
+ \end{aligned}                                                       \tag{30}
+$$
+对某个 $\tau_1>0$ 成立。说明边界项。大截断梯度有常数上界，按 (28) 只费 $O(M^{-p_0})$ 加截断误差 $O(R^3 M^3 R^{-\beta(3+\kappa)})$。小孔处导数打到截断上时，矩阵权为
+$$
+                \nabla\chi(y)\otimes A y,\qquad
+                         y=(z-p_l)/(aR).
+$$
+将应力先投到半径 $c aR$ 的分离小层，范数至多 $C(aR)^{-3}$，因截断误差可吸收。环带上加权和为 $A$ 的线性函数，按立方群作用保持该非平凡极化类型。故用 (29) 的相同证明，把 $B$ 换成磁窗的近层预测，参考分母仍可比于 $q_R$，得 $O(a^\xi)$。另按[磁窗的一阶和二阶代价](trace.md#统一折扣与磁窗)，中心取整只使导数改变 $O(R^{-1+2b})$。减小 $b$ 即得 (30)。
+
+在 (25) 去掉相同的小孔及远尾，按 (28)–(29) 付误差 $O_{F,\mathbf x}(M^{-p_0}+a^\xi)$。余下每个站与最近磁点距至少 $aR$。在 $(aR)/4$ 外用 (2) 及截断误差将 $F$ 换成 $\ell_J(F) T^{[R]}:A$。磁点各自先投到分离球，至多一枚磁点的缓冲需缩到 $c aR$，故求和后代价至多
+$$
+       C_{F,\mathbf x} R^3 M^3 a^{-\gamma}
+                    \big((aR)^{-3-\zeta}+R^{-\beta(3+\kappa)}\big).
+$$
+此项有严格负幂，取 $b$ 充分小即可。将余下各磁点换成 $\Psi_{R,p_l/R}$ 时，在距最近磁点 $t\in[aR,C_{\mathbf x}R]$ 的一层上，应力预测至多 $C t^{-3}$，按[原格差分](trace.md) (3) 和同样的磁腿预测，整个环带误差为
+$$
+      O_{\mathbf x}\big(R^{-2b}(R/t)^{1+\gamma}\big).
+$$
+其中 $R^{-2b}R/t$ 是窗宽与该缓冲的比值，$(R/t)^\gamma$ 为该磁腿的单位换算。按二幂求和得 $O_{\mathbf x}(R^{-b(1-\gamma)})$。对 $t\gtrsim_{\mathbf x}R$ 的各二进层只费 $O_{\mathbf x}(R^{-2b})$，共有 $O(\log R)$ 层。结合 (30) 即证 (26)。
+
+为证 (27)，在 (30) 将小孔改为固定 $uR$，大截断改为固定 $L R$，$0<u<c_{\mathbf x}$、$L$ 充分大。按同一行列式估计与远尾估计，误差在上极限不超过 $C_{\mathbf x}(u^\xi+L^{-p_0})$。对固定 $u,L$，由分离极限得相应连续应力积分，收敛对构形紧集一致。故沿任一指定极限场列，左侧在紧集上一致收敛到连续函数。由 (3) 的磁点差分估计，$m_R^\circ$ 局部一致趋于 $S_Y^*$。将 $\mathcal A_A$ 按分布移到测试上，即得该连续极限为 $\mathcal A_A S_Y^*$。$S_Y^*$ 在分离构形上本已实解析。
+
+### 单条方向的二点校准
+
+取 $A$ 的任一单位实本征向量 $u$，对应本征值 $\lambda\ne0$。取固定充分大的 $B>1$，令
+$$
+         g(R,u)=\mathbf E_J \sigma_0\sigma_{\lfloor R u\rceil}
+$$
+其中 $\lfloor\cdot\rceil$ 取最近格点。由统一磁幂可取 $B$ 使 $g(BR,u)\le g(R,u)/2$ 对充分大 $R$ 成立。把 (26) 用于两点 $0,ru$，乘 $dr/r$ 从一积到 $B$。右边速度是 $\lambda r\partial_r$，轴二点单位不随 $r$ 变化，用端点的[原格差分](trace.md) (3) 去磨光，得
+$$
+        \ell_J(F)=
+         \frac{\displaystyle\int_1^B\sum_z
+              \mathbf E_J[F(z)\sigma_0\sigma_{\lfloor R r u\rceil}]
+                                                        \,\frac{dr}{r}}
+              {\displaystyle\lambda\big(g(BR,u)-g(R,u)\big)}
+                           +O_F(R^{-\tau}).                         \tag{31}
+$$
+这里可减小 $\tau$。分子可以限到 $|z|\le R^{1+\tau/p_0}$，由 (28) 有相同误差。$r$ 积分只对有限个常值区间求和。按 (24) 仍可使用更大固定幂的有限盒。(31) 因而给出一个无需选择另一极化作参考的绝对定标，亦独立地给出 (18) 中某个正的 Hölder 指数。
