@@ -181,3 +181,46 @@ $$
            G(x)\asymp A_r\quad(|x|_\infty=r),\qquad 1\le r\le s .  \tag{12}
 $$
 说明面行和。将 $P_r=\sum_{u\le r}\chi_u/u$ 在二幂上求和，交换求和后 $P_r\le C\sum_{x\in Q_r}G(x)/(1+|x|_\infty)$。按绝对值最小的坐标分组，用 (7) 把该坐标折到零，求和给平面方片行和的常数倍。反向直接用 (3) 分壳。方片 Cauchy、厚壳正预测和对 $\chi_{4r}/(4r)$ 的递推均不再用其它方向的镜。递推后 $\chi_{B r}\ge2\chi_r$ 对某个固定 $B$ 成立，在 $16r$ 外增量用 $q(16r)$ 上盖，再用 (2) 即给整壳下界。
+
+## 镜像奇的正预测与一般有号预测
+
+下面给出两个无需场极限的有限图工具。设 $S$ 为待删除的整站集，$G$ 为原图协方差矩阵，$G_0$ 为删 $S$ 后的矩阵，删去站补零。
+
+### 有号最小二乘
+
+对**任意实系数**的线性自旋和 $U$，有
+$$
+       \mathbf E U^2-\mathbf E_0 U^2
+           \le \|\operatorname{Proj}_{\operatorname{span}(\sigma_i:i\in S)}U\|_2^2.
+                                                                    \tag{13}
+$$
+这并不要求左侧非负。将触及 $S$ 的边在零与原强度之间插值，取不加符号限制的最小残差 $V=\min_\lambda\mathbf E(U-\sum_{i\in S}\lambda_i\sigma_i)^2$。最优残差记为 $W$，令 $h_i=\mathbf E W\sigma_i$。对每条所变的边 $ij$，固定最优系数求偏导，由 [Ding–Song–Sun，Corollary 1.3](https://arxiv.org/abs/2107.09243) 在实场方向 $W$ 的二阶导数，
+$$
+        \partial_{K_{ij}} V
+           =\kappa_4(W,W,\sigma_i,\sigma_j)+2h_i h_j
+           \le 2h_i h_j=0 .
+$$
+确实至少一个端点的 $h$ 为零。有限能量给出 Gram 矩阵严格正定，最优系数连续，固定它求导即为最小值的导数。全部变边删去后最小残差是 $\mathbf E_0 U^2$，得 (13)。
+
+### 镜像奇锥
+
+有限图有镜射 $\theta$，边强镜像不变，满足 (1) 的同侧要求，$S$ 在镜下不变。正侧指标集为 $V^+$，写 $d_i=\sigma_i-\sigma_{\theta i}$。若 $U=\sum_{i\in V^+} u_i d_i$，$u_i\ge0$，则
+$$
+        \mathbf E U^2-\mathbf E_0 U^2
+                \le \sup_{\lambda_i\ge0}
+         \frac{\big(\mathbf E[U\sum_{i\in S\cap V^+}\lambda_i d_i]\big)^2}
+              {\mathbf E(\sum_{i\in S\cap V^+}\lambda_i d_i)^2}.
+                                                                    \tag{14}
+$$
+空集或零分母一项按零处理。
+
+精确地，置 $p_S^{\rm odd}(U)^2$ 为 (14) 的右侧，则恒有
+$$
+         2\mathbf E U_1U_2
+           \le p_S^{\rm odd}(U_1+U_2)^2
+                   +\sum_{i=1,2}\big(\mathbf E_0 U_i^2-\mathbf E U_i^2\big)
+       \quad\text{当 }S\text{ 分隔两组}.                            \tag{15}
+$$
+镜像奇源的方差在删边下未必非增，故不能无条件省掉最后一和。
+
+证明 (14)。取 $V=\min_{\lambda\ge0}\mathbf E(U-\sum_{i\in S\cap V^+}\lambda_i d_i)^2$。在触及 $S$ 的边上保持镜像不变、同侧序和原强度上界，联合最大化 $V-\epsilon\sum K_{ij}$，$\epsilon>0$。最优残差仍记 $W$。此时 $h_{\theta i}=-h_i$，镜上 $h_i=0$，在 $S\cap V^+$ 有 $h_i\le0$、$\lambda_i h_i=0$。若某处 $\lambda_i>0$，则该对镜像站的所有正键均可同时乘同一个略小于一的数，保持全部约束。所涉及的每个偏导均至多零，故若有这样的正键，将严格增加目标值，矛盾。因此该对站孤立，残差中相应系数为零。于是 $W$ 仍是正侧系数非负的镜像奇源。由站镜折叠，每个正侧站 $h_i\ge0$，故 $S$ 上全部 $h_i=0$。再将所有所变的正键同比例缩小，得到同样的矛盾。最大点只能全部变边为零，令 $\epsilon\downarrow0$ 并沿射线优化即得 (14)。这个证明沿用 [Huang，Theorem 3.1](https://hexagonmath.org/2612.02399v2) 的最优预测法，但保持了镜像奇锥的系数约束。
