@@ -1,0 +1,389 @@
+# 有限程的热泛函与严格双向幂
+
+本页在[格点估计 (3)–(4)](finite.md) 和[异域双臂估计 (1)–(7)](finite-thermal.md) 对核族一致的条件下，将 [双副本正锥][cone]、[严格配对][strict]、[秩一][rank]、[行列式][wedge] 移到有限程全格。双臂估计 (1) 只需其中的准乘和固定倍径比较，两端的严格幂均在下文推导。所用输入包括正边界臂、完整缓冲内的 Harnack 及单端去接线、不同域的局部实路径移动与接合。以下没有假设原格反射正性、轴向二点凸性、连续极限唯一性或热临界指数。
+
+## 傅里叶序的磁化比较
+
+这一节独立于下文的临界估计。对平移不变、对称的有限程核 $K$，令
+$$
+ D_K(k)=\widehat K(0)-\widehat K(k)
+       =\sum_z K(z)(1-\cos(k\cdot z)).
+$$
+若两枚铁磁核 $K_0,K_1$ 在整个频率环面满足 $D_{K_1}\ge D_{K_0}$，则在任意有限周期盒上，任意非负**常**外场的磁化和零场易感率均按同方向有序。无限格每个正齐次外场的磁化及零场全正自发磁化也有此序。因此
+$$
+ D_{J_1}\ge D_{J_0}\ \Longrightarrow\
+                      \beta_c(J_1)\le\beta_c(J_0).                  \tag{F1}
+$$
+这些断言不要求逐键有序，也不要求镜像条件。
+
+**有限图不等式。** 对铁磁模型及任意非负场 $h$，写 $m_h$ 为磁化向量，$C_h$ 为截断二点矩阵。对非负权 $f$ 和任意实权 $v$，令 $F=f\cdot\sigma$，$V=v\cdot\sigma$。[Ding–Song–Sun 定理 1.1][dss] 取共同实场 $s v$ 与非负增量 $h$，再用全局翻号，得到
+$$
+                  E_{h+sv} F+E_{h-sv}F\le 2 E_h F.
+$$
+在 $s=0$ 求二阶导数，立即有
+$$
+ \kappa_h(F,V,V)\le0,\qquad
+ \operatorname{Cov}_h(F,V^2)\le
+                  2(v^\mathsf T m_h)(v^\mathsf T C_h f).            \tag{F2}
+$$
+特别地，沿非负场的任意逐点非减路径，$C_h$ 按半正定序非增。这里 $v$ 可取有号，是后面比较的关键。
+
+在有限周期盒对 $K_t=(1-t)K_0+tK_1$ 插值。令 $A$ 为 Fourier 乘子 $D_{K_1}-D_{K_0}$ 的实对称矩阵。由假设 $A=\sum_i v_i v_i^\mathsf T$，$A\mathbf1=0$。在一致的无向边计数下，对数未归一权对 $t$ 的导数除常数为 $-\sigma^\mathsf T A\sigma/2$。若核在周期商有自环，自环仅增加常数。由 (F2) 有
+$$
+ \frac{d}{dt}E_{t,h} F
+       \ge -m_{t,h}^\mathsf T A C_{t,h} f,\qquad
+ \frac{d}{dt}\log E_{t,0}e^{h\cdot\sigma}
+       \ge -\tfrac12 m_{t,h}^\mathsf T A m_{t,h}.                    \tag{F3}
+$$
+第二式用 $\operatorname{Tr}(A(C_{t,0}-C_{t,h}))\ge0$。齐次场下右边均为零。对齐次磁化在零处取右导数即得周期盒零场易感率的序。热力学极限也可直接取压强。周期和自由盒对数配分除体积之差随边界体积比趋零，齐次正场下由 Lee–Yang 解析性和凸性得到导数极限。正场再下降至零即得全正自发磁化的比较，证明 (F1)。
+
+对立方对称核写 $A_1(z)=\mathbf1_{\{|z|_1=1\}}$，$a(J)=\frac16\sum_z J(z)|z|_2^2$。在每个独立变号轨道平均并使用
+$$
+ 1-\prod_{i=1}^3\cos(z_i k_i)
+     \le\sum_i(1-\cos(z_i k_i))
+     \le\sum_i z_i^2 (1-\cos k_i)
+$$
+得 $D_J\le a(J)D_{A_1}$。故
+$$
+                       a(J)\beta_c(J)\ge\beta_c(A_1).               \tag{F4}
+$$
+对 $B(z)=\mathbf1_{\{|z|_1=2\}}$，$a(B)=8$，所以 $(1+8t)\beta_c(A_1+tB)$ 在 $t\ge0$ 非减。确实 $(D_{A_1}+tD_B)/(1+8t)$ 随 $t$ 非增。
+
+**非齐次磁窗。** 在边长 $L$ 的周期盒，令 $\chi$ 为 $K_1$ 的零场易感率，$\nabla_i$ 为一格坐标差分。取 $h,f\ge0$，满足
+$$
+ \sqrt\chi(\|h\|_2+\|f\|_2)\le M,\qquad
+ \sqrt\chi\sum_i(\|\nabla_i h\|_2+\|\nabla_i f\|_2)\le M/R .
+$$
+对核族共同有限的跨度和强度上界，有
+$$
+ \begin{aligned}
+ E_{1,h}F-E_{0,h}F &\ge -C_M\|K_1-K_0\|_\infty\,\chi/R^2,\\
+ \log E_{1,0}e^{h\cdot\sigma}-\log E_{0,0}e^{h\cdot\sigma}
+       &\ge -C_M\|K_1-K_0\|_\infty\,\chi/R^2.                       \tag{F5}
+ \end{aligned}
+$$
+事实上 $0\preceq C_{t,h}\preceq C_{t,0}\preceq\chi I$，最后一步由零场行和及刚证的齐次比较。平移不变性和均值定理给 $\|\nabla_i m_{t,h}\|_2\le\chi\|\nabla_i h\|_2$。对 $C_{t,h} f$ 求差，平移 $f$ 的项至多 $\chi\|\nabla_i f\|_2$，余项是沿 $h$ 与其平移之间的第三累积量积分。该段上任何 $a$ 都满足 $\sqrt\chi\|a\|_2\le M$，且对任意实权 $u$ 有
+$$
+       \|(u\cdot\sigma)^\circ\|_{L^4(E_{t,a})}
+                         \le C_M\sqrt\chi\|u\|_2 .
+$$
+这是基于零场 Wick 上盖的 Cauchy 估计，分子中的倾斜有 $E_{t,0}e^{2a\cdot\sigma}\le e^{2M^2}$，分母至少一。有号权先逐项取绝对值。因此对任意二阶单位向量 $v$，用 $2,4,4$ 次 Hölder 得
+$$
+ |\kappa_{t,a}(v\cdot\sigma,f\cdot\sigma,\nabla_i h\cdot\sigma)|
+                   \le C_M\chi^{3/2}\|f\|_2\|\nabla_i h\|_2 .
+$$
+于是 $\sum_i\|\nabla_i(C_{t,h}f)\|_2\le C_M\sqrt\chi/R$。在 (F3) 用 $0\preceq A\preceq C\|K_1-K_0\|_\infty\sum_i\nabla_i^*\nabla_i$，积分即得 (F5)。
+
+在 $L\asymp R$ 且强端满足下文临界估计时，$\chi\lesssim L^3 q_L$。确实对周期盒上间距 $s$ 的两点可给定各自半径小固定倍 $s$ 的盒外自旋，正臂给二点上盖 $Cq_s$，再求和即可。对共同 $R^3g_R$ 单位的固定光滑磁窗，(F5) 的误差因而为 $O(Rq_R)=o(1)$。这里要有**有效耦合**的傅里叶序；在两个不同核各自的临界点，它通常不成立。
+
+## 结论
+
+用 [有限程族](finite.md) 的 $\mathcal J_{m,c,C}$，即固定跨度、耦合有共同上盖、最近邻有共同正下界、立方对称、坐标及面对角站镜的同侧差耦合非负。各核都取自身临界点、零场无限体积自由态。特别包含全段
+$$
+ J_t(z)=\mathbf1_{\{|z|_1=1\}}+t\mathbf1_{\{|z|_1=2\}},\qquad 0\le t\le1 .
+$$
+下文隐常数对本族统一。记 $G(x)=\langle\sigma_0\sigma_x\rangle$，$q_s=G(\lfloor s\rfloor e_1)$，$g_s=\sqrt{q_s}$，$Q_s(z)$ 为最大范数立方。沿用 $1/2<\alpha<\gamma<3/4$ 使
+$$
+ c(r/R)^\gamma\le g_R/g_r\le C(r/R)^\alpha,\qquad 1\le r\le R .
+$$
+取两份独立副本，$D,E$ 分别为分歧、一致域，各域使用双倍耦合的 FK 实边。$P(r,R)$ 为 $0,re_1$ 在不同指定域各自沿实路走到半径 $R$ 的概率除以 $q_r$，$R<2r$ 时设为一。整数半径的固定倍取整、出壳或碰到相应厚内壳都只改变固定常数，详见[双臂稿](finite-thermal.md)。写 $\varepsilon_z=\sigma_z\sigma_{z+e_1}$。
+
+存在统一的 $\omega>0$ 使
+$$
+ \boxed{\quad c\,\frac{q_R}{q_r}(r/R)^{1-\omega}
+          \le P(r,R)\le C\,\frac{q_R}{q_r}(r/R)^\omega.\quad}       \tag{1}
+$$
+每个模型有一个平移、立方群不变的局部函数线性泛函 $\mathcal L$，消去常数与翻号奇函数，对每一条最近邻键的两端自旋积取一。若 $f$ 读 $Q_r(o)$，$h$ 读 $Q_{R-1}(o)^c$，至少一个翻号偶，$R\ge C_* r$，则
+$$
+ \begin{aligned}
+ |\operatorname{Cov}(f,h)-\mathcal L(f)\operatorname{Cov}(\varepsilon_o,h)|
+ &\le C P(r,R)(r/R)^\omega\,E|f|\,E|h|,\\
+ |\mathcal L(f)|&\le C E|f|/P(1,r).
+ \end{aligned}                                                     \tag{2}
+$$
+对于任意固定 $0<|d|_\infty\le m$，$\mathcal L(\sigma_0\sigma_d)$ 一致介于两个正常数间，并随核连续。特别地，(2) 对边界图样的相对误差保留热因子。若 $w=f-\mathcal L(f)\varepsilon_o$ 为偶函数，给出任意厚度至少 $m$ 的外壳全部自旋，
+$$
+ \|E[w-Ew\mid Q_{R-1}(o)^c]\|_\infty
+       \le C E|f|\,P(r,R)(r/R)^\omega.                              \tag{3}
+$$
+这里的 $Ew$ 是全格自由值。条件期望实际只用首条厚壳，每个图样均有正概率，故原格上成立的统一上盖也适用于任意保持内区 Gibbs 规格的外部条件。若把中心化常数改成该模型新边际的期望，上盖至多加倍。
+
+## 从站镜到全格二点连续模
+
+[内点连续模][modulus]及其稀疏壳下尾原用最近邻二点梯度。本节给出替代证明。只用坐标站镜即有
+$$
+ G(z+2e_i)\le G(z)\quad(z_i\ge0).
+$$
+在关于 $x_i=z_i+1$ 的对称有限自由盒中，固定每对镜像自旋的类型及同号域符号，异号域为差耦合非负的零场铁磁模型。两站同侧的镜像差相关非负，耗尽得上式，参见[厚板反射][reflection]。逐坐标、按奇偶分别望远镜，对 $h\in(2\mathbb Z)^3$、$|h|_\infty\le s/8$ 有
+$$
+ \sum_{s\le |z|_\infty\le2s}|G(z+h)-G(z)|
+        \le C |h|_\infty s^2 q_s .                                  \tag{4}
+$$
+确实在每条坐标线上分开正、负段，跨零部分至多 $O(|h|_\infty)$ 站，各比较项都在距原点可比于 $s$ 的环带上。下面先只在求和后使用这个估计。
+
+取任意有限自由删图 $T$，$Q_H(o)$ 内保留完整原格，$b$ 在其外，写 $Q=G_T$，$f(z)=Q(z,b)$。以下在非零情形使用
+$$
+ \sup_{a,c\in Q_r(o)}
+   |f(a)/f(c)-1|\longrightarrow0
+            \qquad (H/r\to\infty),                                  \tag{5}
+$$
+这里将证明对这些图统一的 (5)。约定分母为零时不比较，邻近可达性由完整最近邻路保证。已有输入是内点 Harnack、$|Q(u,v)-G(u-v)|\le Cq_H$ 于半盒、正臂上盖和单端接线，见 [Kac 厚板 (5)][fold]、[选壳 (4)–(5)][annulus]、[全尺度泡 (6)][bubble]。Harnack 一节的原选壳假设在此只用于确保 $q_{cH}$ 比 $q_H$ 充分大，现由滑动幂保证。
+
+取大整数 $B$ 和一列半径 $s_1>\cdots>s_k$，相邻倍率至少 $B$，$H/B\ge s_1$，$s_k\ge B(1+r)$。每壳在 $s\le |v-o|_\infty\le2s$ 中取概率 $\nu_s(v)\le C_0 s^{-3}$，只用 $v\equiv c\pmod{2\mathbb Z^3}$ 的点；固定一个足够大的 $C_0$。取 $h_v=G(v-c)$。在 $ab$ 源加真空的双电流中，以 $K$ 表包含两端的完整分量，记
+$$
+ X_s=\sum_v\nu_s(v)\mathbf1_{\{v\in K\}}/h_v,\quad
+ A_s=\sum_v\nu_s(v)G(v-a)/h_v,\quad
+ F_s=\sum_v\nu_s(v)f(v)/f(a).
+$$
+这些量的均值、$A_s,F_s$ 一致有正下界和有限上界。对 $s<t<u$ 有
+$$
+ \begin{aligned}
+ E X_s&=\sum_v\nu_s(v)\frac{G(v-a)}{h_v}\frac{f(v)}{f(a)}
+                  +O(B^{-1}),& E X_s^2&\le C,\\
+ E X_sX_t&= A_s F_t+O(B^{-1}),&
+ E X_sX_tX_u&\le A_s F_u+O(B^{-1}).                                 \tag{6}
+ \end{aligned}
+$$
+说明与[内点连续模 (4)–(5)][modulus]的差异。对内一壳点 $i$ 和较外一壳点 $j$，$i-c$ 为偶位移。由 (4)、$Q$ 与全格的误差及 $q_H/q_t\lesssim (t/H)^{2\alpha}$，
+$$
+ \sum_j\nu_t(j)\,\left|Q(i,j)/h_j-1\right|\le C/B .
+$$
+一访是 $Q(a,i) f(i)/f(a)$。二访未归一质量介于 $Q(a,i)Q(i,j)f(j)$ 与此项加反序项之间，后者的增量除以 $h_i h_j f(a)$ 为 $O(q_t/q_s)$。下界由删去 $j$ 的双真空分量后两条腿的下降量展开得到，见[同稿][modulus]。三访上界由换源给出两个四点函数 $\langle\sigma_a\sigma_i\sigma_j\sigma_l\rangle_T\langle\sigma_i\sigma_j\sigma_l\sigma_b\rangle_T/f(a)$，$l$ 在 $u$ 壳。Wick 的主要配对为 $Q(a,i)Q(j,l)Q(i,j)f(l)/f(a)$，其余项归一后为 $O(B^{-1})$。以刚才的求和界代入即得 (6)，没有要求 $a$ 与 $i$ 同奇偶。重壳二矩由二访上盖和行和给出。
+
+还需下尾。存在 $c_0,c_1>0$ 使任意上述壳列有
+$$
+                \Pr\!\left(\sum_s X_s<c_0 k\right)\le e^{-c_1 k}.
+                                                                    \tag{7}
+$$
+依[内点连续模 (6)–(10)][modulus]，在普通双真空图中由外至内逐壳布 Poisson 标点，均值 $t\nu_s(v)/h_v$，删触标分量。记 $g_j$ 为第 $j$ 次删除后的 $ab$ 二点，$p_j=E g_j/f(a)$。则 $p_j$ 是前 $j$ 壳 $X_s$ 之和在 $t$ 的 Laplace 变换。若第 $j$ 壳尚有固定大倍 $M s_j$ 完整缓冲，余图一访二访与 Harnack 给 $E X_{s_j}\in[c,C]$、$E X_{s_j}^2\le C$；此处 $h_v$ 仍取原格。前一壳 $s_i$ 的任一标点分量碰此缓冲的条件概率至多 $C_M q_{s_i}^2/q_{s_j}$，由[普通双真空接线平方][hit]及补图后的单端接线。故坏余图的 $g_{j-1}/f(a)$ 加权质量至多
+$$
+ C_M t\sum_{i<j} p_{i-1} B^{-(j-i)} .
+$$
+用 $g_{j-1}\le g_{i-1}$ 即保留了各 $p_{i-1}$。取固定 $\lambda=e^{-C}/2$，增大 $B$，归纳该坏质量至多 $\eta t p_{j-1}$ 并由好图上的 Jensen 推出 $p_j\ge\lambda p_{j-1}$。再在好图用 $e^{-tX}\le1-tX+t^2X^2/2$，小固定 $t$ 给 $p_j\le(1-c't)p_{j-1}$，从而有 (7)。任取子列仍可用。
+
+先令 $a\equiv c$。由 (4)，(6) 中 $A_s=1+O(B^{-1})$、$E X_s=F_s+O(B^{-1})$。于是给定 $\delta>0$，所有充分大的 $B$ 下，$|F_s-1|\ge\delta$ 的壳数一致有界。具体地，若 $3n$ 个 $F_s$ 都在长 $\tau$ 的小区间内，将其分三组各 $n$ 个，取各组 $X_s$ 的均值 $Y_i$，记 $F$ 为这些 $F_s$ 中任一值，$\xi=\tau+1/n+1/B$。由 (6)，
+$$
+ E Y_i=F+O(\xi),\qquad E Y_iY_j=F+O(\xi),\qquad
+ E Y_1Y_2Y_3\le F+C\xi .
+$$
+故 $Y=\min_iY_i$ 满足 $E[Y(1-Y)^2]\le C\sqrt{\xi}$，而 (7) 给 $E(1-Y)^2\le C\sqrt{\xi}/c_0+3e^{-c_1n}$。先定 $\tau$ 小，$B,n$ 大，$F$ 必距一小于 $\delta$。有限分割即得断言。把源 $a$ 换成 $c$，对同一批 $\nu_s$ 亦有此结论。足够多壳有一枚共同好壳，故 $f(a)/f(c)\to1$ 对同奇偶端点统一成立。
+
+再取不同奇偶的 $a,c$。所有选中的 $v$ 满足 $f(v)=(1+o_B(1))f(c)$，这是刚证的同奇偶情形。故 (6) 中一访、异壳二访的主项和异壳三访的上界统一变为
+$$
+               A_s f(c)/f(a) + o_B(1)
+$$
+其中 $s$ 是最小半径。对这些数再用同一有限分割及 (7)，除有界多枚壳外它们均可任意接近一。现在只在 $4s/3\le|v-o|_\infty\le5s/3$ 取原来的 $\nu_s$，以整批平移 $c-a$ 的概率作为交换 $a,c$ 后的新探针。新点 $v'=v+c-a$ 正好与 $a$ 同奇偶，$G(v'-c)=G(v-a)$，$G(v'-a)=G(v-c+2(c-a))$。由 (4)，新 $A'_s=A_s+O(B^{-1})$。在共同好壳上 $A_s f(c)/f(a)$ 和 $A'_s f(a)/f(c)$ 都任意接近一。正下界及 Harnack 遂给 (5)。这一步消除了未由站镜直接控制的奇步差。取自由耗尽还得到全格二点在固定相对距离外的统一相对连续模。
+
+## 双臂的严格上幂
+
+用 [Huang，命题 2.2 及定理 7.1][huang] 的共同站不等式与壳平均。命题 2.2 明确适用于任意有限零场铁磁图及其自由极限。这里以 (5) 替代梯度，再以双臂准乘得到严格幂。取 $a=0,c=re_1,b=Re_1,d=-Re_1$，$M=G(a-b)G(c-d)$，$U=-\kappa_4(\sigma_a,\sigma_b,\sigma_c,\sigma_d)/2$。在 $r\ll R$ 时将 $N$ 枚壳 $W_s=\{s\le|z|_\infty<2s\}$ 排在其中，固定 $N$ 后令包括两端在内的各相邻倍率都趋于无穷。取
+$$
+ w_s(u)=\frac{\mathbf1_{\{u\in W_s\}}}{\sum_{z\in W_s}G(z)^2},\qquad
+ w=\frac1N\sum_s w_s,\qquad H_{ij}(u,v)=G(i-u)G(j-v)+G(i-v)G(j-u).
+$$
+共同站不等式是
+$$
+ \left(\sum_u w(u)\prod_{i\in\{a,b,c,d\}}G(i-u)\right)^2
+       \le U\sum_{u,v}w(u)w(v)G(u-v)^2
+                         [H_{ab}H_{cd}+H_{ac}H_{bd}](u,v).
+$$
+左侧为 $(1+o(1))M^2$，由 (5)。同壳的右侧双和以 $w_s$ 取权时至多 $CM$，因括号不超过 $C q_s^2 M$，且每行平方和至多 $C s^3 q_s^2$。$u\in W_s,v\in W_t,s<t$ 时，第一项括号为 $(1+o(1))M G(u)^2$，第二项是 $O(M q_s q_t)$，而 $G(u-v)=(1+o(1))G(v)$。于是异壳双和用 $w_s,w_t$ 取权为 $(1+o(1))M$。先令半径比增大，再令 $N$ 增大，得到 $(M-U)/M\to0$。交换 $b,d$ 亦然。全部误差对核族统一。
+
+两种分离质量之和等于 $\operatorname{Cov}(\sigma_a\sigma_c,\sigma_b\sigma_d)$，由[双臂比较](finite-thermal.md)与 $q_r q_R P(r,R)$ 可比，而 $M\asymp q_R^2$。所以
+$$
+                 \sup_{R/r\ge L} P(r,R)\,q_r/q_R\longrightarrow0 .
+                                                                    \tag{8}
+$$
+取 $L$ 大使上确界小于准乘上界常数倒数的一半，按 $L$ 倍逐段迭代，余下有界倍率用常数，即得 (1) 右侧。此论证只需要两磁端的比较和准乘。
+
+## 开壳的有限磁测试
+
+为把[正锥稿][cone]中的有限检出移过来，需要以下事实。给两张相距固定正比例的同心厚壳，中间留一条与两端分开的开壳。给定任意 $\epsilon>0$，可在开壳中取有限组光滑体窗的磁读数，按 $R^3 g_R$ 除并加独立高斯噪声，使两端全部微观自旋给定读数后的联合律相对于两条件边际乘积的总变差，平均小于 $\epsilon$。$R$ 为外尺度。窗、噪声和开始有效的尺度可对核族统一。
+
+先在开壳放 $N$ 个相邻立方带 $U_j$，每带宽度 $d\asymp R/N$ 取偶数，最边上的余量不使用。取 $N$ 固定后使 $R$ 充分大。逐站报告为
+$$
+ Y_x=\sqrt{t/(R^3q_R)}\,\sigma_x+Z_x,\qquad t\ge N^2 ,
+$$
+$Z_x$ 为独立标准高斯。在两端分别接成 $S,T$ 的先验下进行试验，记已经报告前 $j-1$ 带的记录为 $\mathcal H_{j-1}$，$M_j=\sum_{x\in U_j}\sigma_x$，$a_j=\operatorname{Cov}(S,M_j\mid\mathcal H_{j-1})$，$c_j=\operatorname{Cov}(S,T\mid\mathcal H_{j-1})$。由[后验稿 (3)–(7)][posterior]、[本单元局部接线和有号分歧簇引理二至三](bootstrap.md)，
+$$
+              c_j\le C \frac{g_R}{g_d}\frac{a_j}{d^3g_d}.          \tag{9}
+$$
+这里用的是固定核下的正臂与内点接线，未用最近邻的连续极限。简述适配。先将每个端及报告区的完整记录相对其它区按固定倍缓冲逐块比较。极端赔率由 [Ding–Song–Sun][dss] 去掉共同实场，再用零场接线，所以报告下四种端号后验概率都至少为常数。给定历史，取 $S=\pm$ 的两个独立后验样本，翻动 $S$ 所在分歧实簇得到两端号的单调耦合。该簇在当前带的平均体积乘 $4p(1-p)$ 即 $a_j$，$p=\Pr(S=+\mid\mathcal H_{j-1})$。用直径 $c_* d$ 的盒覆盖当前带中央厚度 $m$ 的分隔面，完整缓冲均在尚未加场的带内。命中一盒的概率至多为对应体积期望除以 $c d^3g_d$，由有号分歧簇引理；每盒图样变动对 $T$ 预测的影响至多 $C g_R/g_d$。逐块变动便得 (9)。该引理允许过去的任意同场，依赖[分区估计][sector]及其[有号版本][signed]，宽度 $m$ 只要求每个局部缓冲多留 $m$ 格。接线试验的 $\mathbb E c_{N+1}$ 控制原图所求平均总变差，因两端极端对数交叉比由此后验协方差控制，且报告律在两先验下的密度比一致有界。
+
+**相邻带方差。** 记 $L_j$ 为报告总和换回原磁化单位。则
+$$
+           \mathbb E(L_j-L_{j-1})^2\le C R^2d^4q_d.               \tag{10}
+$$
+噪声方差 $\lesssim R^2 d R^3 q_R/t$ 满足此界，因 $q_R/q_d\lesssim d/R$。原自旋项按报告区密度比较转回全格零场。相邻带各面取互为法向平移 $d$ 的长方主体，余下为有限根横截面积 $O(d^2)$、长度 $O(R)$ 的棱柱。棱柱每站行和由 $C(d^3q_d+\sum_{s\gtrsim d}d^2 s q_s)\lesssim d^3q_d$ 控制，此处与下文的距离求和均取二幂。主体在距离 $O(d)$ 也有同一行和界。
+
+对远处一组切向距离 $s\gg d$ 的项，法向差 $l$ 满足 $|l|\le d$。展开平移差只需控制
+$$
+ \sum_{s\le |z|_\infty\le2s}
+     |G(|l|,z)-G(|l\pm d|,z)|\le C d s q_s,\qquad z\in\mathbb Z^2 .
+$$
+置 $a=\min(|l|,|l\pm d|)$、$h=||l|-|l\pm d||$，$h$ 为偶数。令切向绝对值最大的坐标 $z_i$ 取正，面对角站镜的同侧二点序及坐标站镜给
+$$
+        G(a,z)\ge G(a+h,z)\ge G(a,z+h e_i).
+$$
+第二个反射的平面为切向坐标减法向坐标等于 $z_i-a$。逐 $z_i$ 望远镜求和，再计另一切向坐标的 $O(s)$ 个取值即得。每站再对 $O(d)$ 个 $l$ 求和给 $C d^2s q_s$，可和到 $C d^3q_d$。乘主体站数 $O(R^2 d)$ 得 (10)。没有先验调用奇格步梯度。
+
+按逐带预测增量 $\Delta_j=E[S\mid\mathcal H_j]-E[S\mid\mathcal H_{j-1}]$，有 $E a_j=E[\Delta_j(L_j-L_{j-1})]$ 于 $j\ge2$。总平方增量至多一，且 $E c_j$ 随揭示非增（两个后验均值对新增单站报告均递增）。故 (9)–(10) 给
+$$
+                  E c_{N+1}\lesssim \sqrt{N}\,g_R/g_d
+                                    \lesssim N^{1/2-\alpha}.
+$$
+
+**有限维逼近。** 将格胞上的 $\Phi_R=\sigma_x/g_R$ 限于所选带，其余置零。加入白噪声，逐格指标坐标即上述报告。二点核在 $L^2$ 预紧，由 (5) 和离对角有界性，以及 $|u-v|^{-2\gamma}$ 的可积平方包络。对独立两份全格自旋，任意固定 $t$ 有
+$$
+                  \sup_{R\gg1} E e^{2t\langle\Phi_R,\Phi'_R\rangle}
+                           <\infty .                                \tag{11}
+$$
+事实上把带区分成边长 $l$ 可比于 $bR$ 的小盒，有限着色使同色小盒有足够大的固定相对间距。先固定颜色数，再选小 $b>0$。在一枚盒 $J$ 上，重叠 $H_J$ 的 $k$ 阶范数由 Wick 及 Cauchy 至多 $C k l^3 q_l/(R^3 q_R)$。具体对 $k=2n$ 展开两副本，把单层 Wick 配对和平方用配对数乘各项平方和上盖，空间求和给 $[(2n-1)!!]^2(\sum_{x,y\in J}G(x-y)^2)^n/(R^3q_R)^{2n}$，其余阶用相邻偶阶。因 $l^3 q_l/(R^3 q_R)\lesssim b^{3-2\gamma}$，取 $b$ 足够小使单盒在 $2t$ 乘颜色数时也有统一指数矩界。同色联合边际相对于独立乘积的密度比至多为固定常数的盒数次幂，逐盒用内外相对混合。跨色用 Hölder 即得 (11)，此处盒数只依赖 $b$。
+
+由[开壳有限观测 (2)–(4)][markov]，对任意递增至恒等的有限秩光滑正交投影 $\Pi$，原报告与只给投影报告的后验逼近误差一致趋零。具体在固定两端图样后，报告律对白噪声的密度在 $L^2$ 中的差方等于两份条件独立信号的
+$$
+ E\left[e^{t\langle\Phi_R,\Phi'_R\rangle}
+                   - e^{t\langle\Pi\Phi_R,\Pi\Phi'_R\rangle}\right].
+$$
+取绝对值再按有界密度换回全格。投影指数矩也由 (11) 上盖，因为投影后的重叠各阶矩是投影矩张量的平方范数。两个内积之差的二矩是二点核左右乘 $I-\Pi$ 后的 Hilbert–Schmidt 范数平方，按预紧性一致趋零。故有平均总变差断言。此证明只调用开壳内的噪声读数，不要求已有单张平面的线性磁迹 Markov 性。
+
+## 从双副本正锥到统一秩一
+
+取固定大公比 $D_0$，用厚壳 $\Sigma_i=Q_{r_i}\setminus Q_{r_i-m}$，$r_i=D_0^i$。固定壳内边归给内端，其它边按所在区域归组。厚度保证严格内外之间无边。条件于两副本的厚壳记录后，内外独立。以 $T_{ij}$ 表双副本内壳函数投影到外壳，$T_{jk}T_{ij}=T_{ik}$。
+
+对壳上类型 $\xi=\sigma\tau$ 和符号 $s=\sigma$，考虑交换副本、交换后全翻号两种操作下都变号的函数空间 $\mathcal H_i$。记内外配分因子为 $u_i,v_i$，外因子可从有限自由耗尽后由壳边际除以 $u_i$ 得到。正锥分别要求 $u_i h$ 或 $v_i h$ 对固定 $\xi$ 的符号 Fourier 系数非负。因每个域内只剩双倍铁磁键，两个锥为对偶，$T$ 与其伴随分别保锥，见[正锥稿][cone]。用 $P_{ij}=P(r_i,r_j)$，有
+$$
+       \|T_{ij}\|_{1\to\infty}+\|T_{ij}^*\|_{1\to\infty}
+                     \le C P_{ij}\qquad(i<j).
+$$
+两端先各隔固定倍率平滑，所得上确界由原一阶范数控制。对有界函数，若有一域没有实簇贯通两端，翻动该域碰到内端的簇就消去配对。无根双臂上盖使用[双臂稿](finite-thermal.md)，固定倍率的误差由准乘吸收。
+
+令 $\mathcal I f=(f(\sigma)-f(\tau))/\sqrt2$，对居中偶函数为保持投影的等距嵌入。取内外标准消息 $a_i,b_i$，分别为两枚分开内体窗及两枚分开外体窗的非负自旋和之积，除以 $(r_i^3g_{r_i})^2$ 后作 $\mathcal I$ 并投影到壳。可对立方群平均外窗。由 $S=(\sigma-\tau)/2,V=(\sigma+\tau)/2$ 及 $\sigma_x\sigma_y-\tau_x\tau_y=2(S_xV_y+V_xS_y)$，二者分别在正、反向锥。固定体窗相对宽度及缓冲后，其范数一致有界，且
+$$
+              \langle T_{ij}a_i,b_j\rangle\asymp P_{ij}
+                    \quad(i\le j).
+$$
+用分离磁对比较逐站求和即可，$P_{ii}=1$。
+
+其余使用[正锥有限检出][cone]、[正消息电流][message]、[长块严格配对][strict]及[抽象收缩][contraction]。以下说明需要的有限程适配和输入顺序。
+
+* 上一节的观测同时用于两个独立副本。对任一精度，单位二阶范数球经一步 $T$ 后都可在此精度内写成两枚范数受控正向锥消息之差。对上确界至多一、一步二阶范数至少 $\eta>0$ 的正消息 $h$，有固定数目、正相对分离的标记满足 $E[h\prod_{a=1}^k Z_a]\ge c_\eta g_{r_i}^k$，其中 $Z_a$ 是该站的 $S$ 或 $V$，两类数目都为奇数。反向亦然。确实先截断、再给开壳有限报告，平均条件总变差使预测在 $L^2$ 逼近。把噪声积分掉后只余有限个体窗的一致有界 Lipschitz 函数，按 Wick 指数矩及序列紧性用有界次数和系数的多项式逼近。剔除同项中落在同一或相邻细胞的标记时，用 $|u-v|^{-2\gamma}$ 的 Wick 乘积包络付误差。保留的每个单项式向两侧投影分别在相应锥内，故正消息检出可落到指定格点。以上各次只要求固定精度。
+* 正消息电流的换色和补边逐键使用实际 $K_e$。给定类型后，每枚同域边为 $2K_e$ 单电流，壳上权为 $u_i h$ 的非负 Fourier 系数。由[正消息电流 (2)–(6)][message]，距标记及壳至少 $c r_i$ 的半径 $s$ 小盒被指定分量碰到的总质量至多
+  $$
+      C g_{r_i}^k(q_{r_i}/q_s)(1+\log(r_i/s)).
+  $$
+  核心是将盒沿最近邻生成树接线，未碰权只降。接线及删去局部双真空分量引起的远端密度变化只读宽 $m$ 的外隔壳，所用偶比较由 [有限图偶图样][even] 与内外接线给出，删去半径 $u$ 内点时将改键范围放大为 $u+m$。普通双真空分量走到 $u$ 的概率上盖 $C q_u/q_s$，与密度误差 $C q_{r_i}/q_u$ 相乘逐二幂求和即得。各标记仍有分开的固定比例盒，磁预测各给 $C g_{r_i}$，局部删点后用 GKS 恢复盒。近标记处另以异域单臂反向关联给 $C g_{r_i}^k g_{r_i}/g_s$。因此可避开有限条宽 $\delta r_i$ 的异域移动管，远段代价相对上盖 $C\delta^{2\alpha-1}(1+|\log\delta|)$，先固定几何再取小 $\delta$。两端奇标签及标记电流截断到固定倍率内的费用由额外单臂上盖。管宽与缓冲均为严格正相对宽度，取起始尺度大后方向相反的两管之间留多于 $2m$ 格。
+* [严格配对 (2)–(5)][strict] 读紧邻端壳的一条带，把能继续接出的实簇各保留一个奇偶标签。近端与远端都用宽 $m$ 的层，跨界只从厚层向外，其余内边不重复计入。可继续接出的分量数有统一紧尾。一个直接论证是在带中部以固定多小盒 $J$ 覆盖，半宽为带宽的小比例。对仅在带内读路径的同域分量，令 $N_J$ 计碰 $J$ 且走出其同心大倍盒的分量数。给每个这样的分量在 $J$ 的各站赋权 $1/|C\cap J|$。对每个站先揭其带内分量，若它被计入，条件下有另一枚计入分量的概率至多 $1/2$，由[删簇单臂上盖][sector]，取大倍盒仍严格在带中。故 $E[N_J\mathbf1_{\{N_J\ge2\}}]\le E N_J/2$，从而 $E N_J\le2$。此论证也适用于接合时限制路径后需拆开的外接线数量，见[受限接合][join]。取紧尾截断 $N_0$，标签系数除以公平符号下的原配分常项，因 $|u_i h|\le u_i$ 得到 $[0,1]$ 权。逐标记用单臂上盖撤去 $g_{r_i}^k$，留下一份加权概率有正下界的有限标签配对及命中事件。
+* 分开的两端事件由相对混合同时保留。把未配标签沿各自管引到中间的两枚分开接合盒。局部重抽时只拆本域不在允许区内的外接线，丢掉尾后条件律双向代价是固定的二次幂常数；其它同域事件在拆线律下仍递增，另一域的路径及两端的权都只读这次重抽外部。用[局部接合][join]和[受限移动][domain]的点命中比较，乘回权并用 Jensen，固定次移动和接合仍保留统一正下界。小尺度补路只强开统一正强度的最近邻路径，保留本来已开且需保留的同域边，不能要求弱远邻边全部打开。每域余下的标签数在每端都奇，接通后两端标签逐簇总数为偶。在两端配分中额外识别至多 $2N_0$ 个公平符号，放大至多 $2^{2N_0}$。由非负 Fourier 系数恢复配对后即有[长块严格配对 (1)][strict]的统一正下界。
+
+这给出了[抽象收缩 (1)][contraction]所需的全部输入。该步是 Hilbert 锥对偶与固定长度块的迭代，不含格点几何。于是有 $c_*>0$、$i_0$ 使 $i_0\le i<j\le N$，
+$$
+ \left\|T_{ij}x-\ell_i^N(x)T_{ij}a_i\right\|_2
+       \le C P_{ij} e^{-c_*(j-i)}\|x\|_2,\qquad
+ \ell_i^N(x)=
+      \frac{\langle T_{iN}x,b_N\rangle}{\langle T_{iN}a_i,b_N\rangle}.
+                                                                    \tag{12}
+$$
+
+
+## 热泛函的构造
+
+固定中心 $o=0$，取 $f$ 偶，令 $i\ge i_0$ 是 $r_i\ge K r$ 的首个尺度，$K$ 为充分大的固定数。记 $B_N$ 为 $b_N$ 所用的单副本外窗积，$x_i=E[\mathcal I f\mid\Sigma_i]$、$w_i=E[\mathcal I\varepsilon_0\mid\Sigma_i]$。这里对两份记录条件化。先有
+$$
+ \|x_i\|_\infty\le C E|f|,\qquad \|w_i\|_\infty\le C P(1,r_i),
+ \qquad \operatorname{Cov}(\varepsilon_0,B_N)\asymp P(1,r_N).
+$$
+前两式由相对混合及[偶图样上盖](finite-thermal.md)，最后一式对组成外窗的各对外点用分离目标比较再求和。取
+$$
+ L_N(f)=\frac{\operatorname{Cov}(f,B_N)}
+                {\operatorname{Cov}(\varepsilon_0,B_N)}
+       =\frac{\ell_i^N(x_i)}{\ell_i^N(w_i)} .
+$$
+由于 $\ell_i^N(w_i)\asymp P(1,r_i)$，有 $|L_N(f)|\le C E|f|/P(1,r)$。对 $x_i-L_N(f)w_i$ 用 (12)，当 $i<j\le N$ 时，
+$$
+ \|T_{ij}(x_i-L_N(f)w_i)\|_2
+             \le C P_{ij} e^{-c_*(j-i)}E|f| .
+$$
+与 $b_j$ 配对给
+$$
+ |L_j(f)-L_N(f)|\le C e^{-c_*(j-i)}E|f|/P(1,r_i).
+$$
+故极限 $\mathcal L^{(0)}(f)$ 存在。取 $j$ 为 $r_j\le R/K$ 的最后一壳，与外部 $\mathcal I h$ 投影到该壳的预测配对，其二阶范数至多 $C E|h|$。厚壳条件独立将配对还原成 (2)。若 $h$ 或 $f$ 只有一项为偶，另一项取偶部即可。固定初始半径或倍率留下的有界区间，由偶比较及准乘调常数。
+
+每个中心 $o$ 同样构造 $\mathcal L^{(o)}$。外窗取立方群平均，所有过 $o$ 的最近邻边积在 $\mathcal L^{(o)}$ 下都为一。对相邻中心 $o,o'$，把共同边积作为 $f$、以 $o'$ 为中心的外窗 $B_N'$ 作为 $h$，(2) 给
+$$
+ \operatorname{Cov}(\varepsilon_o,B_N')/
+ \operatorname{Cov}(\varepsilon_{o'},B_N')\longrightarrow1 .
+$$
+这里误差除以 $P(1,r_N)$ 后仍趋零，因 $E|B_N'|$ 一致有界。再对任意固定局部 $f$ 使用同一外窗即得 $\mathcal L^{(o)}=\mathcal L^{(o')}$，故得到共同的平移和立方群不变泛函。用任意外部事件指标除以其概率得 (3)。若 $0<|d|_\infty\le m$，分离目标比较给 $\operatorname{Cov}(\sigma_0\sigma_d,B_N)\asymp P(1,r_N)$，常数可在有限个 $d$ 上统一，故相应 $\mathcal L$ 值有共同正常数上下界。
+
+## 热双臂下幂
+
+设内端有两枚奇函数 $f_1,f_2$、外端两枚奇函数 $h_1,h_2$，支撑满足 (2) 的几何分离条件。令
+$$
+ Y_f=\frac{f_1(\sigma)f_2(\tau)-f_2(\sigma)f_1(\tau)}{\sqrt2},
+ \qquad
+ Y_h=\frac{h_1(\sigma)h_2(\tau)-h_2(\sigma)h_1(\tau)}{\sqrt2}.
+$$
+它们在交换副本及交换后全翻号时均变号，且单独翻转一份副本时也变号。后者保证与标准外窗 $b_N$ 正交。先各隔固定缓冲投影到两壳以控制二阶范数，再用 (12) 及 $E[Y_fY_h]=\det E[f_i h_j]$，得
+$$
+            |\det E[f_i h_j]|
+                 \le C P(r,R)(r/R)^{\omega_0}
+                                \prod_{i=1}^2 E|f_i|E|h_i| .         \tag{13}
+$$
+这里 $\omega_0>0$ 可减小，见[二阶外幂][wedge]。以下不用轴向二点凸性。
+
+固定 $K$ 充分大使所有 $s\ge KR$ 都有 $q_s\le q_R/2$。从整数 $R$ 起以步长 $2r$ 走到首个不小于 $KR$ 的点，由望远镜求和，某一步的中点 $s\asymp R$ 满足
+$$
+                     q_{s-r}-q_{s+r}\ge c(r/R)q_R .
+$$
+取内点 $0,re_1$ 及外点 $se_1,-se_1$。把前两点的自旋分别投影到同一半径 $2r+2m$ 的厚壳，把后两点投影到半径 $\lfloor R/2\rfloor$ 的厚壳。各跨区配对不变，前两投影范数至多 $C g_r$，后两投影范数至多 $C g_R$，因为各点都可先用相应半径固定正比例的正边界臂上盖。用 (13)，
+$$
+         c(r/R)q_R^2
+              \le q_s(q_{s-r}-q_{s+r})
+              \le C P(r,R)(r/R)^{\omega_0}q_r q_R.
+$$
+先取足够大倍率，再由固定倍径比较补齐所有尺度。联合 (8) 和 (2)，缩小共同指数 $\omega>0$，得到 (1)–(3)。
+
+## 对核的连续性
+
+以 $R$ 为大整数，$H_R=\sigma_{Re_1}\sigma_{-Re_1}$。对任一固定局部偶函数 $f$，由 (2) 有
+$$
+ \mathcal L(f)=
+    \frac{\operatorname{Cov}(f,H_R)}
+         {\operatorname{Cov}(\varepsilon_0,H_R)}
+             +O_f(R^{-\omega}).
+                                                                    \tag{14}
+$$
+为在误差中保留必要的 $q_R$，先把两枚外自旋各自投影到半径 $R/8$ 的不交厚壳，两投影的积由 $C q_R$ 一致上盖，且与 $f$ 或 $\varepsilon_0$ 的配对保持。分母由双臂比较至少为 $c q_R P(1,R)\gtrsim R^{-1+\omega-4\gamma}$。由[整盒比较 (1)](finite.md)，令 $\delta$ 为两临界有效耦合的最大逐边差，两个比值的分子和分母各自改变至多 $C_f\delta^\zeta R^{3\zeta}$。两核下比值都一致有界，故
+$$
+ |\mathcal L_{J}(f)-\mathcal L_{J'}(f)|
+ \le C_f\left(R^{-\omega}+\delta^\zeta R^{3\zeta+1-\omega+4\gamma}\right)
+ \le C'_f\delta^\kappa,\qquad
+       \kappa=\frac{\zeta\omega}{3\zeta+1+4\gamma}>0
+$$
+最后一步取 $R\asymp\delta^{-\zeta/(3\zeta+1+4\gamma)}$ 适用于小正 $\delta$。这证明一致 Hölder 连续性。若不引用定量整盒比较，临界有效耦合连续且 Gibbs 态唯一也足够使 (14) 的固定 $R$ 比值连续，统一逼近即给定性结论。
+
+(2) 中的严格幂仅为相对于热首项的额外增益。该估计自身没有使消去热首项后的体积和可和，也没有给出两个不同固定核的磁化场同律。
+
+[huang]: https://hexagonmath.org/pdf/2612.02399v2#page=18
+[dss]: https://arxiv.org/abs/2107.09243
+[cone]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/cone.md
+[strict]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/strict.md
+[rank]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/rank.md
+[wedge]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/wedge.md
+[modulus]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/harnack/modulus.md
+[hit]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/core/hit.md
+[posterior]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/posterior.md
+[sector]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/sector.md
+[signed]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/fk/sector.md
+[markov]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/markov.md
+[message]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/message.md
+[even]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/fk/even.md
+[join]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/join.md
+[domain]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/domain.md
+[contraction]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/contraction.md
+[reflection]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/reflection.md
+[fold]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/fold.md
+[annulus]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/annulus.md
+[bubble]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-ising-kac-fold/bubble.md
