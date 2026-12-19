@@ -201,3 +201,53 @@ $\sum_k G_\mu(i,k)G_\nu(j,k)\le C l^3 g_X(l)^2 g_Y(l)^2$，由 Cauchy 和二点�
 (14) 的量级已是精确的。取 $F_l,G_l$ 为两层在 $Q_l$ 的总自旋分别除以各自标准差。用密度 $c F_l G_l$ 乘边际积，$c$ 为充分小的固定正数。由 FKG 两向均保序，算子范数为 $c$，于是 (1) 成立。每个站与本侧总自旋的相关系数均至少为 $c' g_i(l)$，故目标值有 (14) 右端的同阶下盖。
 
 尚无达到 (2) 的异核有号构造。即使有号问题比概率问题少了逐表非负条件，以上计算说明仍须利用非线性读数。
+
+## 只在一层线性也要损失严格幂
+
+以下在 (13) 中允许第一层任意非线性。若矩阵有形式
+$$
+         b(x,y)=\mu_l(x)\nu_l(y)\sum_{j\in Q_l} h_j(x)y_j ,
+                                                                    \tag{15}
+$$
+则不论各 $h_j$ 多复杂，前两项约束都给出
+$$
+ \boxed{\qquad
+     0\le \frac1{|Q_l|}\sum_i B(\sigma_i,\tau_i)
+                  \le \frac{C}{l^{3/2}g_Y(l)} .\qquad}              \tag{16}
+$$
+由于 $d_X+2d_Y>3/2$，这比 (14) 的双侧线性上盖弱，但仍为严格负幂。证明同时给出到处保序对空间块的限制。
+
+各 $h_j$ 中心化，由零列和及全表支撑得到。令 $H=\sum_j h_j$。$S F=\sum_j E_\mu[Fh_j]\tau_j$ 对每个递增 $F$ 递增，故
+$$
+              E_\mu[Fh_j]\ge0,\qquad
+                M_{ij}=E_\mu[\sigma_i h_j]\ge0 .                   \tag{17}
+$$
+另一方面，固定两枚只相差一个正向翻动的第一层表，记 $\Delta$ 为此差分。因 $TG$ 对所有递增 $G$ 递增，可将 (14) 中的钉正论证用于 $a_j=\Delta h_j$。得
+$$
+                     \Delta H\ge\kappa\sum_j|\Delta h_j| .          \tag{18}
+$$
+特别 $H$ 递增。用 (17) 于 $H$，用 (1) 控制总磁和的像，便有
+$$
+   c l^3 g_Y(l)^2\|H\|_2^2
+        \le \sum_j\chi_j E[H h_j]
+        =\left\langle H,T\sum_j\tau_j\right\rangle
+        \le C l^3g_Y(l)\|H\|_2 ,
+                  \qquad \|H\|_2\le C/g_Y(l).                     \tag{19}
+$$
+对任意分割 $\mathcal C$，记 $h_C=\sum_{j\in C}h_j$。给每块选任意正负号 $\epsilon_C$，(18) 说明 $H\pm\kappa\sum_C\epsilon_C h_C$ 递增。用 FKG 后对独立公平符号平均，得
+$$
+                        \sum_C\|h_C\|_2^2\le C g_Y(l)^{-2}.        \tag{20}
+$$
+
+将 $Q_l$ 按边长 $s$ 的立方网格分割，边部截断，$1\le s\le 4l$。$C^+$ 为每块在 $Q_l$ 内向外扩 $s$ 的部分连同原块。由 (17)、(20) 及二点行和，
+$$
+  \sum_{|i-j|_\infty\le s} M_{ij}
+        \le\sum_C E\left[h_C\sum_{i\in C^+}\sigma_i\right]
+        \le C\,l^{3/2}s^{3/2}g_X(s)/g_Y(l).
+$$
+而目标总和是 $\sum_{i,j}M_{ij}G_\nu(i,j)$。逐个二幂距离乘 $C g_Y(s)^2$ 后求和，由滑动幂下指数严格大于 $1/2$，
+$$
+                    \sum_{s=1,2,4,\ldots}s^{3/2}
+                               g_X(s)g_Y(s)^2<\infty .
+$$
+除以体积即得 (16)。交换两层有对称结论。这里不要求 $(h_j)_j$ 各自递增，关键是每个第一层正向改动时，全部系数的总变差受同一枚递增函数的差控制。
