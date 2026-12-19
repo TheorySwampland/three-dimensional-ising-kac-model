@@ -727,3 +727,276 @@ $$
        \frac{s^2\Lambda(u/s)\varphi(u)}{\Lambda(lu/s)}
 $$
 在环带上各阶导数一致有界，延拓为光滑紧支函数。将它在 $u=sk$ 处乘 $e^{i\xi\cdot sk}$ 作周期 Fourier 展开，各项系数绝对值至多 $C_n s^{-3}(1+|\xi-z/s|)^{-n}$，与 $\widehat\eta_s$ 配对即得 (49)。此衰减排除弱极限在任一仿射平面上的质量，但幂仍低于[原格镜像下的估计 (21)](finite-rank.md)。
+
+## 逐环换尾的精确复合
+
+采用[逐环换尾 (59)–(62)](current.md#径向更新中的逐环换尾) 的带内总图、红蓝行及比特 $q$。这里说明如何在任意多道内部切口上检验该文 (60)。保留带的全部边界站，即使它在带内没有实边。每个边界站按总流在带中的度数，奇时放一个槽，偶时放两个槽。仍以 $I,O$ 表示两侧的槽列，$P$ 从槽向缩点求和。这样 $P\boldsymbol 1=Lq$，$P(0,\boldsymbol 1_O)$ 就是该文的 $P_O r_O$。每侧的槽数均为偶数，因为各行内外标记分别为偶集。
+
+对这些槽按 (20) 作 $H$，令 $b=(0,\boldsymbol 1_O)$。则 (60) 的失败事件恰为
+$$
+ \boxed{\qquad
+       \mathcal F=\{b\notin H,\ b\notin H^\perp\}
+         =\{H,H^\perp\text{ 各含至少一个在内外两侧都为奇的向量}\}.
+ \qquad} \tag{50}
+$$
+确实在 (19) 的第一式中取 $j=b$。势函数就是 (60) 的 $h$，所需的迹为内侧零、外侧 $r_O^{\rm bit}+c\boldsymbol 1_O$，其中 $r_O^{\rm bit}$ 表示 $q$ 在外槽上的值。此时 $X=cb,Y=(1+c)b$。再由正交补的定义及两空间均含全一向量，得到第二个等号。
+
+实际红蓝行的边界奇偶可以用这些槽的红指示 $j$ 实现。每个奇度站仅有一行奇，偶度站则两行均偶或均奇，故均可实现。用实际蓝分量号作 $t$，则 $X$ 在红槽上读红号、在蓝槽上读蓝号。红号在内端红槽上的总和等于红行在原内标上的号和，蓝行同理。二者均为一，故 (22) 仍成立。于是 (50) 失败样本必有 $\rho(H)\ge3$，(26) 及其删偶重边结论也适用。
+
+### 任意中间切口
+
+把带分成相邻的两段，公共界面站集为 $J$。各站的两侧总流度数奇偶相同，按上述办法在两侧使用完全一致的槽列。以 $H_1,H_2$ 为两段的关系，按存在同一个中间向量做关系复合。则
+$$
+                H=H_2\circ H_1,\qquad
+                H^\perp=H_2^\perp\circ H_1^\perp,\qquad
+                \rho(H)\le\min(\rho(H_1),\rho(H_2)).
+ \tag{51}
+$$
+证明可在缩点前进行。给定 $(j,t)$，在每条 $q$ 不变的边上要求两端 $t$ 相同，行色可任选。在其余边上蓝指示为 $t$ 的端点差加一，因为此时 $s=t+q$。于是 $t$ 的端点差是**红**指示。要求红行逐站度数等于槽上的 $j$ 按站求和，正好给出缩图方程 $Lt=Pj$，每个缩点内可按生成树补齐。把全带的这种实现限制到两段，公共站上的 $t$ 一致，且两段红行度数相同模二，故可选公共 $j$。反向把两段拼回也合法。公共槽上的 $(j,\tau)$ 一致与 $(X,Y)$ 一致等价。所以可实现的关系按中间 $(X,Y)$ 复合。由于 (20) 的两因子独立，得 (51) 前两式。最后一式直接由传递秩的商空间定义得到，限制到可继续接出的输入只会缩小投影，可在第一段单独实现的左端向量在复合中仍可单独实现。
+
+因此，将同一次检验的带再任意细分为 $l$ 段，记 $\mathcal O_j$ 为第 $j$ 道界面上的奇向量集合，编号从零至 $l$。则
+$$
+ \begin{split}
+ \mathcal F\quad\Longleftrightarrow\quad&
+ \exists x_j\in\mathcal O_j,\quad (x_{j-1},x_j)\in H_j
+                                      \quad (1\le j\le l),\\
+ &\text{并且}\quad
+ \exists y_j\in\mathcal O_j,\quad (y_{j-1},y_j)\in H_j^\perp
+                                      \quad (1\le j\le l).
+ \end{split} \tag{52}
+$$
+每段向量的总奇偶必为偶，所以只要一端为奇，另一端也为奇。两列奇向量彼此无需满足额外相容条件，但各自须在相邻段选取相同的界面值。只要求每段各有一份奇向量通常丢掉这一信息。
+
+### 取消端点条件后的计数
+
+下面的等式针对固定带图及槽，不加 (22)。取 $X,Y$ 在 $H,H^\perp$ 上独立均匀。则
+$$
+      \mathbf1_{\mathcal F}
+       =4\Pr\big(|X_I|,\ |Y_I|\text{ 均为奇数}\mid H\big),
+ \qquad
+      2^{-\rho(H)}=\mathbb E[(-1)^{X_I\cdot Y_I}\mid H].
+ \tag{53}
+$$
+第一式是 (50) 的奇线性泛函各恰占一半。第二式先平均 $Y$，只留下 $(X_I,0)\in H$ 的情形，其在 $H$ 中的余维为 $\rho(H)$。
+
+这还有一个自旋表达。固定一个有限图及槽的站点，允许同站多槽。取两行独立的双副本 $(\sigma_j,\tau_j)$，蓝行标 $j=0$、红行标 $j=1$。置 $S_{j,x}^a=(\sigma_{j,x}+(-1)^a\tau_{j,x})/2$。给每对槽向量 $\alpha,\beta$ 定义
+$$
+       T(\alpha,\beta)=
+       \left\langle\prod_{\text{槽 }i}
+                 S_{\alpha_i+\beta_i,x(i)}^{\alpha_i}\right\rangle.
+$$
+这里 $x(i)$ 为原图站点。按 (2) 展开但只钉住所读行在各槽上的分量号，得
+$$
+       T(\alpha,\beta)=
+       \sum_{M,q} c(M,q)\,
+                    \mathbf1_{\{\alpha\in H,\ \beta\in H^\perp\}},
+       \qquad c(M,q)\ge0 .
+ \tag{54}
+$$
+具体地，$\partial M$ 为全部槽按站的模二和，$c$ 为 (5) 中除去因子四的前因子乘以总图公共权及 $|\ker L\cap\ker P^{\mathsf T}|$。确实每个 $S^a$ 是本行第一份自旋乘以本行比特等于 $a$ 的指标。要读的行色是 $j=\alpha+\beta$，该行的分量号恰为 $X=\alpha$，所以每份可实现的槽值有同样多的补法。
+
+例如 $b=(0,\boldsymbol1_O)$ 时，
+$$
+ \sum_{M,q} c(M,q)\mathbf1_{\mathcal F}
+   =T(0,0)-T(b,0)-T(0,b)+T(b,b).
+ \tag{55}
+$$
+这是不加端点奇性要求的质量。它也等于 (54) 在内侧 $\alpha,\beta$ 均奇的槽赋值上求和后乘以 $2^{2-m}$，因为 $|H|\,|H^\perp|=2^m$。实际的[径向检验 (62)](current.md#多次容斥后的质量) 已经给定两份热臂，并非这个无条件试验，不能把 (55) 当成那里的失败概率。
+
+## 任意多枚内标的分配
+
+下面只给外端至多两对磁点，允许内端任意多枚标记。记 $M(U)=\langle\sigma_U\rangle$，$F_e^a(U)=\operatorname{Cov}(\sigma_U,\sigma_e\sigma_a)$。选取下列任一对函数，
+$$
+       (F,G)=(M,M),\qquad (F_e^a,M),\qquad (F_e^a,F_e^b).
+$$
+允许 $a=b$。自旋标记均可按有标号的列表读，站点重合时按 $\sigma_x^2=1$ 算自旋积。取任一公共列表 $C$，另取 $2n$ 枚标记组成的列表 $S$。对 $A\subseteq S$ 赋权
+$$
+ w(A)=F(C\cup A)G(C\cup (S\setminus A))
+              +G(C\cup A)F(C\cup (S\setminus A)).
+ \tag{56}
+$$
+并号表示列表拼接，子集指按标号选取。权非负，且 $w(A)=w(S\setminus A)$。总权为正时记相应概率为 $\nu$。
+
+**分配定理。** $\nu$ 是 $\mathbb F_2^S$ 上若干仿射子空间的均匀概率的凸组合。每个子空间的方向 $L$ 都满足
+$$
+                    L^\perp\subseteq L .
+ \tag{57}
+$$
+特别地，每一分量有至少 $2^n$ 个等权分配。每一分量还可以把 $S$ 分成两个 $n$ 元集合，使得各集合内部的分行比特是独立公平的。两半之间可以相关，分成哪两半也可依赖该分量。
+
+### 分配定理的证明
+
+仍用 (20)，将 $S$ 全部作为内标，另给 $C$ 的每项两个同站槽。后者要求一个红一个蓝，次序任选。外槽按下述办法处理。设综合公共槽和外槽构成列表 $D$，总槽集为 $S\sqcup D$。以下对每个 $M,q$ 分开计算，$M$ 表总图时与普通矩函数用法不同。
+
+用 (54) 求和，$j=X+Y$ 是红槽的指示，$X$ 在每个槽上给出所选那一行的分量号。同一行中，若外端为一对固定站，就要求两枚外槽的分量号相反。因为号沿每条本行边保持，外端两号之和等于本行内标的号和。按 (2)，加此要求再乘二正好给协方差。若该行不带外槽，则不加号要求，得到普通矩。对每一种给定行色，内标的分量号都按实际号求和，无额外限制。取各公共槽的两种次序并对外端的两个行次序求和，即得 (56)，所差的常数只依赖公共标记数及外端类型。
+
+下面逐项说明，固定 $M,q$ 后对 $X_D,Y_D$ 的约束是两个相互独立的仿射约束。以 $A_D,B_D$ 为相应的方向，它们有
+$$
+              A_D\perp B_D,\qquad
+              \dim A_D+\dim B_D\ge |D|-1 .
+ \tag{58}
+$$
+
+* 公共列表的每一对同站槽，$q=0$ 时 $X$ 在这两槽上取同值，$q=1$ 时 $Y$ 取同值。这由 $X=\tau+rj,\ Y=\tau+(\boldsymbol1+r)j$ 得到。要求两槽异行，恰使另一个向量在这两槽取异值。故两个方向在每一对上都是 $\langle(1,1)\rangle$。
+* 无外槽时没有更多条件。外槽仅为 $e,a$ 时，两槽须同行且分量号相反。允许两种行色合在一起，恰好是 $X,Y$ 各自在这对上取异值。因此两个方向仍均为 $\langle(1,1)\rangle$。
+* 两行都有外槽时，依次列为 $e,e,a,b$。两枚 $e$ 异行，$a,b$ 也异行。每一行有一枚 $e$ 及一枚其它端，号相反。若 $q_e=0$，则 $X$ 在两枚 $e$ 上同值，故 $X$ 在 $a,b$ 上亦同值，并与前一个值相反。$Y$ 则分别在前两枚及后两枚上取异值。这些条件也充分。故 $X$ 的外侧方向由 $1111$ 张成，$Y$ 的外侧方向由 $1100,0011$ 张成。若 $q_e=1$，交换 $X,Y$ 即得条件，因为在每行内 $Y$ 与 $X$ 同时取异值。
+
+上述各块给出 (58)。重复槽引起的其它约束已在 (20) 内。只看有解的情形，定义
+$$
+       A_*=\operatorname{pr}_S\!\left[H\cap
+                  (\mathbb F_2^S\oplus A_D)\right],\qquad
+       B_*=\operatorname{pr}_S\!\left[H^\perp\cap
+                  (\mathbb F_2^S\oplus B_D)\right].
+$$
+相容的 $X_S,Y_S$ 构成各自方向为 $A_*,B_*$ 的两个独立仿射空间，均匀补全的重数恒定。故 $j_S$ 均匀分布在一个方向为 $L=A_*+B_*$ 的仿射空间。又
+$$
+       A_*^\perp=\operatorname{pr}_S\!\left[H^\perp\cap
+                           (\mathbb F_2^S\oplus A_D^\perp)\right].
+$$
+这可将 $A_*^\perp$ 中的向量补零到 $D$ 上，再对交空间取正交补得到。由 (58)，$B_*\subseteq A_*^\perp$，余维至多一。两者的下标 $*$ 对称。因此
+$$
+              A_*\cap B_*\subseteq L^\perp,\qquad
+          \dim L^\perp-\dim(A_*\cap B_*)\le1 .
+$$
+交空间与整个 $L^\perp$ 正交。又 $L$ 含 $\boldsymbol1_S$，因为 $H$ 含全一向量且每个 $A_D$ 含相应的全一向量。故 $L^\perp$ 中每个向量都是偶向量，与自身正交。由余维至多一，$L^\perp$ 对点积全零，这正是 (57)。
+
+将 $L^\perp$ 扩充为 $n$ 维且自正交的空间 $J$。确实可先补入全一向量，其后只要维数小于 $n$，就在当前空间的正交补中取一枚新向量。它因与全一向量正交而自动为偶向量。于是 $J=J^\perp$ 且 $J\subseteq L$。重排坐标使 $J$ 的生成矩阵为 $[I_n\ B]$，自正交给 $BB^{\mathsf T}=I_n$。两半上的投影因而都满，故 $L$ 的任一陪集上的均匀分布在各半内部都给独立公平比特。证毕。
+
+### 概率和多项式的比较
+
+由 (57)，对任何 $A\subseteq S$，
+$$
+                 2^n w(A)\le\sum_{A'\subseteq S}w(A').
+ \tag{59}
+$$
+当 $n=2$，$C$ 为空，两行均带一对外槽时，即 (28)。更一般地，任取 $T_1,\dots,T_l\subset S$ 满足任意两枚不同集合的交集基数为奇数，则
+$$
+       \sum_{j=1}^l\left|
+           \mathbb E_\nu(-1)^{|A\cap T_j|}\right|\le1 .
+ \tag{60}
+$$
+确实每一仿射分量只在 $L^\perp$ 的特征上可能有非零期望，而 (57) 使至多一枚 $T_j$ 落在其中。取所有包含同一指定点的二元集，就得到分行符号的相关矩阵每行非对角元的绝对值和至多一。
+
+对任意非负数 $u_i,v_i$，两半的 Cauchy 及各半内部独立给
+$$
+       \mathbb E_\nu\prod_{i\in A}u_i\prod_{i\notin A}v_i
+                    \le\prod_{i\in S}\sqrt{(u_i^2+v_i^2)/2}.
+ \tag{61}
+$$
+右边与分成哪两半无关。对任意有限列表 $T$ 定义
+$$
+            P_F(z)=\sum_{U\subseteq T} F(U)\prod_{i\in U}z_i .
+$$
+按两份子集的公共部分 $C$ 与对称差 $S$ 分组，公共部分用 $u_iv_i\le (u_i^2+v_i^2)/2$，对称差用 (61)，得到
+$$
+ \boxed{\qquad
+        P_F(u)P_G(v)+P_G(u)P_F(v)
+          \le 2P_F(w)P_G(w),\qquad w_i=\sqrt{(u_i^2+v_i^2)/2}.
+ \qquad} \tag{62}
+$$
+对称差为奇数的组没有贡献。取 $F=G$，得 $x\mapsto\log P_F(\sqrt{x})$ 在正象限上凹，只须排除恒零的情形。同一结论适用于 $F$ 为共享端点 $e$ 的各个 $F_e^a$ 的非负线性组合，因为可以先将混合不等式相加。取远端 $e,a$ 的同一参考协方差归一后令两点趋远，(56)–(62) 也适用于 $F(U)=\mathcal L(\sigma_U)$、$G=M$ 或 $G=F$。对固定槽数，(57) 的有限个仿射子空间的概率混合在取极限时封闭。
+
+每个标签再重复 $l$ 次，每次赋 $z_i/l$，令 $l\to\infty$，由 $\prod_i(1+z_i\sigma_i/l)^l\to\exp(\sum_i z_i\sigma_i)$，(62) 也适用于普通磁矩母函数与协方差或热泛函作用于同一指数的版本。另由 (30) 的两鬼点构造，$F(U)$ 取任意两枚可比非负外场下偶矩的增量、奇矩置零时，两个 $F$ 的 (62) 一样成立。这里可直接把两枚鬼点分别以两个场的半和、半差连向原图，再对鬼点积取协方差。
+
+### 保留一对热响应的配对上盖
+
+对有标号的偶列表 $S$，令 $\mathfrak P(S)$ 是所有两两配对。取 $F=F_e^a$ 或热泛函的矩。若 $|S|=2n\ge2$，则
+$$
+ \boxed{\qquad
+   0\le F(S)\le
+      \sum_{\pi\in\mathfrak P(S)}
+      \sum_{p\in\pi} F(p)\prod_{q\in\pi\setminus\{p\}} M(q).
+ \qquad} \tag{63}
+$$
+先对 $M,M$ 用 (59)，$C$ 为空，取 $A=S$。丢到左边的两端项给 $(2^n-2)M(S)$。对右边真子集递归，每个完整配对有 $2^n-2$ 种分给两行且两行非空的办法，故得通常 Wick 上盖。$n=1$ 为起点。
+
+再对 $F,M$ 用 (59)，利用 $F(\varnothing)=0$，
+$$
+       (2^n-2)F(S)\le
+        2\sum_{\varnothing\ne A\subsetneq S}
+                         F(A)M(S\setminus A).
+$$
+$n\ge2$ 时用归纳及普通 Wick 上盖。每个带指定对 $p$ 的完整配对须把 $p$ 放在 $A$ 中，且另一行非空，故有 $2^{n-1}-1$ 种。乘二恰好补足左边系数，证明 (63)。特别地对 $Y=\sum_i v_i\sigma_i$，$v_i\ge0$，按线性延拓记 $F(Y^{2n})$，有
+$$
+     F(Y^{2n})\le n(2n-1)!!\,F(Y^2)\langle Y^2\rangle^{n-1}.
+ \tag{64}
+$$
+这里 $n=2$、单边响应的特殊情形亦是[四阶 Ursell 函数的键单调性](https://arxiv.org/abs/2207.12247)。
+
+### 对数梯度的逐行控制
+
+(60) 给出比二次型的凹性更细的结论。对非负场 $h$ 写
+$$
+      \Phi_F(h)=\sum_{m_i\ge0} F\!\left(\prod_i\sigma_i^{m_i}\right)
+                              \prod_i\frac{h_i^{m_i}}{m_i!}.
+$$
+这里 $F$ 线性延拓到局部函数，$\Phi_F(h)=F(e^{h\cdot\sigma})$。取 (56) 允许的两个泛函，假设在所用正场上两函数非零。记
+$$
+             a=\log(\Phi_F\Phi_G),\qquad b=\log(\Phi_F/\Phi_G).
+$$
+则对每个 $i$，
+$$
+        \boxed{\qquad \sum_j h_j
+               \left|\partial_{ij}a+\partial_i b\,\partial_j b\right|
+                                  \le\partial_i a .\qquad} \tag{65}
+$$
+特别地，当两份都取 $F$，
+$$
+             \sum_j h_j|\partial_{ij}\log\Phi_F|
+                               \le\partial_i\log\Phi_F.
+ \tag{66}
+$$
+适用的 $F$ 包括普通期望、同一端点各键响应的任意非负组合，以及热泛函。
+
+证明先用有标号的多重线性多项式 $P_F,P_G$。在同一组正参数 $z$ 下独立抽取子集 $U,V$，权分别正比于 $F(U)z^U,G(V)z^V$。以公平概率交换两份，记 $\epsilon_i=\mathbf1_{\{i\in U\}}-\mathbf1_{\{i\in V\}}$。给定公共部分和对称差，(60) 用所有 $\{i,j\}$ 作探针，再去掉条件，得
+$$
+                  \sum_{j\ne i}|\mathbb E\epsilon_i\epsilon_j|
+                                    \le\mathbb E\epsilon_i^2 .
+$$
+交换不改这些二次量。记 $a_z=\log(P_FP_G), b_z=\log(P_F/P_G)$，$i\ne j$ 时左方各项除去绝对值为
+$z_i z_j(\partial_{ij}a_z+\partial_i b_z\,\partial_j b_z)$。右边为
+$z_i\partial_i a_z-2z_i^2\partial_i\log P_F\,\partial_i\log P_G$。
+每站改用 $l$ 个标号，$z_{i,k}=h_i/l$。固定一个标号，将不等式除以它的 $z_{i,k}$。同站的其它 $l-1$ 个标号也在左边。沿 $l\to\infty$，对任意不同标号的偏导由乘积公式直接收敛到相应的指数窗偏导，同站不同标号给二阶同向导数。右侧最后的乘积项趋零，得到 (65)。
+
+由 (66)，若 $e^{-\eta}h\le k\le e^\eta h$ 逐点成立，则
+$$
+ e^{-\eta}\partial_i\log\Phi_F(h)
+ \le\partial_i\log\Phi_F(k)\le
+ e^\eta\partial_i\log\Phi_F(h).
+ \tag{67}
+$$
+事实上沿对数坐标的线段，用 (66) 上盖该偏导的变化率即可。特别地，$t\partial_i\log\Phi_F(th)$ 非减，$\partial_i\log\Phi_F(th)/t$ 非增。若 $F(1)=0$ 且 $Y=h\cdot\sigma$ 满足 $F(Y^2)>0$，取前一式在 $t\downarrow0$ 的极限，得
+$$
+             t\partial_i\log\Phi_F(th)
+                     \ge 2 F(\sigma_i Y)/F(Y^2).
+$$
+再比较最初的二次系数，得到
+$$
+             2F(Y^2)F(\sigma_i Y^3)\ge F(\sigma_iY)F(Y^4).
+ \tag{68}
+$$
+
+### 正指数双窗的比较
+
+对两个非负系数的实线性窗 $Y,Z$，直接有
+$$
+ \frac14\operatorname{Cov}(Y^2,Z^2)
+ \le \operatorname{Cov}(\cosh Y,\cosh Z)
+ \le \frac14\operatorname{Cov}(Y^2,Z^2)
+                 \exp\big((\langle Y^2\rangle+\langle Z^2\rangle)/2\big).
+ \tag{69}
+$$
+左侧为 GKS。右侧先把 $F(U)=\operatorname{Cov}(\sigma_U,\cosh Z)$ 在偶列表上写成扩图的两鬼点响应乘正常数。用 (64) 并对各次求和，再把 $Y^2$ 按非负系数展开，对 $Z$ 用单边的 (64) 即得。
+
+归一化时有另一个不等式。置
+$$
+ R(s,t)=\log\frac{\langle\cosh(\sqrt s\,Y)\cosh(\sqrt t\,Z)\rangle}
+                    {\langle\cosh(\sqrt s\,Y)\rangle
+                     \langle\cosh(\sqrt t\,Z)\rangle}.
+$$
+则
+$$
+  0\le R(s,t)\le \frac{st}{4}\operatorname{Cov}(Y^2,Z^2).
+ \tag{70}
+$$
+事实上，固定 $t$，将一枚新站以 $\sqrt t\,Z$ 的各系数为键接入原图。$R(s,t)$ 正是接入前后 $\sqrt s\,Y$ 的对数矩母函数增量。沿新键积分，每一项为非负场下的边二点减去零场二点，按[平方场的 Bernstein 性质 (57)](singleton.md) 是 $s$ 的非负凹函数。交换两窗同理。故 $R(s,t)/(st)$ 在两个正变量中各自非增，取零点的混合导数即得 (70)。

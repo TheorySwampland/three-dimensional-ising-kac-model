@@ -415,3 +415,271 @@ $$
     \left[G_j(x-\cdot)-G_j(y-\cdot)\right]\quad(j=1,2)
 $$
 在 $\ell^2$ 中接近，(18) 直接把这份误差加上 $C_p r/S$ 传给归一随机场磁化的空间增量。在两层裸二点相同的尺度极限上，余下的磁化差具有一阶的 $L^p$ 空间模。这个结论尚不能控制该差本身在单位尺度上的大小。
+
+## 只重抽格内噪声
+
+空间估计 (18) 还可转移到噪声变量。设 $B$ 为任意边长至多 $C_0 S$ 的格盒。定义
+$$
+         R_{xy}=m_x-m_y-k\langle L_H,W\rangle .
+$$
+则对 $r=|x-y|_\infty\le S$，有
+$$
+         \left\|\|\nabla_{W_B} R_{xy}\|_{\ell^2(B)}\right\|_p
+                  \le C_{p,C_0}g(S)r/S .
+ \tag{31}
+$$
+证明采用在 $B$ 内再作一次高斯观测。这样可避免对 (18) 的小误差直接取导数。
+
+**局部增量。** 固定 $W$，以当前的加场 Gibbs 态为先验，另取 $V=s\sigma_B+N$，$N$ 为独立标准高斯表，$s=\epsilon k$。给定 $V$ 后增加的场是 $sV$。观测关于标准高斯 $\gamma_B$ 的密度为
+$$
+       P_W(v)=\langle e^{s\langle v,\sigma_B\rangle-s^2|B|/2}\rangle .
+$$
+取 $\epsilon$ 充分小，有
+$$
+            E_W\int P_W(v)^2\,d\gamma_B(v)\le C_{C_0}.
+ \tag{32}
+$$
+确实令 $u=\log P_W$，其 Hessian 是 $s^2$ 倍的有场协方差，Hilbert–Schmidt 范数至多 $a=C_{C_0}\epsilon^2$，由 $4\gamma<3$。对标准高斯 $v$，及 $0\le t\le1$，置 $A(t)=\|s\,m^{(t)}_B\|_{L^2_v(\ell^2)}$，其中 $m^{(t)}$ 指给 $s\sqrt t\,v$ 后的单站均值向量。向量高斯 Poincaré 给居中部分的二次范数至多 $a$。均值对 $t$ 的导数为 $-s^2 E_v[C^{(t)}_B(s\,m^{(t)}_B)]$，故
+$$
+          A(t)\le a+s\|m_B\|_{\ell^2}+a\int_0^t A(l)\,dl.
+$$
+因此 $A(1)\le C(a+s\|m_B\|_{\ell^2})$。它也是 $\nabla u$ 的二次范数，且 $E_v u\le0$。由高斯 Poincaré，在概率至少一半的集合上，$u$ 和 $\|\nabla u\|$ 均至多 $3A(1)$。离此集合距离为 $d$ 时，$u\le3 A(1)(1+d)+ad^2/2$。高斯距离尾界给 $\int P_W^2\,d\gamma_B\le C\exp(C s^2\|m_B\|_{\ell^2}^2)$。最后 (19) 的证明还给 $E_W e^{c m_z^2/g(S)^2}\le C$，因为截断到半径 $S$ 后有确定的 Lipschitz 上盖。用 Jensen 在 $B$ 内平均，因 $s^2|B|g(S)^2\le C_{C_0}\epsilon^2$，即得 (32)。
+
+**取协方差。** 记 $R'$ 为增添 $sV$ 后的两点磁化差，再减原线性项及 $s\langle L_H,V\rangle_B$。在独立的标准 $W,V$ 下，所用各站剂量不超过 $2k$，故 (18) 的证明给 $\|R'\|_{2p}\le C_p g(S)r/S$，只需在 (19)–(27) 使用确定掩码。由 (32)，在观测联合律下也有
+$$
+                         \|R'\|_p\le C_p g(S)r/S .
+$$
+令 $C_B$ 为增加观测前的加场协方差矩阵。给定 $W$，对任意单位向量 $v$，先按 $\sigma$ 再按 $V$ 条件化，有
+$$
+ \partial_v R_{xy}
+            =\frac{k}{s}\operatorname{Cov}(R',\langle v,V\rangle\mid W)
+                           + ks^2\langle L_H,C_Bv\rangle_B .
+$$
+右边第一项的绝对值至多 $C(E[(R')^2\mid W])^{1/2}$，因为 $\operatorname{Cov}(V\mid W)=I+s^2 C_B$ 算子范数有界。由 (28) 前的逐点估计和二点平方行和，
+$$
+       \sum_{z\in B}|L_H(z)|\le C r S^2g(S)^2,\qquad
+       \sup_{z\in B}\|(C_B)_{z,\cdot}\|_2\le C S^{3/2}g(S)^2.
+$$
+若 $B$ 离两标记远于 $S$ 的大固定倍数，首式直接用远区点态界，其余情形按二幂壳求和。故第二项至多 $C g(S)r/S$。先取单位向量上确界，再取 $p$ 次范数，即证 (31)。
+
+### 高频噪声的条件线性化
+
+取 $2\le l\le S$，在距原点 $C_0 S$ 以内选任意一批互不相交的边长 $l$ 整格立方。令 $\Pi$ 保留每枚立方内的均值，未覆盖站取恒等，$Q=I-\Pi$。则
+$$
+ \boxed{\displaystyle
+    \|m_0-E[m_0\mid\Pi W]-k\langle Q G,W\rangle\|_2
+                              \le C_{C_0}g(S)l/S .}
+ \tag{33}
+$$
+条件高斯 Poincaré 将左端平方上盖于
+$$
+ \frac{k^2}{2 l^3}
+   \sum_{\text{立方 }D}\ \sum_{u,v\in D}
+           E|C_{0u}-C_{0v}-G(u)+G(v)|^2 .
+$$
+固定 $d=v-u$ 后，用平移不变性和协方差的对称性，和式中的差与 $C_{0,-u}-C_{d,-u}-G(-u)+G(d+u)$ 同分布。每个 $u$ 至多出现一次，故该组连同 $k^2$ 的总和由 (31) 上盖于 $C g(S)^2 |d|_\infty^2/S^2$。对 $d$ 求和即得 (33)。
+
+在同一张表上，两核取相同的 $S$ 和同一 $\Pi$，记 $X_j=m_j(0)/g_j(S)$，$c_j=k_j/g_j(S)$。直接相减得到
+$$
+ \left\|(X_1-X_2)- E[X_1-X_2\mid\Pi W]\right\|_2
+          \le \|Q(c_1G_1-c_2G_2)\|_2+C l/S .
+ \tag{34}
+$$
+因而只要裸二点的相应部分匹配，两响应差在重抽该批格内噪声时至多变化一阶。进一步，令 $\overline X_j=E[X_j\mid\Pi W]$，取独立于 $\Pi W$ 的二维中心正态向量 $Z$，协方差为
+$$
+                E Z_i Z_j=c_i c_j \langle QG_i,QG_j\rangle .
+$$
+则
+$$
+ \left|\Pr\{X_1X_2<0\}-
+   \Pr\{(\overline X_1+Z_1)(\overline X_2+Z_2)<0\}\right|
+                         \le C(l/S)^{2/3} .
+ \tag{35}
+$$
+在原表取 $Z_i=c_i\langle QG_i,W\rangle$，(33) 的余项超过 $(l/S)^{2/3}$ 的概率为同阶。原始磁化的小值概率由 (8) 控制。这个上界保留了粗噪声上的条件均值，未假设它们可相互替换。
+
+### 一层重抽的系数
+
+令 $W'=\Pi W+Q\widetilde W$，$\widetilde W$ 是独立标准高斯表。若所选立方之一包含原点，则对充分大的 $l$ 和 $l\ll S$，置 $\tau=k\|QG\|_2/g(S)$，有
+$$
+ \begin{split}
+     \tau&\asymp(l/S)^{3/2}g(l)^2/g(S)^2,\\
+ \Pr\{m_0(W)m_0(W')<0\}
+       &=\frac{2}{\sqrt\pi}\,p_S(0)\tau+o(\tau)
+                       \qquad(l/S\longrightarrow0).
+ \end{split}                                                      \tag{36}
+$$
+第一行上界在距原点 $Cl$ 内用二点平方行和，在其外的半径 $D$ 处用 (28) 前的梯度界 $C(l/D)g(D)^2$，按二幂壳求和。下界在包含原点的一格内，在距原点小于 $\epsilon l$ 与大于 $l/4$ 的两组站间取差，取固定小 $\epsilon$ 用 (1)，对格内两组站的比例都有固定正下界。
+
+为证第二行，记 $X=m_0(W)/g(S)$，$\overline X=E[X\mid\Pi W]$。按 (33)，两份磁化符号用 $\overline X+\tau Z,\overline X+\tau Z'$ 代替，$Z,Z'$ 为独立标准高斯，且均独立于 $\overline X$。异号概率的误差至多 $C(l/S)^{2/3}=o(\tau)$，因为 $3/2-2\eta<1/2$。对每一列可再取 $p_S(0)\to p_*>0$。置 $\mu_\tau=\tau^{-1}\operatorname{Law}(\overline X/\tau)$，$\varphi,\Phi$ 为标准正态密度和分布函数。每一固定有界区间 $I$ 满足
+$$
+              (\mu_\tau*\varphi)(I)\longrightarrow p_* |I|.
+$$
+确实 (33) 与 $X$ 的有界密度给 $\Pr(\overline X+\tau Z\in\tau I)=\Pr(X\in\tau I)+O((l/S)^{2/3})$，后者的主项由密度的一致 Lipschitz 性给出。同一论证给卷积测度任意单位区间质量的一致上界，故 $\mu_\tau$ 在任意单位区间的质量也一致有界。沿模糊收敛子列可用此界处理高斯尾。任一极限 $\mu$ 满足 $\mu*\varphi=p_*\,dx$，故 $\mu=p_*\,dx$，由 Fourier 变换在每个紧频区除去严格正的高斯因子即可。于是异号概率除以 $\tau$ 的极限为
+$$
+       p_*\int_{\mathbb R} 2\Phi(t)(1-\Phi(t))\,dt
+                   =p_* E|Z-Z'|=2p_*/\sqrt\pi .
+$$
+这证明 (36)。式 (33)–(36) 描述重抽的高频代价，不控制 (35) 的两枚粗条件均值是否同号。
+
+## 最近邻端的强度选择
+
+记 $F_h$ 为最近邻临界态在全格外场 $hW$ 下原点的磁化符号，所有强度共用一份噪声。写 $d(A,B)=\Pr(A\ne B)$。这一节采用 [Goel，定理 1.3、1.5 与式 (25)](https://hexagonmath.org/pdf/2612.03684v1) 在高斯噪声下的结论、[最近邻临界输入](https://hexagonmath.org/pdf/2612.02399v2)、(16) 和[全格符号检验](../output/stationary.md)中使强度自动匹配的论证。在 (22) 中只用单自旋版本，故这一节不需要 (17)。
+
+**命题。** 有常数 $0<v_*<\infty$，使 $h\downarrow0$、$0<|a|\le1$ 时
+$$
+ \frac{d(F_h,F_{he^a})}{|a|}
+               =v_*+o_{h\downarrow0}(1)+O(|a|^{1/6}) .
+ \tag{37}
+$$
+因而对所有充分小的 $h>0$ 和所有 $k>0$，
+$$
+         c\min(1,|\log(k/h)|)\le d(F_h,F_k)
+                          \le C\min(1,|\log(k/h)|).
+ \tag{38}
+$$
+特别地，令 $A$ 为另一核在同一张表上的任意一枚磁化符号，$d(F_h,A)$、$d(F_k,A)$ 之和充分小时，
+$$
+             |\log(k/h)|\le C\big(d(F_h,A)+d(F_k,A)\big).
+ \tag{39}
+$$
+若有一组与 $A$ 相近的最近邻强度，则所有这样的强度在对数坐标中聚到同一点，误差至多是分歧概率的常数倍。这是对跨核下确界中强度的控制，尚未证明存在使分歧趋零的强度。
+
+### 随机场的对数导数
+
+取交叉尺度 $S$ 使 $h\asymp S^{-3/2}/g(S)$，并固定单位 $u=g(S)$。可用 Goel 的 $h=b_S S^{-3/2}$，允许实数半径和取整。对 $|t|\le2$ 写
+$$
+       X(t,W)=u^{-1}m_0(he^t,W),\qquad N(t,W)=\partial_t X(t,W).
+$$
+取 $\epsilon>0$ 足够小，$l=\lfloor\epsilon S\rfloor\ge1$，令
+$$
+ b=\frac h u\sum_{z\in\mathrm B_l}G(z),\qquad
+ v=\frac{\mathbf1_{\mathrm B_l}}{b},\qquad d=3/2-2\eta .
+$$
+则 $\|v\|_2\le C\epsilon^{-d}$，并且
+$$
+           h^2\langle v,Gv\rangle\le C\epsilon^{2\eta}.
+ \tag{40}
+$$
+第二式用 (1) 和二点行和。以下记 $X(t,z)=X(t,W+zv)$，$N(t,z)=\partial_t X(t,z)$。每个固定 $B<\infty$ 上，$|z|\le B$ 时，有任意固定阶导数的界
+$$
+ \|\partial_t^i\partial_z^j X(t,z)\|_p
+                   \le C_{p,i,j,B}\epsilon^{-(i+j)d}.
+ \tag{41}
+$$
+$t$ 在零移位处的导数可以固定 $\epsilon$，故与小盒尺寸无关。这些导数可取共同连续版本。
+
+**有限外场盒。** 先只在 $\mathrm B_{KS}$ 加场，$K$ 为充分大的整数，自旋模型仍取全格。有限盒版本记 $X_K$，设 $a_t=he^t$、$n=|\mathrm B_{KS}|$，令
+$$
+ L=\log\left\langle
+          \exp\left(a_t\sum_{\mathrm B_{KS}}(W_i+zv_i)\sigma_i
+                                        -\tfrac12 n a_t^2\right)
+        \right\rangle_0 .
+$$
+以下 $D$ 是盒内标准高斯导数，$\mathcal L=\Delta_W-W\cdot D$。由每站平方为一，
+$$
+ \partial_t L=(-\mathcal L+zD_v)L-\|DL\|^2,\qquad
+ \partial_t X_K=(-\mathcal L+zD_v)X_K-2\langle DL,DX_K\rangle .
+ \tag{42}
+$$
+确实 $\Delta_W L=n a_t^2-\|D L\|^2$，对单站磁化的 Laplace 算子则给 $-2\langle D L,DX_K\rangle$。其余是沿场的链式法则。
+
+对每个固定 $j\ge1$，$\|D^jL\|_{\rm HS}$ 及 $\|D^j X_K\|_{\rm HS}$ 的任意固定阶均值范数至多为 $C(1+K)^C$，不含小盒损失。给出细节。在 (19) 中保留 $zv$ 的代价至多 $C_B u$，因为在任一站可由 DSS 及盒内二点行和估计。因此 (21) 保持成立。$D^jL$ 的分量为 $a_t^j$ 乘相应自旋累积量，$D^jX_K$ 还须添一枚原点自旋，再除 $u$。由 (21) 展开累积量，每一项的上界都是全部标记的最近距离因子之积乘固定常数。单点因子取 $g(S)$，在小组中取的最近距离不小于全组中的相应距离。
+
+平方求和时除去每个标记的 $g(S)^2$，剩余各因子可用常数及指向另一个标记的权
+$$
+      w(y)=\max\{1,(S/(1\vee|y|_\infty))^{2\gamma}\}
+$$
+之和上盖。每个顶点至多发一条边。每个弱连通分量是树或带一个环的图，二重边算一个环。树叶向根求和，每个自由顶点至多支付 $C(KS)^3$。有环时先去枝，再选一枚自由环顶点用 $\sum w^2\le C(KS)^3$ 和 Cauchy 去掉它，两边为同一邻点时也成立。若固定顶点在枝上，保留到根的路径，先去掉环上不在该路径的顶点。每个自由顶点最终只支付一次。因 $a_t^2 S^3g(S)^2\le C$，得到所需多项式界。
+
+为说明 (42) 的反复使用不引入盒体积因子，任意有限维 Hilbert 值函数 $Y$ 及正整数 $m$ 满足
+$$
+         \|\mathcal L Y\|_{2m}\le C_m
+                        \sum_{j=1}^{2m+1}\|\|D^jY\|_{\rm HS}\|_{2m}.
+$$
+用 $-\mathcal L Y=\delta(DY)$，其中 $\delta$ 为高斯分部积分的散度。在 $2m$ 个散度的乘积中一次转走一个散度，使导数落到其余因子。用 $D\delta T=T+\delta DT$，每次至少少一个散度。最后每个求和指标恰在两个不同因子间收缩，逐指标 Cauchy 给各 Hilbert–Schmidt 范数乘积，再对高斯积分用 Hölder。此证明常数不依维数。配合 $D\mathcal L Y=\mathcal L D Y-DY$，(42) 和 $\partial_z=D_v$，归纳得到 (41) 的有限盒版本，右侧另乘 $C(1+K)^C$。归纳中 $L$ 只需带至少一次高斯导数，初始的 $X_K$ 本身用 (19)。
+
+**外部截断。** Goel 的定理 1.3 给未位移时半径 $KS$ 两种极端边界的原点磁化差 $\mathcal D(0)$ 满足 $E\mathcal D(0)\le C u e^{-cK}$。这对上述 $t$ 一致，因相应交叉半径由正则变化在 $S$ 的固定正倍数内。DSS 还给任意实场下的确定上界 $C g(KS)$。为在 $z$ 位移下保留指数尾，对 $\mathcal D(z)$ 重复 (4) 的证明。两副本各取一种边界，插入 $\sigma_0-\sigma'_0$，在异号域的第一份自旋有非负场，因为两种边界有序。故乘以两配分函数后的 $\mathcal D(z)$ 是正 Laplace 变换。用 (40) 得
+$$
+            \mathcal D(z)\le
+                  \sqrt{C g(KS)\mathcal D(0)}\, e^{C_B\epsilon^{2\eta}}.
+$$
+于是 $\|X_{K+1}-X_K\|_p\le C_p e^{-c_pK}$，对 $t,z$ 一致。上述比较可在盒边内退固定层进行。
+
+用有限盒导数界插值。对 $n_0=i+j$ 阶导数取步长 $\epsilon^d e^{-c_pK/(2n_0+2)}$ 的混合差商，主项和用 $n_0+1$ 阶导数控制的误差均至多 $C_p(1+K)^C e^{-c'_p K}\epsilon^{-n_0d}$。参数范围可先稍扩大。不仅 (41) 得证，对每个固定 $\epsilon$，多取两阶并对参数作积分还得到各阶导数在紧区间上的一致收敛，取连续版本即可。零阶极限由有序边界比较确定为原磁化。
+
+### 小盒平移与切向
+
+沿 $v$ 的导数满足
+$$
+   0\le\partial_z X(t,z)=e^t
+      \frac{\sum_{w\in\mathrm B_l}G(w)q_w(t,z)}
+           {\sum_{w\in\mathrm B_l}G(w)}\le e^t .
+$$
+这里 $q_w(t,z)$ 是相应场下的截断二点比值。由 (22) 单自旋版及 (19)，有 $\|1-q_w(t,0)\|_p\le C_p\epsilon^{2\eta}$。此界对 $|z|\le B$ 保持成立，因为 (4)、(40) 给
+$$
+  1-q_w(t,z)\le C(1-q_w(t,0))+C_B\epsilon^{2\eta}.
+$$
+若初值至少 $1/2$，用平方根对数界，余下情形直接用一。积分得
+$$
+   \|X(t,z)-X(t,0)-e^t z\|_p\le C_{p,B}\epsilon^{2\eta}.
+$$
+在 $t=0$ 用步长 $\epsilon^{\eta+d}$ 的差商和 (41)，得到
+$$
+    \|N(0,z)-N(0,0)-z\|_p\le C_{p,B}\epsilon^{\eta-d}.
+$$
+这里 $\eta-d=3\eta-3/2>0$。这两式左侧的绝对值在 $|z|\le B$ 取上确界后，仍依概率趋零，指先取大 $S$ 再取小 $\epsilon$。对第一式用余项关于 $z$ 非增，检查两端即可。第二式取间距 $\epsilon^2$ 的网格。网格上的代价至多 $C_{p,B}\epsilon^{\eta-d-2/p}$，网格间积分 $\partial_z N$ 的代价由 (41) 至多 $C_{p,B}\epsilon^{2(1-1/p)-2d}$。取充分大的 $p$ 即得。
+
+### 小强度差不能被消去
+
+若有 $h_i\downarrow0$、$a_i\to0$、$a_i\ne0$ 而
+$$
+                   d(F_{h_i},F_{h_i e^{a_i}})=o(|a_i|),
+ \tag{43}
+$$
+则在这条序列上必有
+$$
+                   \|N(0,0)-X(0,0)\|_2\longrightarrow0 .
+ \tag{44}
+$$
+假如不然，由一致高阶矩，可选 $B$ 大、$\delta>0$ 小，使 $|X(0,0)|\le B/2$ 且 $|N(0,0)-X(0,0)|>4\delta$ 的概率沿子列有正下界。先固定小 $\epsilon$，用上一节两式保留上确界误差均小于 $\delta/4$ 的部分。对固定 $\epsilon$，(41) 及其后的紧区间估计保证
+$$
+ \sup_{|z|\le B}\left|
+          (X(a_i,z)-X(0,z))/a_i-N(0,z)\right|\longrightarrow0
+                          \quad\text{依概率}.
+$$
+再限制 $|\langle W,v\rangle|\le C_\epsilon$，仍可保留固定正概率。此时 $X(0,z)$ 在 $|z|<3B/4$ 有零点 $z_*$，满足 $|z_*+X(0,0)|<\delta/4$。故 $|X(a_i,z_*)|\ge 2\delta|a_i|$。两枚磁化在 $z$ 方向严格递增，斜率至多 $e$，因而 $[-B,B]$ 内有长度至少 $c\delta |a_i|$ 的异号区间。可是对每个 $|z|\le B$，在保留的 $\langle W,v\rangle$ 范围内，位移后的高斯密度相对未位移密度有统一上界，依赖已固定的 $B,\epsilon$。由 (43) 对 $z$ 积分即得矛盾。于是 (44) 成立。
+
+令 $q(h)=E m_0(h,W)^2$。由 Goel 定理 1.5 和 $b_S$ 的正则变化，
+$$
+     \frac{E X(t,0)^2}{E X(0,0)^2}
+          =\frac{q(h e^t)}{q(h)}
+          \longrightarrow e^{2\beta t},\qquad
+                  \beta=\Delta/(3/2-\Delta)<1 .
+ \tag{45}
+$$
+这里 $b_S$ 的指数为 $\Delta$，故 $h=b_S S^{-3/2}$ 时，$h e^t$ 的交叉半径除以 $S$ 趋于 $e^{-t/(3/2-\Delta)}$。原点二阶矩按 $b_S^{-2}$ 变化。分母 $E X(0,0)^2$ 在固定正紧段内，由 (41) 允许在 $t=0$ 取导数极限，先用差商再令步长趋零即可。由 (44) 左侧导数趋二，与 (45) 矛盾。此即小 $|a|$ 所需的一致线性下界。
+
+### 速度存在
+
+对给定 $h$ 定义 $v_h(t,s)$ 为 $X(t,0)$ 在位置 $s$ 按 $|N(t,0)|$ 加权的密度。下面只在 $|t|\le1$ 上使用。取 (7) 用到的一个固定内方向，改用 $\mathrm B_l$ 全盒的归一指示作 $e$ 也可，因为饱和估计对完整小盒都成立。此时 $e=v/\|v\|$，$\epsilon$ 固定充分小。用 (8) 取 $H=|N|$，得
+$$
+          v_h(t,s)= E[\mathbf1_{\{X(t,0)\ge s\}}\mathcal I |N(t,0)|].
+$$
+其中 $\mathcal I$ 用当前的 $X(t,0)$ 计算。绝对值可用光滑逼近。由 (7)、(41)，右端乘子在二次均值下有一致上界，所以 $v_h$ 关于 $s$ 一致 $1/2$ 次 Hölder，且一致有界。关于 $t$，在 $s$ 上用宽度 $\delta$ 的平滑核，误差 $O(\sqrt\delta)$。平滑后的变化由 (41) 至多 $C |t-t'|\delta^{-2}$。取 $\delta=|t-t'|^{1/3}$ 即得一致的 $1/6$ 次模。
+
+把符号换成 $2\Psi-1$，其中 $\Psi$ 的导数是宽度 $a^2$ 的光滑概率核 $\psi$，仅支在 $[-a^2,a^2]$。由有界密度，端点代价是 $O(a^2)$。对平滑符号之差沿 $t$ 积分，取绝对值得
+$$
+ \left|d(F_h,F_{he^a})-
+           \int_{0\wedge a}^{0\vee a} E[\psi(X(t,0)) |N(t,0)|]\,dt\right|
+                          \le C |a|^{3/2}.
+$$
+确实绝对值在内给上界。下界用 $\operatorname{sgn} N(0,0)$ 乘正向积分。被积函数的损失至多 $2E[\psi(X(t,0))|N(t,0)-N(0,0)|]$。由 (41) 和密度上界，Hölder 取 $4$ 与 $4/3$ 给 $C |a|(a^2)^{-1/4}=C|a|^{1/2}$。于是
+$$
+             d(F_h,F_{he^a})/|a|=v_h(0,0)+O(|a|^{1/6}).
+ \tag{46}
+$$
+
+最后固定 $a$，$d(F_h,F_{he^a})$ 在 $h\downarrow0$ 有极限。可按 [Goel，定理 5.5 的证明](https://hexagonmath.org/pdf/2612.03684v1) 先在固定倍交叉盒中计算两份含原点自旋的分子和配分分母。该处的每个固定阶张量在同一个高斯空间取值，第二剂量只将极限第 $j$ 阶乘 $e^{ja}$。逐层联合收敛用有限阶的同一简单函数逼近，再用各自的二次尾上界。两分母极限严格正，撤去远部由正臂给小误差，(8) 排除零原子。由 (46) 先令 $h\to0$ 再取小 $|a|$，得 $v_h(0,0)$ 收敛，极限由 (43) 不可能成立而严格为正。此即 (37)。
+
+当 $|\log(k/h)|$ 离零有固定正距时，若分歧可趋零，[全格强度自动匹配](../output/stationary.md#强度自动匹配到同一尺度)和该稿末节在同一核下给 $h/k\to1$，矛盾。结合小 $|a|$ 的结论得 (38)，三角不等式给 (39)。
