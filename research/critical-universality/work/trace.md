@@ -936,3 +936,104 @@ $$
 沿特殊共形流积分给有限变换。若某中间时刻经过无穷远，先稍微移动各中心使轨道避开该点，再由连续性恢复端点非极点的全部构形。平移、正交变换、伸缩与这些变换给出 Möbius 群。例如平移一单位、沿同一单位方向作参数一的上述流、再平移同一单位，合成单位球反演再接过原点的相应平面反射。各磁核满足共同维数的共形协变。反过来伸缩是其中子群，故 (36) 也等价于此共形性。
 
 综上，局部定理中的参考场 $X$ 可换成任意一枚共形变核极限。确实由旋转及球反演将平面反射正性搬到球面；开壳分隔及双侧缩放给球面 Markov 和 germ 的双侧可测性；按 [Huang，Lemma 35.2、Theorem 35.5](https://hexagonmath.org/2612.02399v2) 得径向自伴传递，其正时 Hilbert–Schmidt 界也直接由正距两壳密度得出。去真空正能性由远距混合，奇首层单重由 (28)，偶低层的检出由 (10)。因此在此参考场加 (G) 便有同样的单尺度入口 (1)；若只假定在 $\mathcal H$ 中无能量三，则至少由 (31)–(33) 排除邻近的其它尺度协变极限。
+## 最近邻格上的时间伸缩与面对角键
+
+前文的连续应力不要求有原格转移发生元。下面单独回到最近邻临界点，直接把原格计数时间的发生元分开。得到一条方向上的**精确**恒等式。其中纯二体部分同时降最近邻、增正的面对角键，余项有指数局域性，且在每个横截面至多由不相交单键构成时恒为零。余项的低能投影仍需处理。
+
+### 所用线性泛函
+
+令 $\ell$ 是最近邻临界 DLR 规格下的实线性泛函，定义在局部自旋读数上，平移及立方群不变，$\ell(1)=0$。假设
+$$
+       |\ell(F)|\le C r^d\|F\|_\infty,\qquad
+          \operatorname{supp}F\subset Q_r,\quad r\ge1,\quad d<3 .      \tag{38}
+$$
+特别可以取[有限维局部函数商](bootstrap.md) (21)–(26) 中截止严格低于三的偶立方商的任一对偶向量。这里 $d$ 是泛函的增长上界。写
+$$
+      u_1=\ell(\sigma_0\sigma_{e_1}),\qquad
+      u_2=\ell(\sigma_0\sigma_{e_1+e_2}).
+$$
+对于指数局域读数，用局部增量级数定义 $\ell$，(38) 保证绝对收敛。
+
+取一坐标作为时间，$K=\beta_c(J_{\rm nn})$。对有限横向方片 $\Lambda$，$Z_i$ 为对角自旋，$X_i$ 为翻转矩阵，$W_{ij}=Z_i Z_j$，记
+$$
+     U=\exp\!\left(\tfrac12\sum_{e}J_e W_e\right),\qquad
+     V=\exp\!\left(\nu\sum_i X_i\right),\qquad
+     T=U V U,\qquad \tanh\nu=e^{-2K} ,
+$$
+其中横向最近邻 $0\le J_e\le K$，最后取全为 $K$。$T$ 的标量归一与下文无关。令 $H=-\log T$，这是任意实数时间 $T^s$ 对计数长度的负对数导数。对固定局部矩阵 $A$ 记
+$$
+     \Omega_\ell(A)=\ell\!\left(
+             \frac{(AT)_{\sigma,\tau}}{T_{\sigma,\tau}}\right),        \tag{39}
+$$
+$\sigma,\tau$ 为相邻层。这里用全强度 $K$，方片取足够大使比值稳定。将任意有限片的矩阵插入时，也按其**嵌入整片**后的 (39) 计算。
+
+此泛函对半径 $r$ 内的局部矩阵满足 $|\Omega_\ell(A)|\le C(1+r)^d\|A\|_{\rm op}$。确实在远大于 $r$ 的固定倍对称时空盒内对 (39) 条件化，给定盒外及中间面不属支撑的其它自旋，所得为 $\langle w_-,A w_+\rangle/\langle w_-,w_+\rangle$。两半盒正权向量之比在支撑各图样间的振幅由给定相同面钉扎后的正距条件赔率控制，故 $\|w_-\|_2\|w_+\|_2\le C\langle w_-,w_+\rangle$。再用 DLR 和 (38)。这是 [Huang，Lemma 33.4](https://hexagonmath.org/2612.02399v2) 的开层计算，也见[矩阵范数界](bootstrap.md) (35)。因此可以在算子范数指数局域的矩阵上逐层施加 $\Omega_\ell$。
+
+有
+$$
+             \lim_{\Lambda\uparrow\mathbb Z^2}
+                \frac{\Omega_\ell(H_\Lambda)}{|\Lambda|}=0           \tag{40}
+$$
+对正方形耗尽成立。事实上 [Huang，Theorem 17.4](https://hexagonmath.org/2612.02399v2) 将 $H$ 写成单站项和指数局域的逐边导数积分，离边界深度 $r$ 时，换成整格对应密度在 $\Omega_\ell$ 下只费 $C e^{-cr}$。可按半径逐格相减，矩阵差以算子范数估计，吸收 (38) 的多项式。故每站的极限是整格时间能量密度的泛函值。将每个算子增量改成上段开层盒的条件读数，在 $\ell$ 下完全不变，得到 [Huang，(33.10)–(33.11)](https://hexagonmath.org/2612.02399v2) 中对角应力的负值，常数略去。由该文 Theorem 33.7，中心化后的半径 $r$ 外预测为 $O(r^{-3})$。先截到半径 $r/2$，误差指数小。将截断读数条件化到 $r$ 的边界，DLR 保持泛函值，条件读数仍为 $O(r^{-3})$ 加指数小误差，因每份有限边界图样都有正概率。用 (38) 再令 $r\to\infty$ 即证。这里不能以 $d=3+\epsilon$ 作同一推导。
+
+### 两站的对数
+
+令 $a=\cosh(2\nu)=\coth(2K)$，$b=\sinh(2\nu)=1/\sinh(2K)$。在非对称表示 $U^{-1}TU=VU^2$ 下，对横向边 $e=ij$ 定义
+$$
+  M_e(t)=\log\big(e^{\nu(X_i+X_j)}e^{tW_{ij}}\big)-\nu(X_i+X_j).
+$$
+对数取正实谱上的实分支，矩阵相似于正定矩阵。令 $Y_i=X_iZ_i$，$\rho=\operatorname{arcosh}(a\cosh t)$，$r=\rho/\sinh\rho$，则
+$$
+ \begin{aligned}
+ M_e(t)
+   ={}& \big(rb\cosh t/2-\nu\big)(X_i+X_j)
+       +\tfrac12(t+ra\sinh t) Z_iZ_j\\
+     &+\tfrac12(-t+ra\sinh t)Y_iY_j
+       +\tfrac12 rb\sinh t\,(Y_i Z_j+Z_iY_j).                      \tag{41}
+ \end{aligned}
+$$
+因为 $X_iX_j$ 与两因子交换，在负子空间第一因子为一，对数为 $tW_{ij}$。在正子空间 $X_i=X_j$，两因子的积有行列式一、迹 $2a\cosh t$。对数等于该积减 $a\cosh t$ 后乘 $r$。乘回两个投影 $(1\pm X_iX_j)/2$ 即得 (41)。
+
+对于矩阵 $\widetilde A$，把 $U\widetilde A U^{-1}$ 代入 (39)，比值只剩 $(\widetilde A V)_{\sigma,\tau}/V_{\sigma,\tau}$。在内区，两站式逐站按
+$$
+      X_i\mapsto \cosh(2K)-\sigma_i\tau_i/b,\qquad
+      Z_i\mapsto\sigma_i,\qquad
+      Y_i\mapsto(\tau_i-a\sigma_i)/b
+$$
+替换，不同站取乘积。最后一式也由 $VZ_iV^{-1}=aZ_i+bY_i$ 得到。尤其 $Y_iY_j$ 给 $((1+a^2)u_1-2a u_2)/b^2$，而 $Y_i Z_j+Z_iY_j$ 给 $2(u_2-a u_1)/b$。故
+$$
+   \Omega_\ell(UM_e(t)U^{-1})
+        =\left(\frac{2\nu}{b}-r\cosh t+
+                      \frac{ra\sinh t-t}{b^2}\right)u_1
+                         +\frac{at-r\sinh t}{b^2}\,u_2 .             \tag{42}
+$$
+$U$ 此时是全强度的共轭，$t$ 仅为 $M_e$ 的参数。没有用多体自旋求和代替 (41) 的矩阵乘法。
+
+### 精确余项
+
+在任意横向强度定义
+$$
+  H^{(2)}(J)=-U\left(\nu\sum_i X_i+\sum_e M_e(J_e)\right)U^{-1},
+  \qquad
+  R_e=K\int_0^1
+       \partial_{J_e}\big(H-H^{(2)}\big)(sK)\,ds,                    \tag{43}
+$$
+$sK$ 表每条现有横向边均取 $sK$。$H-H^{(2)}$ 在零横向强度时为零，故全强度下恰等于 $\sum_e R_e$。$H^{(2)}$ 每项在共轭后仍有固定支撑，只加与原支撑相邻的横向边。按 Theorem 17.4，各 $R_e$ 有整格算子范数极限，截到距边 $m$ 的方片费用 $C e^{-cm}$。若横向图上 $e$ 是孤立单边分量，则 $R_e=0$，因该分量上的 $H$ 与 $H^{(2)}$ 对所有边强度恒同。故这里余项源于接触多条横键的部分。
+
+取 $t=K$ 时的 $r$，令
+$$
+  d_*=\frac{2(aK-r\sinh K)}{b^2},\qquad
+  e_*=-\frac{3\nu}{b}+2r\cosh K-\frac{2(ra\sinh K-K)}{b^2}.
+$$
+每站有两条横边，故由 (40)、(42)–(43)，取任一横向代表边 $e$，
+$$
+                 \boxed{\,d_* u_2-e_* u_1=2\Omega_\ell(R_e)\,}.       \tag{44}
+$$
+两系数严格正。确实 [Huang，Lemma 17.2](https://hexagonmath.org/2612.02399v2) 给 $0<K<1/4$，于是 $a>2$ 且 $r\le1$，从 $\sinh K\le K\cosh K$ 得 $d_*>0$。又因 $\rho\ge2\nu$，
+$$
+       \frac{2\nu/b}{\sqrt{1+\cosh^2(2K)\sinh^2 K}}
+               \le r\le 2\nu/b .
+$$
+下盖大于 $0.95(2\nu/b)$，且 $a/b^2=\sinh(4K)/2<0.59$、$\sinh K<0.26$。故 $e_*>(\nu/b)(-3+3.8-4\cdot0.59\cdot0.26)>0$。
+
+由 (44)，若某个低层对偶泛函在最近邻键上为零、对所有远键非负，则必有 $\Omega_\ell(R_e)\ge0$，且为零等价于面对角键也为零。该式给出一个可以逐横向方片逼近的几何修正，截断的泛函误差对 (38) 中固定常数的类至多 $C'e^{-c'm}$。它尚未证明这个余项在消掉最近邻后为零，也未排除能量三本身。

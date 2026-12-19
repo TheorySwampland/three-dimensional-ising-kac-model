@@ -624,6 +624,153 @@ for l in k:
 assert y > F(1,200)
 ```
 
+## 磁维数的显式下界
+
+还有一项不依赖温度公式的限制。它只使用 H Proposition 2.2、分离点极限与球面表示，以及普通的 Wick 和切换不等式。设 $p=2\Delta$，则
+
+$$
+                       \boxed{p-1>10^{-6}.} \tag{26}
+$$
+
+以下反设 $p=1+\varepsilon$，$0<\varepsilon\le10^{-6}$，仍用单位二点振幅。对四个分离点，记三个配对乘积为 $P_i$，定义
+
+$$
+ J=-\tfrac12\kappa_4,\qquad \psi=(P_1P_2+P_2P_3+P_3P_1)^{1/2}.
+$$
+
+比值 $J/\psi$ 是 Möbius 不变量。分母的选择使其在一对点趋近时具有介于普通配对和有界量之间的奇性。
+
+### 规则四面体下界
+
+先在单位三维球面 $\mathbb S^3\subset\mathbb R^4$ 上写二点为 $G(u,v)=|u-v|^{-p}$，用弦距和球面概率测度 $\omega$。这只是立体投影换坐标。取四个单位向量 $x_i$ 构成规则四面体，$x_i\cdot x_j=-1/3$（$i\ne j$）。对 $u,v$ 记 $a_i(u)=G(x_i,u)$，$H_{ij}(u,v)=a_i(u)a_j(v)+a_i(v)a_j(u)$。H (2.13) 给
+
+$$
+ \left(\int w(u)\prod_i a_i(u)\,d\omega(u)\right)^2
+ \le J\sum_{ij|kl}
+       \iint w(u)w(v) G(u,v)^2 H_{ij}(u,v)H_{kl}(u,v)\,d\omega(u)d\omega(v)
+ \tag{27}
+$$
+
+其中求和取任意两个不同配对。说明传递。先在欧氏空间取远离四点的紧支连续权，把 H 的格点权取为该权的格胞质量。两侧的磁单位相同。四个根与权保持正距，剩下的平方二点核可用 H 的 $|u-v|^{-2p_+}$ 控制，$p_+<3/2$，故极限可取。立体投影时若二点多乘两端各自的 $\lambda$，则 $J$ 多乘四个根的因子之积，把测度 $w\,d\omega$ 吸收每个积分点的四次反权即可保持 (27)。故可将权选为 $w=1/\prod_i a_i$，先避开根及投影极点再单调穷尽。
+
+此时左端是一，右端乘 $J$ 的因子由八项组成。每项为 $G(u,v)^2$ 乘 $|u-x_i|^p|u-x_j|^p|v-x_k|^p|v-x_l|^p$ 的积分，四个指标各用一次。设 $I_p=\iint G(u,v)^2\,d\omega(u)d\omega(v)$。以这个核归一化后的联合律的两边际均为 $\omega$。所以 Cauchy–Schwarz 给每项至多
+
+$$
+ I_p\,4^{2\varepsilon}
+       \int |u-x_i|^2 |u-x_j|^2\,d\omega(u)
+       =\frac{11}3 I_p\,4^{2\varepsilon}.
+$$
+
+末式用 $\int uu^\top\,d\omega=I_4/4$。弦距密度为 $(2/\pi)r^2\sqrt{1-r^2/4}$，故 $I_1=1$，而 $I_p-I_1\le(2/\pi)\int_0^1(r^{-2\varepsilon}-1)\,dr\le 3\varepsilon$。四面体上 $\psi=\sqrt3(8/3)^{-p}$，从而
+
+$$
+              m:=\sup\frac J\psi
+ \ \ge\ \frac{3(8/3)^p}{88\sqrt3\,I_p\,4^{2\varepsilon}}
+ \ >\ \frac{52}{1000}.                                      \tag{28}
+$$
+
+### 最大点处的曲率
+
+经 Möbius 变换把三点固定为边长一的等边三角形 $y_1,y_2,y_3$，余点记作 $x$。这可先把一点送至无穷远，再用相似变换移动另两点，最后逆用同一操作。记 $r_i=|x-y_i|$，于是 $P_i=r_i^{-p}$。以三角形中心为心、半径 $1/\sqrt3$ 的球反演固定三个 $y_i$，故取上确界时可将 $x$ 限于此闭球。$0\le J\le\min_i P_i$ 使比值在三个碰撞点连续补零。最大值在一个分离构形取得，也是全空间的局部最大。这里记空间 Laplace 算子为 $\mathscr L$。在该点
+
+$$
+                       -\mathscr L J\ge m(-\mathscr L\psi).    \tag{29}
+$$
+
+重排令 $r_1\le r_2\le r_3$，写 $r=r_1$，$z=r_3$，$a=r_1/z$，$b=r_2/z$，$S_t=1+a^t+b^t$，$D_0=1+a^3+b^3-ab$。几何给出
+
+$$
+ 0<a\le b\le1,\qquad 1/3\le b,\qquad
+ 1/\sqrt3\le z\le 2/\sqrt3,\qquad z^2 S_2\le2 .
+$$
+
+最后一个界由三点距离平方和为一加上三倍到中心的距离平方得出；$2r_2\ge1$ 给 $b$ 的下界。定义 $\theta_i=r_i^p/\sum_j r_j^p$，$\alpha_i=(1-\theta_i)/2$。直接微分，
+
+$$
+ \begin{aligned}
+ r^p\psi^2&=\frac{S_p}{(b z)^p},\\[2mm]
+ -r^2\frac{\mathscr L\psi}{\psi}
+   &=-p(p-1)\sum_i\alpha_i\,\frac{r^2}{r_i^2}
+       +\frac{p^2}{4 b^2 z^2 S_p}
+        \left(S_{p+2}-(ab)^p\frac{S_{2-p}}{S_p}\right).
+ \end{aligned}                                                  \tag{30}
+$$
+
+例如置 $u_i=(x-y_i)/r_i^2$，则 $\nabla\log\psi=-p\sum_i\alpha_i u_i$。二阶项中 $|u_i-u_j|^2=1/(r_i^2r_j^2)$ 的系数为 $p^2(\theta_k-\theta_i\theta_j)/4$，即得第二式。对任意 $0\le t\le1$ 和 $|q-1|\le10^{-6}$，$|t^q-t|\le10^{-6}$，由 $\sup_t t^q|\log t|=1/(e q)$。因此括号内至少 $D_0-6\cdot10^{-6}$，且 $D_0\ge 1+a^3-a>3/5$。用 $S_p\le S_1\le3$ 和 $z^2\le4/3$，得到
+
+$$
+ -r^2\frac{\mathscr L\psi}{\psi}\ge
+       \frac{999}{1000}\frac{D_0}{4b^2 z^2 S_1},\qquad
+ r^p\psi^2\ge\frac{999}{1000}\frac{S_1}{bz}.                       \tag{31}
+$$
+
+### 从二阶磁后裔估计 Laplace 算子
+
+取 $l=3/4$，以 $x$ 为球心、$R=l r$ 为半径作径向内积。记 $S$ 为单位球面上的中心磁点，$P_\mu$ 为平移生成元。二点核的球面平均中 $s^2$ 次系数为 $b_{0,1}(d)=p(p-1)/6$。它是 $\frac16\sum_\mu P_\mu^2 S$ 的模方，因 $\int n_\mu n_\nu\,dn=\delta_{\mu\nu}/3$。所以
+
+$$
+               \left\|\sum_\mu P_\mu^2 S\right\|^2=6p(p-1).
+$$
+
+置
+$Y=X(y_1)X(y_2)X(y_3)-\sum_i X(y_i)$。这里各项均作球外点列的径向向量，保留原坐标的场单位。等边条件使 $\langle X(x)Y\rangle=-2J$。求导时固定上述球，在中心附近移动内插入。由 Cauchy–Schwarz，
+
+$$
+ |\mathscr L J|\le\frac{\sqrt{6p(p-1)}}{2R^{2+d}}\,\|Y\| .            \tag{32}
+$$
+
+为控制 $\|Y\|$，将三个外点反演入球，写 $H_{ij}$ 为原第 $i$ 个外点与反演第 $j$ 个点的二点配对（含反演权）。此处 $H$ 只表示这一张矩阵，与 (27) 中的四行记号独立。由反演公式，
+
+$$
+ H_{ij}=\left[\frac R{\sqrt{(r_i^2-R^2)(r_j^2-R^2)+R^2|y_i-y_j|^2}}\right]^p.
+$$
+
+记 $\mathrm{per}\,H=\sum_{\pi\in S_3}\prod_i H_{i,\pi(i)}$。三点列自身的模方由六点 Wick 上盖为 $\mathrm{per}\,H+\sum_{ij}H_{ij}$，其中一条跨球配对时另两条边权各为一。三点列与第 $j$ 个单点的配对是 $\sum_i H_{ij}-2J_j$，这里 $J_j$ 是含反演权的四点负半累积量，故 $0\le J_j\le\min_i H_{ij}$。单点和的模方是 $\sum_{ij}H_{ij}$。展开抵消得
+
+$$
+ \|Y\|^2\le \mathrm{per}\,H+4\sum_j\min_i H_{ij}
+                           \le \mathrm{per}\,H+12.                 \tag{33}
+$$
+
+第二步用非对角元 $H_{ij}\le1$。抵消的用处是 $r\to0$ 时可避免单独支付 $H_{11}$。
+
+再设 $k=l/(1-l^2)=12/7$。对所有指标有 $H_{ij}\le(kr/(r_ir_j))^p$。恒等排列及交换二、三的排列每项至多 $(k^3a/(b^2z^3))^p$。交换一、二及交换一、三的两项分别至多 $(ka/z)^p,(ka/(b^2 z))^p$。另两个循环每项至多一。各底数小于 $1000$，故 $p$ 次幂至多为原数的 $1.001$ 倍。由此
+
+$$
+ \|Y\|^2\le 1.001\left[\frac{2k^3a}{b^2z^3}
+                        +\frac{ka(1+b^{-2})}{z}+14\right].        \tag{34}
+$$
+
+### 二元有理比较
+
+将 (28)–(34) 合用，注意 $R^{4+p}=l^{4+p} r^{4+p}$，$l^{p-1}>0.999$。设 $T=2/(1+a^2+b^2)$，则 $z^2\le T$ 且 $z<6/5$。代入得到
+
+$$
+ \varepsilon\ge
+ \frac{4\,(52/1000)^2 l^5 (99/100) D_0^2}
+ {96 S_1\left[2k^3a b^3 T+k a(b^3+b^5)T^2+(84/5)b^5 T^2\right]} .
+ \tag{35}
+$$
+
+右侧在整个三角形 $0<a\le b\le1$ 严格大于 $10^{-6}$，矛盾。下列有理比较用 $32$ 等分区间，$a,b$ 在代码中为所在小格的上端，$u,v$ 为下端。取分子的下盖和分母的上盖即可。
+
+```python
+from fractions import Fraction as F
+N=32
+l=F(3,4)
+k=F(12,7)
+for i in range(1,N+1):
+    for j in range(i,N+1):
+        a, b = F(i,N), F(j,N)
+        u, v = F(i-1,N), F(j-1,N)
+        ds = 1+u**3+v**3-a*b
+        sz = 1+a+b
+        z2 = 2/(1+u**2+v**2)
+        q = 2*k**3*a*z2*b**3+k*a*(b**3+b**5)*z2**2+F(84,5)*z2**2*b**5
+        assert ds>0
+        assert 4*F(52,1000)**2*l**5*F(99,100)*ds**2 > F(96,10**6)*sz*q
+```
+
 ## 解释边界
 
 证明 (3) 只需在所有充分大的 $n$ 上取得共同正裕量。也可只沿一条趋于无穷的 $n$ 子列证明同一严格裕量，因为 (2) 已给全极限。上面的 $O_m(n^{-\eta})$ 只负责有理化，未给 (5) 的有效速度。尚不能以一次有限盒计算声称 (G) 成立。

@@ -663,3 +663,193 @@ $$
 因此先令 $n\to\infty$，再令 $L$ 及 $K/L$ 趋于无穷，取对角选择，可得 (30)，甚至可以取 $P_n=h_n A_{D_n}$。这个预测是线性的、单调的，四次矩界由 Wick 上盖给出。两项的必要性均得证。
 
 可按尺度更换的版本说明真正需要比较的对象。一个尺度上只需预测一枚盒的平均值，允许任意非线性，且该预测要在**同一个平移不变耦合**下适用于全部平移。没有证明这种预测在任意真正远邻核上存在。
+
+## 有限图回归的同阶微分归约
+
+以下给出一个独立的有限图结果。它针对用正星形辅助自旋估计磁回归系数时遇到的符号问题，不能单独识别两个连续极限。
+
+在有限零场二体铁磁图上写 $G_{ij}=E\sigma_i\sigma_j$，$D=G^{-1}$，$Q_{ij}=-D_{ij}$ 仅用于 $i\ne j$。所有正键强度有限，故全支撑且 $G$ 正定。$P$ 为到所有一次自旋的正交投影。对三点集 $A,B$，写
+$$
+ \sigma_A=\prod_{a\in A}\sigma_a,\qquad
+ \beta(A)=D E[\sigma\sigma_A],\qquad
+ r_A=(1-P)\sigma_A,\qquad R(A,B)=E[r_A r_B].
+$$
+重复三标约去重复对后只余一个自旋，约定其 $r$ 为零。
+
+**命题。** 固定允许边集 $E$。若每一张只在 $E$ 上取非负边权的图，对其中分别独立的两个三点集 $A,B$ 均有 $R(A,B)\ge0$，则在同一整个图族上同时有
+$$
+    R(A,B)\ge0\text{ 对所有三点集},\qquad
+    \beta_i(A)\le0\ (i\notin A),\qquad Q_{xy}\ge J_{xy}\ (x\ne y).
+                                                                    \tag{33}
+$$
+独立指各组三点内部没有正键，允许两组相交。该归约不增加站数。
+
+**有限范围。** (33) 在全部至多六站图上成立。此外，对任意至多八站且最大度至多三的图，有 $Q_{xy}\ge J_{xy}$。这里只按全图总点数计。含任意多隐藏站的六点边缘不在第一个断言之内。
+
+### 同一站集上的三个微分式
+
+令 $v_i=\sum_jD_{ij}\sigma_j$，则 $E[v_i\sigma_j]=\mathbf1_{i=j}$。对边 $ij$ 求导记作 $\partial_{ij}$，每插入一条边只需和 $\sigma_i\sigma_j$ 作协方差。由 $\partial D=-D(\partial G)D$ 及残差和一次自旋正交，有
+$$
+ \begin{split}
+ \partial_{xa} Q_{xy}
+  &=\mathbf1_{a=y}D_{xx}+\sum_{k\ne x,a}D_{xk}\beta_y(\{k,x,a\})
+                                      -D_{xy}G_{xa},\\
+ \partial_{ij}[-\beta_i(A)]
+  &=\sum_{k\ne i,j} Q_{ik} R(\{k,i,j\},A)\qquad(i\notin A),\\
+ \partial_{ab} R(A,B)
+  &=-[G_{ab}+\beta_c(A)]R(A,B)
+              -\sum_{i\notin A}\beta_i(A) R(\{i,a,b\},B),
+                      \qquad A=\{a,b,c\}.
+ \end{split}                                                        \tag{34}
+$$
+第一式展开 $E[v_x v_y\sigma_x\sigma_a]-D_{xy}G_{xa}$。第二式先得 $\partial_{ij}\beta_i(A)=E[v_i\sigma_i\sigma_j r_A]$，再去掉重复标。第三式求导时，残差本身的导数是一次读数，故只余 $E[\sigma_a\sigma_b r_A r_B]-G_{ab}R(A,B)$。其中原三次项乘 $\sigma_a\sigma_b$ 后也是一次读数，正好消去。
+
+在任意固定紧耦合盒上，令 $e$ 为 (33) 所有违反量正部的最大值。矩阵、投影及其系数一致有界。GKS 给出端点界
+$$
+    \beta_y(\{y,p,q\})-G_{pq}
+     =\sum_{k\ne y}D_{yk}\operatorname{Cov}(\sigma_y\sigma_k,\sigma_p\sigma_q)
+     \le C e .
+$$
+于是第一式在 $a\ne y$ 时把 $k=y$ 与末项合并，其余乘积各有下界 $-Ce$。当 $a=y$ 时，用端点上界及 $\sum_kD_{xk}G_{kx}=1$ 得导数至少 $1-Ce$。第二式右端至少 $-Ce$，第三式去掉对角的有界倍数后至少 $-Ce$。
+
+对第一式从 $x$ 孤立起，同时放大所有 $x$ 的入边。对第二式从 $i$ 孤立起，同时放大所有 $i$ 的入边。初值均为零。对第三式从 $A,B$ 内所有边都为零起，同时放大这些内边，每一条只计一次。初值由假设非负，对角项用积分因子消去。以 $E(t)$ 记总耦合至多 $t$ 的图上 $e$ 的上确界。在每条线段上用实际总耦合参数化，三式给 $E(t)\le C\int_0^t E(s)\,ds$。Gronwall 给 $E=0$。
+
+### 减少独立三点集的模板
+
+作总点数归纳。若 $x\in A\setminus B$ 度至多二，给定其余点后 $\sigma_x$ 的条件均值为邻点自旋的非负线性组合。两邻强度 $u,v$ 时，第一系数是 $[\tanh(u+v)+\tanh(u-v)]/2$，另一个交换 $u,v$。消去 $x$ 至多增添一条非负边。$\sigma_B$ 对其余一次自旋作回归后也已与 $\sigma_x$ 正交，所以 $R(A,B)$ 化成小图中对应三标残差的非负线性组合。
+
+若 $x\in A\cap B$ 是叶子，写 $\sigma_x=t\sigma_p+\varepsilon$，$t=\tanh J_{xp}$，$E[\varepsilon\mid\text{其余点}]=0$，条件方差为 $1-t^2$。令 $F,G$ 为两个三元乘积各自去掉 $\sigma_x$ 后的二元乘积。则
+$$
+   R(A,B)= t^2\langle(1-P')\sigma_p F,(1-P')\sigma_p G\rangle
+                           +(1-t^2)\operatorname{Cov}(F,G)\ge0,
+$$
+其中 $P'$ 为小图一次投影。第二项用 GKS。共有孤立点只留第二项。
+
+对不超过六个点的图，若交集大小为一，共有点度至多一。若交集大小为二，除四个标点外至多两点。若交集为空，只有六点情形，且每个点必须连到对面全部三点，否则使用独占低度点的消元。相同三点集只需平方非负。因而只余下述两个模板。
+
+### 两个共同点
+
+设 $A=\{a,b,c\}$，$B=\{a,b,d\}$，其余点为 $p,q$，不足时添孤立点。独立性保证给定 $\sigma_p,\sigma_q$ 后，$a$、$b$、$\{c,d\}$ 三块互相独立。令 $S=\sigma_a\sigma_b$、$T=\sigma_p\sigma_q$。对 $i=c,d$ 写
+$$
+  \sigma_i=m_i+\varepsilon_i,\quad
+  m_i=u_i\sigma_p+v_i\sigma_q,\quad u_i,v_i\ge0.
+$$
+线性性由翻号得，非负性由单调性得。分量 $Sm_i$ 与 $S\varepsilon_j$ 分属正交子空间，前者只读 $a,b,p,q$，后者给定这些点均值为零。一次投影也按这两个子空间分解，后一空间的投影只用 $\varepsilon_c,\varepsilon_d$。
+
+前一部分只需求四点边缘中 $S\sigma_p,S\sigma_q$ 的投影残差。积掉 $c,d$ 仅在两端 $p,q$ 产生非负二体耦合，故归纳适用。再将后一部分按
+$$
+ S\varepsilon_i=(S-E[S\mid T])\varepsilon_i+E[S\mid T]\varepsilon_i
+$$
+正交分解。第一项已与全部一次自旋正交，其交叉内积是 $E[\operatorname{Var}(S\mid T)E(\varepsilon_c\varepsilon_d\mid T)]\ge0$，用条件 FKG。第二项对 $\varepsilon_c,\varepsilon_d$ 回归后，其残差矩阵等于
+$$
+   (E[S\mid T=+]-E[S\mid T=-])^2 (L_+^{-1}+L_-^{-1})^{-1},
+   \qquad L_\pm=E[\mathbf1_{T=\pm}\varepsilon\varepsilon^{\mathsf T}].
+$$
+这是将两种 $T$ 的值分别代入正规方程所得的平行和公式。两个 $L_\pm$ 都是二阶正定矩阵，非对角非负，故两逆矩阵的和非对角非正，再求逆即有非负交叉项。此模板完成。
+
+### 完全二部图的整数证书
+
+给 $K_{3,3}$ 的两半依次标为 $A=\{0,1,2\}, B=\{3,4,5\}$，写 $t_e=\tanh J_e$。对偶集 $S$ 定义
+$$
+       H_S(t)=\sum_{L\subset E:\partial L=S}\prod_{e\in L}t_e .
+$$
+行标表 $I$ 取六个单点再接 $A$，列表 $J$ 取六个单点再接 $B$。由高温展开和 Schur 补，
+$$
+   N(t)=\det[H_{I_i\triangle J_j}(t)]_{0\le i,j\le6}
+                =H_\varnothing(t)^7\det G\ R(A,B).
+$$
+每个变量次数至多七。令某一 $t_e=\pm1$，该边两端对应的两行相等或相反，因为在均匀自旋求和中因子 $1+t_e\sigma_x\sigma_y$ 只允许一种端点关系。因此
+$$
+     P(t)=N(t)\Big/\prod_e(1-t_e^2)
+$$
+为整系数多项式，每个变量次数至多五。置 $w_e=t_e/(1-t_e)$。精确计算结果如下。
+
+| 多项式 | 正系数数 | 负系数数 | 最小系数 | 最大系数 |
+| --- | ---: | ---: | ---: | ---: |
+| $P(t)$ | 32448 | 29120 | $-40$ | 37 |
+| $\prod_e(1+w_e)^5 P((w_e/(1+w_e))_e)$ | 5807395 | 0 | 0 | 244418784 |
+
+以下是完全确定的复算算法。所有数表用九个下标，每个下标取 $0,\ldots,5$，每一个坐标方向分别操作。可以在素数 $q=2^{61}-1$ 下计算。每个 $H_S$ 含 $2^{9-6+1}=16$ 项，故 $N$ 的系数绝对值和至多 $7!\,16^7$。除去所有 $1-t_e^2$ 后任一系数均为 $N$ 的不同系数之和，故用模 $q$ 的中心代表恢复精确整数。算得 $P$ 全部系数绝对值之和为 $213888$。换元后每个系数的绝对值至多 $213888\cdot10^9<q/2$，因为每方向的二项式系数至多十，故亦无回绕。
+
+```text
+r = [2, -2, 3, -3, 4, -4]
+V[i,j] = r[i]^j                         (0 <= i,j <= 5)
+for u in {0,...,5}^9:
+    t[e] = r[u[e]]                      (edges in row order)
+    H[0..63] = 0
+    for L in subsets(E):
+        H[boundary(L)] += product(t[e] for e in L)
+    C[u] = det(H[I[i] xor J[j]]) / product(1-t[e]^2 for e in E)
+for axis in 1..9:
+    on each line x of C parallel to axis:
+        replace x by inverse(V) times x
+read the first row of the table from C
+for axis in 1..9:
+    on each line x of C parallel to axis:
+        for i in 1..5:
+            for j in i,i-1,...,1:
+                x[j] += x[j-1]
+read the second row of the table from C
+```
+
+计算中可对网格点分别置换两半的三个顶点来复用行列式。变换在六单点行列上同步置换，两个三点标不变。也可对 $\prod_e(1+t_e\sigma_x\sigma_y)$ 作归一化 Walsh 变换来同时生成全部 $H_S$。第二轮每一条线上做的是 $t^j\mapsto w^j(1+w)^{5-j}$ 的系数变换。非负性给 $R(A,B)\ge0$，配合 (34) 完成六站以内所有权重的归纳。
+
+### 两枚三度站及范围
+
+对任意非邻接点 $x,y$，若两者度数都至多三，给定余点后二者独立。三度站的条件均值为邻点的一次组合减去 $v_x\sigma_{N(x)}$，其中 $v_x>0$。三条强度为 $r,s,t$ 时，四倍的 $v_x$ 等于
+$$
+  \tanh(r-s+t)-\tanh(r-s-t)-\tanh(r+s+t)+\tanh(r+s-t)>0 .
+$$
+低度站取 $v_x=0$。两站积掉后余图仍为零场二体铁磁图，由三端消元可知。向余点的一次自旋作回归，两个残差内积恰为 $v_xv_y R(N(x),N(y))$，故余点至多六个时非负。对 $x,y$ 的二阶 Schur 补求逆，给 $Q_{xy}\ge0$。
+
+对总点至多八、最大度至多三的图，最后还须处理正边。可在 (34) 第一式中只取 $a=y$，沿 $J_{xy}$ 自零积分。此时只需端点界，其误差只用 $\max(J_{ij}-Q_{ij})_+$ 控制。起点的非负性刚已得到，按相同总耦合 Gronwall 即给 $Q_{xy}\ge J_{xy}$。
+
+对更大的图，(34) 所列的独立三点集条件仍然是充分条件。六点证明没有处理任意数目的额外站，且将高次站拆成强正键连接的低次站会增加总点数，不能据此直接得到任意图的逆矩阵符号。
+
+### 不限总点数的圈秩范围
+
+事实上对每个连通分量的圈秩 $\ell=|E|-|V|+1\le5$ 的任意有限图，可得更强的
+$$
+       Q_{xy}\ge F_{G_{xy}}(J_{xy}),\qquad
+       F_g(u)=\frac{\sinh(2u)}{2(\cosh(2u)-g\sinh(2u))}\ge u
+                       \quad(0\le u\le\operatorname{arctanh}g).       \tag{35}
+$$
+以下给出从三度图补回二度站所需的定量步骤。
+
+先固定一张已知所有非负耦合下 $Q\ge0$ 的图。除 $xy$ 外固定各边，将直接键强度 $u$ 从零增加。设 $g=G_{xy}$，则 $g=\tanh(H+u)$，$r=\tanh H$ 是无直接键时的相关。余点 $I$ 给定 $x,y$ 的均值是 $p\sigma_x+q\sigma_y$，$p,q$ 逐项非负且不随 $u$ 变化。记条件协方差的平均为 $C(g)$。分块求逆给
+$$
+ Q_{xy}=\frac{g}{1-g^2}-L(g),\quad
+ L=p^{\mathsf T} C^{-1}q,\quad
+ C^{-1}p=Q_{Ix},\quad C^{-1}q=Q_{Iy}.
+$$
+由随机流换源，
+$$
+   \operatorname{Cov}(\sigma_x\sigma_y,\sigma_i\sigma_j)
+               \ge |G_{xi}G_{yj}-G_{xj}G_{yi}| .
+$$
+确实，以四源和无源双流为参考，三种二点乘积分别等于四点乘某个配对连通的概率。四点全通部分在右端相消，两种不同配对的剩余质量之差不超过其和。重复点情形直接成立。从 $E\sigma_i\sigma_j$ 的导数扣除条件均值的乘积项即得
+$$
+ C'_{ij}(g)\ge |p_i q_j-q_i p_j|-p_i q_j-q_i p_j\ge-2q_i p_j .
+$$
+所以 $L'\le2L^2$，$0\le L(r)\le r/(1-r^2)$。解标量比较得
+$$
+           L(g)\le\frac{r}{1+r^2-2rg}=F_g(H).
+$$
+因 $g/(1-g^2)-F_g(H)=F_g(u)$，(35) 已证。另记 $h=\operatorname{arctanh}g$，有 $F_g(0)=0$ 且 $F_g'(v)=\cosh^2 h/\cosh^2(h-2v)$。导数在 $[0,h]$ 上至少为一，关于中点对称且向中点增加。定长积分在靠端点时最小，故 $F_g(u+v)\ge F_g(u)+F_g(v)$ 对 $u,v\ge0$、$u+v\le h$ 成立。
+
+现在消去一个度二站 $z$，其邻点为 $x,y$，写 $s=\tanh J_{zx}$，$t=\tanh J_{zy}$，$u=\operatorname{arctanh}(st)$。消元把 $xy$ 边加上 $u$。令
+$$
+    p=\frac{s(1-t^2)}{1-s^2t^2},\qquad
+    q=\frac{t(1-s^2)}{1-s^2t^2},\qquad
+    d=1-p^2-q^2-2pqG_{xy}.
+$$
+此时 $E[\sigma_z\mid\sigma_{\ne z}]=p\sigma_x+q\sigma_y$，残差方差为 $d$。分块求逆给
+$$
+    Q_{zx}=p/d=F_{G_{zx}}(J_{zx}),\qquad
+    Q_{xy}=Q^{\rm red}_{xy}-pq/d=Q^{\rm red}_{xy}-F_{G_{xy}}(u).
+$$
+交换 $x,y$ 给另一条直接键，$z$ 到其它点的 $Q$ 为零，其余旧点对不变。上面的超加性使 (35) 从小图传回。度一、零的情形只需令一条或两条耦合为零。
+
+因此对最大度三且三度站至多八个的图，可连续消去所有度低于三的站。度数不会增加，最终要么消空，要么至多剩八站，均已证明 (35)。最后对一般连通图先删去叶子，非空时余图最小度至少二。将每个度数 $d>3$ 的站拆成 $d-2$ 枚三度站组成的路径，原有邻边按剩余度数分配，路径内部给强正耦合。新图三度站数为 $\sum_v(\deg v-2)=2\ell-2\le8$。保留每条路径的一枚代表，对逆矩阵取 Schur 补时逐点消去只会从余下非对角项减去非负数。内部耦合送无穷，代表站边缘趋于原图，相关矩阵的极限正定，故原图 $Q\ge0$。原强度任意，再用本节第一段得 (35)，删去的叶子也可补回。
+
+此范围含任意长度的二度链和树枝，圈秩仍有统一上限。三维立方格在增大的盒中不满足这一上限。

@@ -638,6 +638,380 @@ $$
 $$
 取 $L=C_*R$ 使系数小于 $1/2$，迭代至剩余距离在 $[L,4L]$，用临界上界得 (26) 的指数上盖。下盖直接用 (5) 将半径 $R$ 的已知下界沿间隔 $r$ 的短步移到 $y$。沿最大范数不降的格路，每步只损一个常数，至多 $C |y|/R$ 步。二阶矩长度由内区稳定性、临界行和及该指数上界立即得到，证毕。
 
+
+## 高温侧的热响应
+
+仍以 (25)–(26) 的 $R=R(u)$ 为准。写 $D_u(z)=\operatorname{Cov}_{K^{(u)}}(\varepsilon_0,\varepsilon_z)$，$e(u)=\langle\varepsilon_0\rangle_{K^{(u)}}$。则
+$$
+ \begin{aligned}
+ D_u(z)&\asymp p(1\vee |z|)^2 && (|z|\le R),\\
+ c p(R)^2 e^{-C|z|/R}&\le D_u(z)\le C p(R)^2 e^{-c|z|/R}
+                                      && (|z|\ge R),\\
+ c p(R) e^{-Cs/R}&\le p^{(u)}(s)\le C p(R)e^{-cs/R}
+                                      && (s\ge R).
+ \end{aligned}                                                       \tag{36}
+$$
+$D_u$ 在任意固定的两枚有界跨度非退化短键上也有上述估计，常数可依赖跨度界。特别地，与 [Goel 的高温热容指数，第 2 节](https://hexagonmath.org/pdf/2612.04100v1#page=4) 相应，得不预设指数的比较
+$$
+ \begin{aligned}
+   -\chi'(u)&\asymp\chi(u)\mathcal T(R)\asymp\chi(u)/u,\\
+    -e'(u)&\asymp \sum_z D_u(z)\asymp
+      \mathcal B(R):=\sum_{s\le R,\ s\text{ 二幂}}s^3p(s)^2 ,\\
+       e(0)-e(u)&\asymp u\mathcal B(R).
+ \end{aligned}                                                       \tag{37}
+$$
+若改用所有耦合加权的单站能量，(37) 后两行同样成立。没有由这些式子判定临界热容是否发散。
+
+### 贯穿簇数的条件尾
+
+先将 (9) 中的常数改进为 $C_\eta\le C\eta^{-C}$。所需的事实是该证明中的 $N$ 满足
+$$
+                \Pr(N\ge j\mid 8B\text{ 外的无号记录})
+                              \le C e^{-cj} .                        \tag{38}
+$$
+在半径 $2Ls$ 的厚壳上先取半径 $\ell$ 为 $Ls$ 的小固定倍数，令 $J=Q_{\delta\ell}(z)$，$U=Q_\ell(z)$。$z$ 在该壳上。若有沿 $U$ 的实 $D$ 路从 $J$ 走到 $U$ 的内厚圈，则已穿越半径 $\ell/2$。由 (6)，给定 $U$ 外无号记录，概率至多 $C\delta^\alpha$。取 $\delta$ 足够小使其小于 $1/2$。有界小半径另用站数上界。
+
+按固定站序扫描 $J$。遇未定 $E$ 站只揭域标。遇 $D$ 站，揭出它只沿 $U$ 取边的整个 $D$ 分量，连同其站至外部的实键状态。若到达内厚圈，计一次成功。一次完整揭示以后，余下任一个贯穿事件的条件概率仍至多 $1/2$。为说明这一点，已揭 $D$ 分量触及的外部 $D$ 端按实连接合并，内部未揭部分与该分量之间的键全闭。每条这样的闭键仅在余站取 $D$ 时付 $e^{-2K_e^{(u)}}$，其余代价不依赖未揭记录。余站中的已知 $E$ 标签按反向序只降低 $D$ 事件。于是去掉这些惩罚和已知 $E$ 条件，补回删站，把外端全移为 $D$ 并接线，都只增该事件，(6) 的相同上盖适用。这里概率界针对之后是否还有成功的一整个事件，没有对未扫描站逐个相加。
+
+从每次成功时刻继续扫描得 $J$ 碰到 $j$ 个不同的 $U$ 内局部贯穿分量的概率至多 $2^{-j}$。用固定个这样的 $J$ 覆盖中圈，$N$ 所计不同分量必在某个 $J$ 贡献相应比例的不同局部分量，得 (38)。在 (9) 的证明中取截断数 $C\log(2/\eta)$，密度代价 $2^{O(N+1)}$ 即为 $\eta^{-O(1)}$。此证明也适用于 $K^{(u)}$，只要求临界接线的上界。
+
+### 远端估计
+
+取 $r$ 为 $R$ 的足够小固定倍数。相距 $d\ge R$ 的两个 $r$ 盒分别接线，两端二点至多
+$$
+               C G_u(x-y)/q_r\le C e^{-c d/R},
+$$
+$x,y$ 为两盒中心。先在一盒已接线的图上对另一盒用 (5)，再在原图对第一盒用 (5)。这允许用任意固定个这样的盒组成各端，条件是两组之间有上述间距。确实整组接线的二点等于一组接线、另一组钉正的磁化。对钉正端用 GHS 次可加性拆开，交换两组再拆开即可。故分离的两组有界函数协方差至多 $C e^{-cd/R}$ 乘两上确界，由两组记录的相对密度比较，固定倍 $R$ 距离直接用平凡上盖即可。
+
+将两能量端分别居中投到 $r$ 级厚圈，以 (28) 各付 $C p(R)$，得 (36) 第二行的上盖。将 $Q_{C_0r}$ 与半径 $s$ 的整厚圈接线，可先以 $O((s/r)^2)$ 个 $r$ 盒覆盖后者，仍有 $C e^{-c s/R}$ 的上盖。$p^{(u)}(s)$ 保留内端至 $r$ 的双臂及外部的一域贯穿，取 $C_0$ 大固定，内外相对密度比较及 (6) 所用的外端全同域单调性给出第三行上盖。
+
+对下盖，在两能量对周围取半径 $\asymp r$ 的两处向外避锥窗，局部截断半径为 $r$ 的大固定倍数但远小于 $R$。按 (28)、固定倍率比较与两组记录密度，联合率 $\gtrsim p(R)^2$。把 (13) 的两枚接合盒和四条管改为宽度 $\asymp r$、长度 $O(d)$ 的构形。可沿两端中心连线方向平移，在一条与此线有固定夹角的坐标方向上分开正负两管，中点的两接合盒沿该坐标分置。各端先向分开的方向走，连线方向取最大坐标投影来保持不同端的管相互分离。末端两窗在各自接合盒内仍分开 $\asymp r$。起始避锥轴可按这个坐标方向选取，因为向外初值对任意有界端对成立。
+
+每根管分 $O(1+d/r)$ 段作受限移动，每段只损固定倍数。到达四窗时下盖为 $c p(R)^2 e^{-C d/R}$，而 (9) 中的必要条件取两端只走出各自起始窗尺度的一半，概率至多 $C p(R)^2$。因而可取 $\eta=c' e^{-C' d/R}$，先扣掉下盖的一半，再按 (38) 的多项式代价接合第一域。第二域全图接合仅需固定代价，得 (36) 的远端能量下盖。所有移动和接合只在 $r$ 的固定倍数内调用完整小盒估计。相同推导对 $d\ge\lambda R$ 也适用，先依 $\lambda$ 再缩小 $r/R$。较近的能量对用 (28) 和局部 (3)。有界距离的重合短键方差由有限能量下盖，有公共站的两条短键可用公共站所属一域、其余两站在另一域的有界路径给出下盖。
+
+最后把第二枚能量对放在 $3s e_1$，用已得下盖和分离根上界。必要条件为第一对走出半径 $s$、第二对走出半径 $r$ 的两组双臂，联合率至多 $C p^{(u)}(s)p(R)$。这就证明第三行下盖。结合单调性与 (28)，还有 $p^{(u)}(s)\asymp p(s)$ 于 $1\le s\le R$。
+
+### 导数和积分
+
+(37) 中的 $-e'(u)$ 是对实际短键协方差的非负加权和，微分同 (29)。由 (36) 逐壳求和，远尾至多 $C R^3p(R)^2$，得第二行。$e(u)$ 在零的连续性由 GKS 和自由耗尽得到。积分的下盖直接留 $[u/2,u]$，上盖将 $s>R$ 的二幂项在温差 $v\le C/\mathcal T(s)$ 上积分即可，因为 $R(v)\ge s$ 蕴涵这个限制。总额至多 $C\sum_{s>R}p(s)\lesssim p(R)\lesssim u\mathcal B(R)$。
+
+对第一行用 (29)。下盖在 $x,y$ 相互以及离原点的距离都为 $R$ 的小固定倍数的两体盒求和，用 (3) 与 (28)，得到 $c R^6 q_Rp(R)$。上盖要估计
+$$
+              \sum_{x,y}\operatorname{Cov}_u(\varepsilon_0,\sigma_x\sigma_y).
+$$
+按对称性令 $s=1\vee|x|\le d=1\vee |y|$。单项至多
+$$
+                     C\,p(\min(s,R)) q_{\min(d,R)}\, e^{-c d/R}.   \tag{39}
+$$
+若 $s$ 为 $\min(d,R)$ 的小固定倍数以下，先将居中能量和 $x$ 分别投到 $s$ 的小固定倍径，其奇乘积再投到 $\min(d,R)$ 的小固定倍径，付 $C p(s) g_{\min(d,R)}$。$s$ 有界时从原奇乘积开始即可。$y$ 的单站投影付 $C g_{\min(d,R)}$。若 $s$ 较大且 $x,y$ 近，令 $h=1\vee|x-y|$，先用两磁点预测的乘积减均值，再作偶投影，费用为
+$$
+ C q_h\,p(\min(d,R))/p(h)\lesssim q_{\min(d,R)}
+$$
+由 (1)，能量端另付 $C p(\min(d,R))$。其余情形三个端点可分别投影。$d\gg R$ 时总有一组与其余组分离 $\gtrsim d$，一个单磁端或居中能量端本身均值为零，故远端估计给指数因子。这证明 (39)。对 $s,d\le R$ 用 (4) 逐层求和，$d>R$ 用指数因子，合计至多 $C R^6 q_R p(R)$，证 (37)。
+
+
+## 有序侧的自发磁化
+
+现在取 $(1+u)K$，$u>0$ 小，仍按 (25) 选 $R=R(u)$。用 $m_+(u)$ 表零场正相的自发磁化。下述结论另用[局部正温变的全正臂估计](finite.md)，将其准确列为输入。对充分小常数 $c_0>0$，
+$$
+    0\le v\le u,\quad 1\le s\le c_0R
+             \quad\Longrightarrow\quad a_s^+((1+v)K)\le C g_s .     \tag{40}
+$$
+则与[Goel 的自发磁化指数及鬼点切口，§§3–6](https://hexagonmath.org/pdf/2612.04098v1#page=12)相应，有
+$$
+                             m_+(u)\asymp g_R .                      \tag{41}
+$$
+若临界指数如 (26) 后所列，则 $\beta_{\rm mag}=\Delta/(3-E)$。这里不要求有序相在零场的截断二点已知指数衰减，也不使用格点红外界。以下用有限环面上的小正外场处置切口之外的贡献，并用固定厚度的局部双臂试验处理任意大的半径。
+
+### 局部接线估计
+
+先在没有外场的 $(1+v)K$ 上工作。在有足够宽完整缓冲的任意有限零场铁磁宿主中，距为 $s\le c_* R$ 的内部两点有双向 $q_s$ 比较。下界保留临界自由内盒，上界对两端各投到半径为 $s$ 小固定倍数的厚圈，用 (40)。由[内点证明 (4)–(5)][ann]的最大点与二访估计，(5) 第一项的局部 Harnack 成立。
+
+为说明 (5) 其余项及两端接线的上界，取 $W=Q_r$。在 $W$ 上施加任意非负场 $H$，另取
+$$
+ f=\sum_{s=2^j r,\ j\ge4}
+             t_s\frac{\mathbf1_{Q_s\setminus Q_{s/2}}}{s^3g_s},
+ \qquad 0\le t_s\le1 .
+$$
+只取有限多个壳，均在 $c_0R$ 的充分小固定倍之内，并要求它们外部有足够宽的完整缓冲。记 $P$ 为相对零场的对数配分。沿[壳预算][shell]，在半径 $3r$ 的分隔厚圈，$H+f$ 的磁化至多 $C g_r$，由 (40)、GHS 和 $\sum_s g_s\lesssim g_r$。将该圈分成直径为 $r$ 的小固定倍数的补丁，内点下界及[有限补丁费用 (3)][patch]得 $P(H+f)-P(H)-P(f)\le C$。小半径直接用删去分隔厚圈附近的键，费用有界。$P(f)\le C\sum_s t_s^2$，因为同阶壳用行和，跨壳的交叉项系数为 $O(g_s/g_l)$，$s\ge4l$。凸性给
+$$
+ \sum_s t_s\frac{\sum_{i\in Q_s\setminus Q_{s/2}}m_H(i)}{s^3g_s}
+                              \le C+C\sum_s t_s^2 .
+$$
+先单壳后按各系数的小固定倍数选 $t_s$，送 $H$ 至全正钉住，得到各壳归一平均的平方和有界。对接线图中 $W$ 的公共点到各壳点的二点，用已得局部 Harnack，故半径 $3s/4$ 厚圈上磁化的最大值也至多为壳平均的固定倍数。
+
+取足够多固定个壳，必有一枚这样的厚圈 $F$ 满足 $\max_F m_W\le\epsilon g_s$。这在 $r\le c_*R$、$c_*$ 足够小时有效。若 $x$ 在完整缓冲之外，接线图中 $i\in F$ 到 $x$ 的二点至多 $G(i,x)+m_W(i)m_W(x)$，由 GHS。[正补偿分隔 (5)][patch]遂给
+$$
+ m_W(x)\le \frac{2\epsilon}{c g_s}\max_{i\in F}G(i,x)
+                                +\frac{2\epsilon^2}{c}m_W(x).
+$$
+吸收末项，再用局部 Harnack，得到 (5) 的单端去接线。若外圈已整体接成一点，中心到它的二点由 (40) 控制，故 $Q_r$ 与 $Q_s^c$ 的接线二点至多 $C g_s/g_r$，$s\gg r$，$s\le c_*R$。这些证明还说明，只要在更大固定比例内有完整邻域，全部估计与剩余外图无关。
+
+因此 (6)–(15) 均在 $c_* R$ 以内的局部情形成立，必要时再缩小 $c_*$。可以在边长为测试尺度的大固定倍数的无场环面上定义 $p^{[-v]}(r)$。对同一局部事件，任意有完整缓冲的其它宿主所得值与之可比。轴向求和的粗下界只在目标尺度的固定倍数内使用，取无场环面上的轴向二点作望远镜，起点和终点均有上述双向估计。这给出局部 (4)。沿 $[0,u]$ 用 (27) 第一式的证明，取测试环面边长为 $L$ 的大固定倍数、$d=\lfloor\lambda L\rfloor$，对所有 $L$ 在 $R$ 的小固定倍数内有 $\Phi(v)\asymp\Phi(0)$，因为 $u\mathcal T(L)$ 由 (25) 可以一致选小。于是
+$$
+             p^{[-v]}(r)\asymp p(r)\qquad(1\le r\le c_* R).        \tag{42}
+$$
+未用有序相的无限体积电流根紧性。
+
+### 有限环面和小正外场
+
+固定 $v\in[u/2,u]$，取边长 $N\gg R$ 的周期环面，向每站加一条强度 $h>0$ 的边到公共鬼点 $\mathfrak g$。在此零场图上记二点为 $G$，写
+$$
+ m=G(0,\mathfrak g),\qquad
+ T(i,j)=G(i,j)-m^2,\qquad
+ \chi_h=\partial_h m=\sum_y T(0,y).
+$$
+本节 $m$ 专表磁化，原有限作用跨度固定。给定 $\sigma_{\mathfrak g}=+1$ 就是均匀正场。对物理位移 $b$ 置
+$$
+ A(b)=\sum_y F(0,b;y,\mathfrak g),\qquad M(r)=\max_{|b|\le r} A(b).
+$$
+反演及平移使配对交换后求和相等，所以
+$$
+       \partial_v m=\sum_b K(b)A(b)\asymp A(e_1),\qquad
+       M(s)\le C(1+s/r)^2 M(r).                                      \tag{43}
+$$
+第一式同 (29)。第二式用 [Ding–Song–Sun，推论 1.3](https://arxiv.org/abs/2107.09243) 将有号外场下 $\sigma_y,\sigma_{\mathfrak g}$ 的协方差在零场取二阶导，得 $\sum_y U(i,j,y,\mathfrak g)$ 作为 $i,j$ 核半正定。其对角恒为 $m\sum_y G(0,y)$，两向量的平方距离为 $2A(i-j)$。把位移分为 $O(1+s/r)$ 段即得 (43)。
+
+有一个方便的计数恒等式，
+$$
+        \Pr(i\stackrel D{\longleftrightarrow}y,\ \mathfrak g\in E)
+                           =\tfrac14 T(i,y).                          \tag{44}
+$$
+在两份自旋的鬼点同号时，$S_i S_y$ 的条件均值为 $T(i,y)/2$，再乘同号的概率即可。特别是该事件中的 $D$ 路均为物理路径。
+
+以下固定 $r$ 为 $R$ 的充分小固定倍数。记 $C_R$ 为允许任意依赖 $R$ 的有限常数，与 $N,h$ 无关。使用 $h$ 充分小、$N$ 充分大。先后极限始终是 $N\to\infty$ 后 $h\downarrow0$，最后才让 $u$ 变小。有三条关于鬼点边的约定。
+
+* 若删去一个有限站集 $V$ 上的鬼点边，两份自旋与所有未删边记录的密度代价至多 $\exp(C h|V|)$，给定未删外记录的条件比较同样成立。下界可要求全部已删边在原图闭合，仍有这一代价。故在局部 $O(R)$ 的盒上此代价可统一控制在固定常数内。特别是条件于外部的局部物理臂和薄簇上盖可在这类盒上使用。
+* 若事件要求 $\mathfrak g\in E$，且 $y$ 与 $I$ 中某站有 $D$ 实连接，那么在要求 $V$ 上至少一条鬼点边打开的部分，对 $y$ 求和后至多为 $C h |V||I|\chi_h$。给定自旋，$D$ 的物理路径与鬼点边独立，故由 (44) 证得。这个上界适用于任意大小的 $V$。
+* 对半径为 $r$ 的一固定倍数的完整小盒 $J$，有 $m_J(\mathfrak g)\le C m/g_r$。实际先删 $J$ 的大固定倍缓冲中的鬼点边，由 (5) 及 GKS 得此上盖。复原代价至多 $C_R h$，因为有限图任一相关对单键的导数有绝对常数上界。可令 $C_R h\le m$，对整个 $[u/2,u]$ 有效，因为 $m$ 关于 $v$ 单调，先取体积极限再送 $h$ 至零在左端得到严格正的磁化。
+
+### 从大壳回到稳定半径
+
+取大固定整数 $A_0$，对 $s\ge r$ 定义
+$$
+ w_y(s)=\Pr(y\stackrel D{\longleftrightarrow}Q_s,\
+                 \mathfrak g\stackrel E{\longleftrightarrow}Q_s),
+ \qquad S(s)=\sum_{|y|\ge A_0s} w_y(s).
+$$
+以最短周期距离计。粗上界 $S(s)\le N^3$ 足够作迭代末端。下面的关键是
+$$
+ S(s)\le C(1+s/r)^C\left(\frac{M(r)}{q_r}+r^3m+C_R h\chi_h\right)
+                     +\tfrac12 S(s+10r)                             \tag{45}
+$$
+于 $r\le s\le N/(10^3 A_0)$，虽然 $s$ 未必在稳定范围。以下只在厚度 $O(r)$ 的局部盒作两臂试验。
+
+若 $A_0 s\le |y|< A_0(s+10r)$，$y$ 必有 $r$ 级物理单站臂，概率上盖为 $C g_r$。另一域从鬼点入盒率至多 $C(1+s/r)^3 m/g_r$，由 $r$ 盒覆盖、上节第三条及一域接线上界。两域反向关联，故这部分和至多 $C(1+s/r)^6 r^3m$。若有鬼点边在 $Q_{s+10r}$ 内打开，按第二条处理，费用至多 $C_R (1+s/r)^6 h\chi_h$。
+
+其余试验中，两根都由外侧首次进入 $Q_{s+10r}$，必要事件只读外侧及内厚圈，且两根都用物理路径穿过半径 $s+5r$ 的厚壳。在该壳用 $O((1+s/r)^2)$ 枚半径为 $r$ 小固定倍数的盒覆盖，对各盒应用 (8)。取 $\epsilon=c(1+s/r)^{-C}$，$c$ 足够小，给定首次进入的必要记录后，存在某个薄贯穿簇的概率至多 $1/2$。此处只在各局部盒分别去掉鬼点边，条件比较的代价有统一上界。在其余记录中，每一根在 $I=Q_{s+8r}\setminus Q_{s+2r}$ 内至少有 $c\epsilon r^3 g_r$ 个站。因此扣掉 $\tfrac12 S(s+10r)$ 后，这部分总和至多
+$$
+ \frac{C}{\epsilon^2 r^6 q_r}\sum_{i,j\in I}\sum_y F(i,j;y,\mathfrak g)
+               \le C(1+s/r)^C M(r)/q_r ,
+$$
+由 (43) 和 $|I|\le C(1+s/r)^2 r^3$。这证明了 (45)。特别对每个固定 $L\ge1$，
+$$
+       S(Lr)\le C_L\big(M(r)/q_r+r^3m\big)
+                     +C_{R,L} h\chi_h+o_{N\to\infty}(1).             \tag{46}
+$$
+几何权可吸收全部多项式，末端至多 $N^3 2^{-cN/r}$。下一步只用固定的 $L$。
+
+### 把远端响应接回最近邻
+
+设 $L$ 充分大、固定。由两枚单站臂及两根首次入盒，
+$$
+                M(r)\le C U_r m+C q_r S(Lr)+C_R h\chi_h .           \tag{47}
+$$
+对 $|b|\le r$ 的 $F(0,b;y,\mathfrak g)$，若 $|y|<A_0 Lr$，用 $G(0,y)m$ 的上盖，局部二点的 $O_R(h)$ 修正可由 $h$ 足够小吸收。其余项先扣掉在 $Q_{Lr}$ 内有鬼点边打开的记录，费用用 (44)。两远端首次入盒的物理事件在外部可读。条件于此，内两根须各有 $r$ 级的臂，概率上盖为 $C q_r$，由 (6) 和反向关联。实际有 $h$ 时先在局部用删边比较即可。
+
+另有与 (35) 相同的单层估计。固定大 $B$ 后，对任意 $\eta>0$ 都有
+$$
+ S(Lr)\le C_{\eta,L}\frac{\partial_v m}{p(r)}
+             +\eta S(BLr)+C_L r^3m+C_{R,\eta,L}h\chi_h .            \tag{48}
+$$
+先付 $A_0 Lr\le |y|< A_0 BLr$ 的近端费用，同 (45)。去掉包含全部局部试验的 $Q_{C BLr}$ 中的鬼点边。对 $w_y(Lr)$ 取上界时，原有该区开鬼点边的记录求和至多 $C_{R,L} h\chi_h$。在删边图上，$\mathfrak g$ 是与 $y$ 同处外部的第二个指定根，只有在远端连上实路径才能抵达局部盒。(35) 首行可原样使用。确切说，(11) 的必要条件是 $\mathfrak g,y$ 分别首次入 $Q_{BLr}$，厚度、收缩、管移动及接合均在无鬼点边的局部完整盒内操作。这里用 (42) 与固定倍率把最后的内端费用换成 $p(r)$。返回原图时可只保留删去的鬼点边全部闭合的记录。两次密度代价均至多二，故在删边图先用 $\eta/4$。对 $y$ 求和后用 (43)，得 (48)。
+
+在 (48) 中代入 (46) 取 $BL$ 及 (47)。先固定 $L,B$，再选 $\eta$ 小到可吸收 $S(Lr)$ 项，最后将 $r/R$ 固定在足够小的正比例以容纳全部局部试验。于是对任意这样的固定 $L$，
+$$
+ S(Lr)\le C\left(\frac{\partial_v m}{p(r)}+r^3m\right)
+                    + C_R h\chi_h+o_{N\to\infty}(1).                 \tag{49}
+$$
+
+### 围绕鬼点分量切开
+
+在两份无源电流中记鬼点分量为 $C_{\mathfrak g}$，包含 $\mathfrak g$ 自身，令 $J$ 为删去该分量后的图。由一访和换序，
+$$
+ \mathbb E G_J(0,i)=T(0,i),\qquad
+ \Pr(C_{\mathfrak g}\cap Q_{3Dr}\ne\varnothing)\le C_D m^2/q_r .     \tag{50}
+$$
+第二式由 (20) 与小盒到鬼点的接线估计，$D$ 为足够大的固定数。该式中及以下涉及的固定倍盒都可以预先纳入 (49) 对 $r/R$ 的限制。
+
+在鬼点分量不碰 $Q_{3Dr}$ 的记录上，取到 $C_{\mathfrak g}\setminus\{\mathfrak g\}$ 的物理距离大于 $Dr$ 的站为内域。空集的距离取无穷大。用 $r$ 网格盒 $J_w$ 覆盖物理内边界。仿照 (19) 翻同一 FK 图中的鬼点簇。给定内边界时，内点还感受全部直接鬼点边，将其共同场从 $-h$ 改为 $h$。由 Ding–Song–Sun 去掉共同背景后的半差，至多是内点在自由内域的正场磁化，故由 GHS 上盖于 $h\sum_i G_J(0,i)$。再逐片改动内边界取值，费用与 (19) 相同。由 (5)，因 $J_w$ 在 $J$ 中有完整缓冲且远离原点，
+$$
+ m\le h\sum_i G_J(0,i)
+         +\frac{C m}{r^3q_r}\sum_{w:\,J_w\text{ 碰内边界}}
+                                  \sum_{i\in J_w}G_J(0,i).
+$$
+第二项用到了 $m_{J_w}(\mathfrak g)\le C m/g_r$。网格可在周期接缝调整，保证覆盖和有界重叠。平均后，对于每个被计 $i$ 都有 $C_{\mathfrak g}\cap Q_{(D+C)r}(i)\ne\varnothing$。由 (50) 得
+$$
+ m\le C m^3/q_r+h\chi_h
+      +\frac{C m}{U_r}\sum_i
+       \mathbb E\!\left[G_J(0,i)
+          \mathbf1_{\{C_{\mathfrak g}\cap Q_{(D+C)r}(i)\ne\varnothing\}}\right].
+                                                                        \tag{51}
+$$
+
+令 $W=Q_{(D+C)r}(i)$。对一项先揭 $0i$ 完整根 $D'$，记余图 $J'$。若 $\mathfrak g\in D'$ 则贡献为零。否则余图中鬼点的两真空分量命中 $W$ 的概率由 (20) 至多为 $m_W^{J'}(\mathfrak g)^2$，一因子补图上盖于 $C m/g_r$，另一因子用 (23)–(24) 的实路径换域。具体地，从 $J'$ 先去掉 $Q_{C_1r}(i)$ 中的鬼点边，所费至多 $C_R h$，$C_1$ 是远大于 $D$ 的常数。此时从鬼点至接线盒的 $E$ 路必首次进入 $Q_{C_1r}(i)$，进入以前与接线盒有宽缓冲。内外密度比较用去鬼点边后、补齐被删物理站的两端接线上盖。返回 $J'$ 只需保留删去的鬼点边闭合的记录。给 $0i$ 根赋 $D$ 标并补边，得
+$$
+ \mathbb E[G_J(0,i)\mathbf1_{\{C_{\mathfrak g}\cap W\ne\varnothing\}}]
+ \le \frac{C m}{g_r}
+       \left(\Pr(0\stackrel D{\longleftrightarrow}i,\
+             \mathfrak g\stackrel E{\longleftrightarrow}Q_{C_1r}(i))
+                  +C_R h T(0,i)\right).
+$$
+误差出现 $T(0,i)$ 是因为只对不碰鬼点的 $0i$ 根用了删边代价。
+
+取 (49) 中的 $L\gg C_1$。若 $|i|< A_0 Lr$，括号内的实路径项由两域反向关联上盖于 $C G(0,i)m/g_r$。其余项先扣直接鬼点边，按平移后的 (44) 总费用至多 $C_R h\chi_h$。再保留 $i$ 的 $r$ 级单臂及 $0,\mathfrak g$ 从远端对 $Q_{Lr}(i)$ 的首次进入，将 $i$ 平移到原点，得其余实路径项总额至多 $C g_r S(Lr)+C_R h\chi_h$。代回 (51) 后得到
+$$
+ \begin{aligned}
+ m&\le C m^3/q_r+C m^2 S(Lr)/U_r + C_R h\chi_h\\
+  &\le C m^3/q_r+C\frac{m^2\partial_v m}{q_r\mathcal T(r)}
+                              +C_R h\chi_h+o_{N\to\infty}(1).
+ \end{aligned}                                                       \tag{52}
+$$
+
+### 两个极限和积分
+
+(40) 立即给 $m_+(u)\lesssim g_R$。若 $m_+(u)^2\ge c q_r$ 对某个充分小固定 $c$ 成立，所需下界也成立。否则对充分小 $h>0$、再对充分大 $N$，整个 $[u/2,u]$ 上的 $m^3$ 项可吸收，且 $m$ 有依赖 $u$ 的正下界。这里用到均匀正场下的体积极限及 $h\downarrow0$ 得到正相。也可只取自由压强关于 $h$ 可微的参数。确实各边界条件下每站对数配分的极限相同，凸性保证可微点的导数收敛，正边界磁化夹逼给出右导数在 $h\downarrow0$ 时趋于零场正相磁化。固定 $u/2,u$ 避开不可微值，并按 Fubini 对几乎处处的 $v$ 同时选取允许的 $h,h/2$ 列即可。
+
+将 (52) 除以 $m$ 后在 $[u/2,u]$ 积分。误差由 GHS 的
+$$
+                 h\chi_h\le2\big(m(v,h)-m(v,h/2)\big)
+$$
+控制，依次取体积极限和零场极限后，支配收敛使其积分为零。主项直接积分成两端平方差。故
+$$
+ m_+(u)^2\ge m_+(u)^2-m_+(u/2)^2
+                      \gtrsim u\,q_r\,\mathcal T(r)\asymp q_R ,
+$$
+最后用 $r$ 与 $R$ 是固定倍率及 (25)。这证明 (41)。
+
+[shell]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/paper/shell.tex
+[patch]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/core/barrier.md
+
+
+## 任意外端的局部热比较
+
+取任意有限零场铁磁宿主，在 $Q_{K L}$ 内保留齐次耦合，只有厚外圈能接外图，$K$ 为充分大固定数。外图中的两根 $a,b$ 可以相邻、相距任意远，亦可代表边界端。记
+$$
+ H(i,j)=\operatorname{Cov}(\sigma_i\sigma_j,\sigma_a\sigma_b),\quad
+ E_z=H(z,z+e_1),\quad
+ M_z(s)=\max_{i,j\in Q_s(z)} H(i,j),\qquad M(s)=M_0(s).
+$$
+临界耦合允许任意 $L\ge1$，两侧耦合 $(1\pm v)K_{\rm c}$、$0\le v\le u$ 只取 $L\le c_* R(u)$，有序侧仍用 (40)。为避免混淆，本节的 $K$ 只表示几何倍数。则有
+$$
+ \boxed{\quad
+ M(L)\ \le\ \frac{C q_L}{\mathcal T(L)}
+                     \sum_{z\in Q_{3L}} E_z,\qquad
+ \max_{z\in Q_L} E_z\ \le\ \frac{C p(L)}{q_L} M(C_1L).
+ \quad}                                                            \tag{53}
+$$
+$C_1$ 固定且远小于 $K$。第一式右边还可换成 $C q_L p(L)^{-1}\sup_{Q_{3L}} E_z$。此外若 $i,j\in Q_L$、$s=|i-j|\ge1$，
+$$
+ H(i,j)\le C \frac{q_s}{q_L}P(s,L) M(C_1L)
+                        \le C(s/L)^\xi M(C_1L),                      \tag{54}
+$$
+其中 $P$ 总取临界值。第一式是[Goel 的局部外端比较，引理 3.5](https://hexagonmath.org/pdf/2612.04100v1#page=11)所需射线估计的平均形式，没有依赖外端相关量下界的加性误差。证明给出对固定方向键的体平均控制，不假定任一指定中心的该键已能取得相同下盖。
+
+### 用逐次变薄的层移除例外项
+
+记
+$$
+ w_z(s)=\Pr(a\stackrel D{\longleftrightarrow}Q_s(z),\
+                     b\stackrel E{\longleftrightarrow}Q_s(z)).
+$$
+有足够完整缓冲时，
+$$
+                        w_z(s)\le C M_z(2s)/q_s .                    \tag{55}
+$$
+这一估计不需要远端在大尺度的稳定性。平移至 $z=0$。令 $s_0=s$，$h_j=\lfloor 2^{-j-5}s\rfloor$，$s_{j+1}=s_j+10 h_j$，至第一枚 $h_k$ 小于充分大固定数截止。取最大范数半径 $s_j+5h_j$ 的厚壳，用 $C 2^{2j}$ 枚 $h_j$ 小固定比例的盒覆盖。两臂进 $Q_{s_j}$ 以前，需要两根先抵达 $Q_{s_{j+1}}$，且在此厚壳两域各有局部贯穿。对任意预先指定的 $\eta\in(0,1)$，取 $\epsilon_j=c_\eta 2^{-j}$，由 (8) 删去至多 $\eta w_0(s_{j+1})$ 的质量后，两枚根簇在 $Q_{2s}$ 内各有至少 $c\epsilon_j h_j^3 g_{h_j}$ 个站。首次入大盒的必要事件与各小盒的三倍区有空隙，故使用的是有外记录的 (8)。对两站求和，
+$$
+ \begin{aligned}
+ w_0(s_j)
+  &\le \eta w_0(s_{j+1})
+     +\frac{C s^6}{\epsilon_j^2 h_j^6 q_{h_j}}M(2s)\\
+  &\le \eta w_0(s_{j+1})+C_\eta 2^{8j} M(2s)/q_s .
+ \end{aligned}
+$$
+末端直接按两根命中的站求和，$w_0(s_k)\le C s^6M(2s)$。取 $\eta<2^{-9}$，则 $\eta^k s^6$ 有界，求和证得 (55)。有界 $s$ 从末端估计直接得到。
+
+由 (55)，若 $s\ll L$，只需在 $i,j$ 保留走至半径为 $L$ 小固定倍数的双臂，并在 $a,b$ 保留两远根入大盒的事件。由密度比较和 (1)、(28)、(42)，两种配对的总费用至多
+$$
+                C q_s P(s,L) w_0(C_2 L)
+                       \le C q_s P(s,L) M(C_1 L)/q_L .
+$$
+$s\asymp L$ 直接用 $M(C_1L)$，证 (54) 和 (53) 第二式。还可对较小盒只保留两枚不同域的单站臂。具体地，若 $A$ 是大固定数，$y\in Q_s(z)$ 则
+$$
+                   M_z(s)\le C q_s w_y(A s).                        \tag{56}
+$$
+内两站可以很近，反向关联给出乘积上盖。两根交换时按两域对称仍得相同的 $w_y$。
+
+### 外端固定时的距离
+
+若内点与两外端之一不连通，则所有 $H$ 均为零。其余情况记
+$$
+          B_i=G(i,a)G(i,b),\qquad \ell_i=\log[G(i,a)/G(i,b)] .
+$$
+如 (43)，$U(i,j,a,b)$ 是半正定核，且对角为 $B_i$。将 Gram 向量单位化为 $v_i$，由分离根恒等式有
+$$
+     \frac{H(i,j)}{\sqrt{B_iB_j}}
+            =\|v_i-v_j\|^2
+                 +2\big(\cosh((\ell_i-\ell_j)/2)-1\big).           \tag{57}
+$$
+在 $Q_{4L}$ 内由完整缓冲 Harnack，$B_i\asymp B_0$，$\ell_i-\ell_j$ 有统一绝对上界。因此 $\sqrt{H(i,j)}$ 在这里与 Hilbert 空间中两向量 $\sqrt{B_0}(v_i,\ell_i)$、$\sqrt{B_0}(v_j,\ell_j)$ 的距离双向可比。特别，对任何完全留在 $Q_{4L}$ 内的站链，
+$$
+              \sqrt{H(i_0,i_n)}
+                  \le C\sum_{j=1}^n\sqrt{H(i_{j-1},i_j)} ,
+$$
+常数与链长和外图无关。
+
+### 内部最大点
+
+对 $s$ 充分大和 $y\in Q_s(z)$，在 (56) 之后用 (35) 首行的单层内向证明。两个根 $a,b$ 在完整区外，证明只用它们各自首次入大盒的记录，内端用 $y,y+e_1$。在这些固定局部尺度有足够完整缓冲时，对任意 $\eta>0$，
+$$
+ M_z(s)
+   \le C_\eta \frac{q_s}{p(s)} E_y+C\eta q_s w_y(B A s)
+   \le C_\eta \frac{q_s}{p(s)} E_y+C'\eta M_z(C_3 s).                \tag{58}
+$$
+末项用 (55)，$C_3,C'$ 均独立于 $\eta$。这里 $B,A$ 在 $\eta$ 之前固定。平均第一项得到
+$$
+ M_z(s)\le C_\eta \frac{q_s}{s^3p(s)}\sum_{y\in Q_s(z)} E_y
+                                               +C'\eta M_z(C_3 s).
+$$
+对有界 $s$，可将求和区加宽固定格数后直接用首项。确实先按[有限程剥离 (2)](finite.md#有限图中的长键剥离)拆为任意方向最近邻边，再把指定边的两条异域路读至固定大盒的首次进入。保持这两条入盒边和外记录，内部将两个不同入口以互不交的最近邻路连到指定方向的一条边的两端，不要求配对。两路存在由 Menger 定理，去掉任何一点仍连通。按入口的域标赋站，保持入边强度和开闭状态，关掉其余跨边，强开两条最近邻路，其余内部站边任选固定合法状态。有限次改动的代价一致，尤其不强开弱的跨边。两种配对相加即给所需上盖。也可从原两远根的首次进入直接作此手术。
+
+在 $Q_{2L}$ 内记 $d_z=2L+1-|z|$，$s_z=1\vee\lfloor\delta d_z\rfloor$，$\delta>0$ 小到 $C_3\delta<1/10$。最大化
+$$
+                       V=\max_{z\in Q_{2L}} d_z^3 M_z(s_z).
+$$
+当 $s_z$ 大到用 (58) 时，$Q_{C_3s_z}(z)$ 中各站 $w$ 都有 $d_w\asymp d_z$，$s_w\asymp s_z$。两点可用有界步数的链相接，每步都在一个 $Q_{s_w}(w)$ 内。由 (57)，$M_z(C_3s_z)\le C d_z^{-3} V$。在最大点用 (58) 的平均形式，先固定 $\delta$ 后取 $\eta$ 小到能吸收。由 (1) 的 $q_{s_z}/p(s_z)\lesssim q_L/p(L)$ 及 $d_z/s_z\lesssim1$，得
+$$
+                  V\le C\frac{q_L}{p(L)}\sum_{Q_{3L}} E_y .
+$$
+最大点的 $s_z$ 小时用有限手术，$L$ 自身有界时也可在固定宽度完整缓冲中连到原点的指定方向键。最后 $Q_L$ 内任意两点以有界步数的链相接，沿途 $d_w\ge L$，故 $M(L)\lesssim V/L^3$。这证明 (53)。
+
+一个直接推论适用于两端号的响应。令 $\rho=G(a,b)<1$，$U_i,V_i$ 分别为两外端取 $(+,+),(+,-)$ 时的磁化，则
+$$
+ U_i=\frac{G(i,a)+G(i,b)}{1+\rho},\qquad
+ V_i=\frac{G(i,a)-G(i,b)}{1-\rho}.
+$$
+因此对 $i,j\in Q_L$，
+$$
+ |U_i V_j-U_j V_i|
+ \le\frac{2H(i,j)}{1-\rho^2}
+ \le \frac{C q_L}{\mathcal T(L)}
+       \sum_{z\in Q_{3L}}\partial_{K_{z,z+e_1}}
+                          \log\frac{1+\rho}{1-\rho}.                 \tag{59}
+$$
+首个不等式用两种配对质量的差被和上盖。每一项导数非负，故 (59) 可沿互有重叠的盒相加，不需 $\rho$ 与一保持固定距离。
+
 [boxsl]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/scale/boundary.md
 [sep]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/separation.md
 [prod]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/product.md
