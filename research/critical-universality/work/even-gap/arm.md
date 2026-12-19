@@ -21,7 +21,7 @@ $$
 
 本节采用以下已有研究稿结论。
 
-* [finite-thermal.md](../finite-thermal.md) 的 (1)、(6)、(9)、(15)、(18)，即双臂准乘、条件单臂上盖、受限接合、$p_{11}\asymp P$ 及 $P(u,v)\ge c(u/v)^{3-2\alpha}$，$\alpha>1/2$。还用分隔记录的相对密度上盖。只为证明 (1) 时，(18) 可改为任一严格小于三的下幂，例如 (1) 的 $1+2\gamma$。
+* [finite-thermal.md](../finite-thermal.md) 的 (1)、(6)、(9)、(15)、(18) 及 (15) 后的反向比较，即双臂准乘、条件单臂上盖、受限接合、$p_{11}\asymp P$ 及 $P(u,v)\ge c(u/v)^{3-2\alpha}$，$\alpha>1/2$。还用分隔记录的相对密度上盖。只为证明 (1) 时，(18) 可改为任一严格小于三的下幂，例如 (1) 的 $1+2\gamma$。
 * [finite-rank.md](../finite-rank.md) 的 (24)、(28)，即同域三分量的三次幂及固定大倍率下贯穿数的一致四阶矩。
 * [orientation.md 的 (2) 及 (11)](https://github.com/TheorySwampland/three-dimensional-ising-kac-model/blob/74dd6d7798e2720a4966417f2f739759576359c2/research/critical-universality/work/orientation.md)，即单调查询的残差估计及 $p_{22}(u,v)\le C(u/v)^3$。后一个上游结论是这里获得起始尺度统一性的关键。
 
