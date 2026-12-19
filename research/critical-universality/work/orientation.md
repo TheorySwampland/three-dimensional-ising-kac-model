@@ -1659,3 +1659,1140 @@ $$
 此式也可对 $w<w_0(z)$ 与 $w>w_0(z)$ 分别积分核对。于是结果恰为 $-\mathcal A_L[U]$。对 $W_{\rm G}$ 同一计算是形式上在 (72) 的积分中取 $f(u,v,w)=u$。此时 $D_v=-v_0,D_w=-w_0$，$g_{pq}=0$，故直接退回 (52) 的第一行给出负的自由项。式 (79) 随即成立。
 
 这些坐标还给出与一般径向展开的关系。取 $t=w-\sqrt{w^2-1}$，则 $W(w,z)$ 正是内端 $\pm t n$ 和外端 $\pm m$ 的四点除以各端自身的二点配对，再减一，其中 $n\cdot m=z$，可以互换两枚外点。确实两种交叉距离乘积除以原配对距离乘积分别为 $(w\pm z)/2$。因此 $\mathcal A_L$ 的前两项以通常角积分只读零阶与二阶角谐。末项沿 $w^2+z^2=1+L^2$ 取值，不能先扔掉其它角阶。式 (80) 给出全倍率的约束，尚未把它加强到消掉热分量后的三次幂。
+
+## 一阶角积分中标量与正自旋的符号分离
+
+仍用 (79) 的椭圆坐标，置 $t=w-\sqrt{w^2-1}$。以下角积分的测度为 $dz$，总质量为二。对一枚双磁点可见的非真空原初态家族，用 $h,\ell$ 表示其能量与自旋，按旋转多重态计。记它在 $W$ 中的分量为 $W_{h,\ell}$，允许在同一 $h,\ell$ 内合并。定义
+$$
+ \begin{aligned}
+ a(w)&=\int_{-1}^1 W_{h,\ell}(w,z)\,dz,\qquad
+ m(w)=\int_{-1}^1 (w^2-z^2)W_{h,\ell}(w,z)\,dz,\\
+ \mathcal D_{h,\ell}(w)&=
+ -\int_{-1}^1(w^2-z^2)\partial_w W_{h,\ell}(w,z)\,dz,\qquad
+ Y_{h,\ell}=(w^2-1)\mathcal D_{h,\ell}.
+ \end{aligned}                                                    \tag{81}
+$$
+总和记为 $\mathcal D,Y$，相同泛函取在 $W_{\rm G}$ 时加下标 $\rm G$。
+
+**命题。** 对每枚家族，$\mathcal D_{h,\ell}$ 的 $t$ 展开有以下系数符号：
+$$
+ \begin{array}{ll}
+   \ell=0 &\text{从 }t^{h-1}\text{ 起每隔两阶皆严格为正},\\
+   \ell\ge2 &\text{从 }t^{h+\ell-1}\text{ 起每隔两阶皆非正}.
+ \end{array}                                                       \tag{82}
+$$
+其它系数均为零。若 $h>\ell+1$，第二行的所列系数也全部严格。守恒自旋二层满足
+$$
+ -\mathcal D_{3,2}(w)=16 B_2
+ \left(\frac1{w^2-1}-3w\operatorname{arctanh}(1/w)+3\right).
+                                                                    \tag{83}
+$$
+每个 $w>1$ 有 $0\le\mathcal D(w)\le\mathcal D_{\rm G}(w)$。因此正自旋负项之和的绝对值在全倍率上至多为标量正项之和。后面还将取 $w\downarrow1$ 得到一个有限正权等式。
+
+(81) 直接读出 (79) 的第一项。事实上，若用 $W_{\rm ant}(r)$ 表示 (43) 中 $W(2)$ 与 $\sigma(0)\sigma(rn)$ 的配对，还有
+$$
+ I_*(r)-2^{d-3/2}W_{\rm ant}(r)
+  =\mathcal T(r)+\frac{r(2r^2)^{-d}}{4\sqrt 2}
+       \left(\mathcal D(L)+\int_L^\infty\int_{-1}^1 W(w,z)\,dz\,dw\right).
+                                                                    \tag{84}
+$$
+确实 $x=2$ 时 $w=w_0(z)$，一枚外点与内方向的余弦等于 $\pm rw_0(z)z$，其微分的绝对值为 $r(w_0^2-z^2)dz/w_0$。代回 (79) 得 (84)。于是 (83) 说明 $\mathcal T$ 与守恒自旋二层的角积分精确抵消。
+
+### 从 Casimir 方程到角积分
+
+单家族内简记 $G=W_{h,\ell}$，$C=h(h-3)+\ell(\ell+1)$。有
+$$
+ C(w^2-z^2)G=
+   \partial_w\big((w^2-z^2)(w^2-1)G_w\big)
+   +\partial_z\big((w^2-z^2)(z^2-1)G_z\big).                     \tag{85}
+$$
+为核对归一化，先在四点 $y,x,e_1,\infty$ 上使用前两点的共形生成元。已经除去两端真空配对，所以在约化函数上它们只取坐标导数。写 $D$ 为共同伸缩，$P$ 为共同平移，$K_i$ 是在每个点 $x$ 上以 $2x_i x\cdot\nabla-|x|^2\partial_i$ 作用后相加。二次 Casimir 在坐标上的作用为 $D(D-3)-\sum_i K_i P_i$ 再加旋转角动量平方。这里先在内端乘积态上用 $K_i$ 再用 $P_i$，故坐标导数次序相反。该算子在每枚原初态取值 $C$ 并与平移对易。取 $y=0$，单点项互相抵消，剩下
+$$
+ -\sum_{ij}(2x_i x_j-|x|^2\delta_{ij})
+                     \partial_{x_i}\partial_{y_j}.
+$$
+设 $x$ 在前两坐标平面，以 $X=x_1+i x_2$ 表示。在此平面内，复交比为 $(X-\upsilon)/(1-\upsilon)$，$\upsilon=y_1+i y_2$。垂向混合导数可用两个实变量 $u=|x-y|^2/|e_1-y|^2$、$v=|x-e_1|^2/|e_1-y|^2$ 计算，其贡献为 $-2u\partial_u$。故在 $y=0$ 全部算子是
+$$
+ 2\sum_{A=X,\bar X} A^2\big((1-A)\partial_A^2-\partial_A\big)
+ +\frac{2X\bar X}{X-\bar X}
+       \big((1-X)\partial_X-(1-\bar X)\partial_{\bar X}\big).
+$$
+令 $X=4b/(1+b)^2$，$b=t e^{i\theta}$，$z=\cos\theta$。则两种配对长度比是 $(w\pm z)/2$，与 (79) 一致。第一行中每个 $A$ 的括号连同 $A^2$ 变为 $(b\partial_b)^2-(1+b^2)(b\partial_b)/(1-b^2)$ 或其共轭。第二项变为 $-(1+t^2)(t\partial_t)/(1-t^2)-\cot\theta\,\partial_\theta$。用 $t\partial_t=-\sqrt{w^2-1}\,\partial_w$ 合并即得 (85)。
+
+在 $z=\pm1$ 的导数有界，由固定倍率下的径向展开及角动量界直接得到。故 (85) 积分给出
+$$
+ \begin{aligned}
+ Y'&=-C m,\qquad m'=2w a-\mathcal D_{h,\ell},\\
+ Y''-C Y/(w^2-1)&=-2C w a,\\
+ \big((w^2-1)\partial_w^2+4w\partial_w+2-C\big)\mathcal D_{h,\ell}
+     &=-2C w a .
+ \end{aligned}                                                     \tag{86}
+$$
+此处 $Y$ 在方程内表示该单家族的 $Y_{h,\ell}$。
+
+设 $k=h+\ell-1$，$k_j=k+2j$。角积分只读零阶及二阶球谐，所以可以写
+$$
+ a(w)=t^{k+1}\sum_{j\ge0} a_j t^{2j},\qquad
+ \mathcal D_{h,\ell}(w)=t^k\sum_{j\ge0}d_j t^{2j},\qquad a_j\ge0.
+$$
+确实，标量需要至少 $\ell$ 枚平移，自旋二至少需要 $|\ell-2|$ 枚。内外两对都是相同的反足点读数，故各球谐谱权非负，且只有偶自旋原初态与偶数次平移有贡献。后者也可由中心反演看出，双磁点可见的原初张量在原点处的配对沿两点差的无迹对称张量，$\ell$ 为偶。对 $w>1$ 可按能级逐项微分。
+
+用 $w=(1+t^2)/(2t)$ 代入 (86) 得
+$$
+ \begin{gathered}
+ D_j d_j=6\sum_{i<j}k_i d_i-C(a_j+a_{j-1}),\qquad
+ D_j=(k_j-1)(k_j-2)-C,\qquad a_{-1}=0,\\
+ D_0=2(\ell-1)(h-3),\qquad D_j>0\quad (j\ge1).
+ \end{gathered}                                                     \tag{87}
+$$
+使用了 $h>1$ 及正自旋的 $h\ge\ell+1$。对标量直接由 (81) 得 $d_0=h a_0/2$，其中 $a_0=2\cdot4^h\sum_{v\in\mathcal B_h}c_v^2$。特别是 $h=3$ 时也固定了首项。若 $1<h\le3$，$C\le0$，故 (87) 给出标量所需符号。
+
+对正自旋 $C>0$，只要 $h>3$，(87) 从首项开始立即给出非正性。若 $h>\ell+1$ 则 $a_0>0$，可如下直接核对。将自旋 $\ell$ 的原初态置于反演后的 $\rho u$，与反足点 $\pm n$ 作三点配对，以 $u$ 的 $\ell$ 次无迹张量收缩。除去非零常数及与 $\rho$ 无关的单位因子，取 $y=\rho^2,\ Z=u\cdot n$ 后为
+$$
+ \int_{-1}^1 B^{-h/2}
+       P_\ell\left((1-y)Z/\sqrt B\right)\,dZ,
+ \qquad B=(1+y)^2-4y Z^2.
+$$
+三点式中的单位方向是反演后三点中两个相对位矢的归一化差，沿 $u$ 的分量正是括号所写。以该分量 $q$ 作新变量，积分为
+$$
+ (1+y)^{1-h}(1-y)^{2-h}
+ \int_{-1}^1 \big((1-y)^2+4y q^2\big)^{(h-3)/2} P_\ell(q)\,dq.
+$$
+首项的 $y^{\ell/2}$ 系数为 $4^{\ell/2}\binom{(h-3)/2}{\ell/2}\int q^\ell P_\ell(q)\,dq$，严格为正。它给出了能量 $h+\ell$ 的标量配对，故 $a_0>0$。
+
+守恒层 $h=\ell+1$ 无标量后裔。事实上一次散度的平方范数正比于 $h-\ell-1$，由 $P_i^*=K_i$ 和 $[K_i,P_j]$ 在无迹对称张量上的作用即得，所有能成为标量的对称平移收缩都含这次散度。也可沿用上一段的积分，此时 $(h-3)/2=\ell/2-1$，整个积分恒零，且每级标量后裔至多一份，来自完全散度及其反复 Laplace 导数。对 $\ell>2$，(87) 给所有 $d_j=0$。若 $h=3,\ell=2$，$G$ 以 $4^3 B_2 t^3P_2(z)$ 起步，因为 (73) 所用 $\rho=2/(w+z)=4t+O(t^2)$、$Z=(1+wz)/(w+z)=z+O(t)$。由 $\int z^2P_2(z)\,dz=4/15$ 得 $d_0=-512 B_2/5$。核对 (83) 右端的负值满足 (86) 齐次方程且有这个首项，(87) 即给 (83)。
+
+### 高能标量的系数界
+
+还需处理 $h>3$ 的标量。对全部 $h>1$ 有一个一致估计
+$$
+             0\le a_j/a_0\le \frac{(h-1/2)_j\,j!}{(h)_j(3/2)_j}\le1\qquad(j\ge0).            \tag{88}
+$$
+仍将标量原初态置于反演后的 $\rho u$。沿用上面的反足三点式，取 $\ell=0$。按 (45) 证明中的归一化，将标量后裔配对平方除以相应范数，得到
+$$
+ \frac{a_j}{a_0}=\frac{A_j^2}{N_j},\quad
+ A_j=\int_0^1 C_j^{h/2}(2z^2-1)\,dz,\quad
+ N_j=\frac{(h)_j(h-1/2)_j}{(3/2)_j j!}.
+$$
+其中 $C_j^{h/2}$ 是生成函数为 $(1-2xy+y^2)^{-h/2}$ 的 Gegenbauer 多项式。写
+$$
+ A(y)=\sum_{j\ge0} A_j y^j
+     =\int_0^1 ((1+y)^2-4yz^2)^{-h/2}\,dz.
+$$
+在积分中对 $z((1+y)^2-4yz^2)^{-h/2}$ 取一次 $z$ 导数并积分，消去指数为 $-h/2-1$ 的积分后，得到
+$$
+ 2y(1+y) A'(y)=(1-y)^{1-h}-(1+(2h-1)y) A(y).
+$$
+因此 $(2j+1)A_j+(2j+2h-3)A_{j-1}=(h-1)_j/j!$，从 $A_0=1$ 解得
+$$
+      A_j=(-1)^j\frac{(h-1/2)_j}{(3/2)_j}
+       \sum_{m=0}^j (-1)^m
+         \frac{(h-1)_m(1/2)_m}{(h-1/2)_m\,m!}.
+$$
+交错和的各项绝对值严格递减，故在零与一之间。除以 $N_j$ 便得 (88)。对 $h>3$ 的标量，(87) 中 $6k d_0=3h(h-1)a_0$，而 $C(a_j+a_{j-1})\le 2 h(h-3)a_0$。故归纳得到每个 $d_j>0$，完成 (82)。总和的两界直接用 (79) 中 $W,U$ 关于 $w$ 的单调性。
+
+### 守恒自旋二与标量的正权等式
+
+下述等式用到 $\alpha=4d-2<1$ 和 (64)。每一家族都有有限极限
+$$
+ \mathcal K_{h,\ell}=\lim_{w\downarrow1}(w^2-1)\,
+                            |\mathcal D_{h,\ell}(w)|,
+$$
+且
+$$
+ \boxed{\quad
+   \sum_h \mathcal K_{h,0}
+     =16 B_2+\sum_{\substack{\ell\ge2\\h>\ell+1}}\mathcal K_{h,\ell}
+     <\infty .
+ \quad}                                                           \tag{89}
+$$
+凡 (82) 中有非零贡献的家族，权重严格为正。每个权都可由一次标量角平均的径向系数求出，公式如下。沿用 (87)，置
+$$
+ P_0^*=1,\quad P_n^*=\prod_{j=1}^n\left(1+\frac{6k_j}{D_j}\right),
+ \qquad \pi_j=(P_{j-1}^*)^{-1}-(P_j^*)^{-1},\qquad
+ L_{h,\ell}=\lim_{n\to\infty}P_n^*/n^3.
+$$
+则 $L_{h,\ell}\in(0,\infty)$，$\sum_{j\ge1}\pi_j=1$，并且
+$$
+ \mathcal K_{h,\ell}=
+  \frac{L_{h,\ell}}{16}
+  \left|6k d_0-C\sum_{j\ge1}\pi_j(a_j+a_{j-1})\right|.
+                                                                    \tag{90}
+$$
+这里 $P_j^*$ 表示乘积，与 Legendre 多项式无关。
+
+**系数计算。** 记 $S_n=6\sum_{j=0}^n k_jd_j$，代入 (87) 逐项消去即得
+$$
+         S_n/P_n^*=6k d_0-C\sum_{j=1}^n\pi_j(a_j+a_{j-1}).
+                                                                    \tag{91}
+$$
+乘积的第 $j$ 个因子为 $1+3/j+O_{h,\ell}(j^{-2})$，这证明 $L_{h,\ell}$ 的结论。由 (88)，高能标量在 (91) 右端的极限介于
+$$
+ [3h(h-1)-2h(h-3)]a_0
+       \quad\text{与}\quad 3h(h-1)a_0
+$$
+之间。对仅余的 $1<h\le3$ 标量，(88) 和 $C\le0$ 也给出有限正极限。正自旋的右端非正且非增，先允许极限为负无穷。
+
+设 (91) 的右端趋于 $B$。由
+$$
+ t\partial_t\mathcal D_{h,\ell}
+   =t^k\frac{1-t^2}{6}\sum_{n\ge0} S_n t^{2n}
+$$
+得到 $(1-t^2)^3t\partial_t\mathcal D_{h,\ell}\to L_{h,\ell}B$。这是将 $S_n$ 与 $n^3$ 比较再求几何级数，适用于无穷极限。积分一次并用 $w^2-1=(1-t^2)^2/(4t^2)$ 即得 (90)。特别是 (83) 给出 $\mathcal K_{3,2}=16 B_2$。
+
+**交换家族求和与极限。** 对 $h>3$ 的标量有
+$$
+ \mathcal K_{h,0}\asymp \sqrt h\,a_0,\qquad
+        0\le Y_{h,0}(w)\le C_0\sqrt h\,a_0\quad(w>1).            \tag{92}
+$$
+事实上，令 $\nu\ge0$ 满足 $\nu(\nu+1)=h(h-3)$，置 $A=(k-\nu)/2$、$B'=(k+\nu+1)/2$。则 $A\in[1/2,1]$，$B'\asymp h$，且
+$$
+ P_n^*=\frac{(A+3/2)_n(B'+3/2)_n}{(A)_n(B')_n}
+           \asymp (n+1)^{3/2}(1+n/h)^{3/2}.
+$$
+这是将 $D_j$ 和 $D_j+6k_j$ 各分解为两个一次因子，再取 $\Gamma$ 函数比值。故 $L_{h,0}\asymp h^{-3/2}$，配合 (91) 即得第一式。由 (87)、(91) 及 $D_j\gtrsim j(h+j)$ 对 $j\ge1$ 得
+$$
+                 d_j\lesssim a_0 h\sqrt{(1+j)(1+j/h)}
+                           \qquad(j\ge0).
+$$
+求和后
+$$
+ 0\le Y_{h,0}(w)
+  \lesssim a_0 t^{h-3}\big(h\sqrt{1-t^2}+\sqrt h\big)
+  \lesssim a_0\sqrt h ,
+$$
+这就证明 (92)。
+
+由 (63) 的权重定义及 $\Gamma$ 倍角公式，$\sqrt h\,a_0\asymp w_h/h$ 对大 $h$ 成立。因 (64) 的增长指数严格小于一，右端可求和，故能对全部标量用支配收敛。另一方面，正自旋的 $-Y_{h,\ell}\ge0$ 由 (86) 满足
+$$
+        (-Y_{h,\ell})''=\frac{C}{w^2-1}(-Y_{h,\ell})+2C w a\ge0 .
+$$
+它在 $w\to\infty$ 趋零，所以随 $w\downarrow1$ 非减。于是正自旋一侧可用单调收敛。每个固定 $w>1$ 的全部展开则绝对收敛，由径向展开的正时间缓冲给出。
+
+最后 $0\le Y(w)\le Y_{\rm G}(w)\lesssim(w-1)^{2-2d}\to0$。确实 $W_{\rm G}=2^{2d}((w-z)^{-2d}+(w+z)^{-2d})$，在 (81) 中用 $w^2-z^2=(w-z)(w+z)$ 即得。两侧极限相同且有限，正自旋一侧也没有无穷项。这完成 (89)–(90) 的证明。
+
+(89) 使两个符号相反的家族总量都绝对可控。它允许的标量权重还包括热层之上的全部正贡献，尚未给出 $(E,3]$ 内权重为零。
+
+### 标量权重的闭式
+
+沿用 (63) 的 $w_h$。在 (89) 中有
+$$
+ \boxed{\quad
+ \mathcal K_{h,0}=
+   \frac{\pi\,\Gamma(h-1/2)\Gamma((h+1)/2)}
+        {2^{h+1}\Gamma(h/2)^3} a_0
+ =\pi\,2^d
+   \left(\frac{\Gamma((h-1)/2)}{\Gamma(h/2)}\right)^2 w_h .
+ \quad}                                                           \tag{93}
+$$
+先看固定 $h>1$ 时的标量后裔配对 $A_j$。由 (88) 证明中的交错和及 $\Gamma$ 函数比值，$(-1)^j j^{2-h}A_j$ 有极限。对此使用 $A(-r)$ 求出极限的常数。确实
+$$
+ \lim_{r\uparrow1}(1-r)^{h-1} A(-r)
+ =\int_0^\infty (1+4u^2)^{-h/2}\,du
+ =\frac{\sqrt\pi\,\Gamma((h-1)/2)}{4\Gamma(h/2)}
+$$
+由换元 $z=(1-r)u$ 得到。另一方面 $\sum_{j\ge1}j^{h-2}r^j\sim\Gamma(h-1)(1-r)^{1-h}$，直接作 Riemann 和即得。比较两式及倍角公式给
+$$
+                 A_j\sim (-1)^j
+                    \frac{\pi}{2^h\Gamma(h/2)^2}j^{h-2}.
+$$
+因而 $j a_j/a_0$ 趋于
+$$
+          c(h)=\frac{\pi\,\Gamma(h-1/2)\Gamma((h+1)/2)}
+                         {2^h\Gamma(h/2)^3}.
+$$
+
+还需计算该标量家族的二阶球谐。记 $\widetilde a_j$ 为 $\int_{-1}^1P_2(z) W_{h,0}(w,z)\,dz$ 中 $t^{h+2j}$ 的系数。对 $j\ge1$ 有
+$$
+ \frac{\widetilde a_j}{a_0}=\frac{\widetilde A_j^2}{\widetilde N_j},\quad
+ \widetilde A_j=\int_0^1 P_2(z) C_j^{h/2}(2z^2-1)\,dz,\quad
+ \widetilde N_j=\frac{(h)_2}{(3/2)_2}
+               \frac{(h+2)_{j-1}(h-1/2)_{j-1}}{(7/2)_{j-1}(j-1)!}.
+$$
+这是 (88) 同一个投影计算。在能量 $h+2j$ 上，标量家族的平移张量中自旋二恰有一份。将原初场位移后的态与反足点态的配对以及它的自配对，均按概率球面元取 $P_2$ 积分，则在该球谐空间上得到两个卷积算子的特征值。由重数一，反足点态的自配对特征值等于前者的配对平方除以位移态的自配对特征值。对后者，只须在 $(1-2uz+u^2)^{-h}$ 取 $u^{2j}$ 系数并对 $P_2$ 作概率积分。用 $P_2(z)=\partial_z^2(1-z^2)^2/8$ 分部两次或直接展开即给所写 $\widetilde N_j$。
+
+由 $\widetilde N_j/N_j\to1$，再用
+$$
+  (2j+h)x C_j^{h/2}(x)=(j+1)C_{j+1}^{h/2}(x)+(j+h-1)C_{j-1}^{h/2}(x)
+$$
+在 $x=2z^2-1$ 积分可知 $\widetilde A_j/A_j\to-1/2$。故 $\widetilde a_j/a_j\to1/4$，而 $\int z^2 W_{h,0}\,dz$ 的该阶系数与 $a_j$ 之比趋于 $1/2$。由 (81)，
+$$
+ Y_{h,0}=\sqrt{w^2-1}
+     \sum_{j\ge0}(h+2j)t^{h+2j}
+       \left((w^2-1/3)a_j-\tfrac23\widetilde a_j\right).
+$$
+因 $\sqrt{w^2-1}=(1-t^2)/(2t)$，极限为 $a_0 c(h)/2$，这就证明了 (93)。
+
+## 正自旋联合尾与标量尾的比较
+
+仍用 (89) 的权。记
+$$
+ p=2d,\quad \kappa=3-2p=1-\alpha\in(0,1),\qquad
+ M=\sqrt{h(h-3)+\ell(\ell+1)}.
+$$
+只在 $\ell\ge2$ 及 $\ell=0,h>3$ 的家族上使用 $M$，相应两类求和分别记为 $\sum_{\rm sp}$ 和 $\sum_{\rm sc}$。则
+$$
+ \boxed{\quad
+  \sum_{\substack{\rm sp\\M>T}}\mathcal K_{h,\ell}
+   \sim\sum_{\substack{\rm sc\\M>T}}\mathcal K_{h,0}
+   \sim\frac{8\pi}{\kappa\Gamma(p-1)^2}T^{-\kappa}.
+ \quad}                                                           \tag{94}
+$$
+这是正自旋全部家族一同计数。对下面的平滑尾，正自旋一侧还有严格的超出量。令
+$$
+ \beta(b)=\int_0^\infty\exp\left(-u-\frac{b^2}{4u}\right)du,
+ \qquad
+ \Delta(s)=\left(\sum_{\rm sp}-\sum_{\rm sc}\right)
+              \mathcal K_{h,\ell}(1-\beta(sM)).
+$$
+置 $w=\cosh s$，则
+$$
+ \boxed{\quad
+  0<1-\frac{p-1}{(p+1)(2-p)}
+   \le\liminf_{s\downarrow0}\frac{\Delta(s)}{Y(w)}
+   \le\limsup_{s\downarrow0}\frac{\Delta(s)}{Y(w)}\le1,
+ \qquad Y(w)\asymp s^{1+\kappa}.
+ \quad}                                                           \tag{95}
+$$
+不等式的严格性用到 $1<p<3/2$。
+
+### 近端的两个常数
+
+令 $x=w-1$，$A=2^{p+1}/(p-1)$。在下式 $a_{h,\ell}$ 指 (81) 的单家族 $a$，$C=M^2$。有
+$$
+ \begin{aligned}
+  Y(w)&\sim 4p A x^{2-p},\\
+  \sum_{\rm sp,sc} C a_{h,\ell}(w)&\sim
+                    \frac{2p(p-1)^2}{p+1} A x^{-p}.
+ \end{aligned}                                                     \tag{96}
+$$
+第一式由 $W_{\rm G}$ 和 (81) 直接求出首项。说明两式中都可只算 $W_{\rm G}$。靠近 $w=z=1$ 时，最小配对长度为 $(w-z)/2$，另两边为 $1,(w+z)/2$。按 (54) 所用的近对展开，$U=W_{\rm G}-W$ 是一个光滑项加 $O((w-z)^{E-p})$，余项在 $w,z$ 上每作一次微分至多损失一个 $1/(w-z)$。事实上，最短长度的对数导数和角余弦导数保留 OPE 的幂，而角余弦在这些形状坐标中每阶导数至多损失上述因子。另一端 $z=-1$ 对称。代入 (81) 知 $U$ 的贡献是 $O(x)$。在 (85) 中除以 $w^2-z^2$ 后所得算子记为 $\mathfrak C$，其二阶系数在这个角落是 $O(w-z)$，一阶系数有界。故 $\int_{-1}^1 |\mathfrak C U|\,dz=O(1)$。被排除的 $h\le3$ 标量各有 $a_{h,0}=O(1+|\log x|)$，由 (93) 证明中的 $a_j$ 渐近得到。最后
+$$
+ \mathfrak C (w-z)^{-p}
+     =p^2(w^2+z^2-2)(w-z)^{-p-2}-3p(w-z)^{-p}.
+$$
+取 $y=1-z$，第一项中的 $w^2+z^2-2$ 以 $2(x-y)$ 给首项。积分用
+$\int_0^\infty (1-u)(1+u)^{-p-2}du=(p-1)/(p(p+1))$。因 $W_{\rm G}=2^p((w-z)^{-p}+(w+z)^{-p})$，合两端即得第二式。这里可在任一固定 $w>1$ 对全部家族用 (85) 求和，然后再令 $w\downarrow1$。
+
+### 与一维方程的比较
+
+写
+$$
+ K_0(b)=\int_0^\infty e^{-b\cosh u}\,du
+        =\frac12\int_0^\infty e^{-u-b^2/(4u)}\frac{du}{u} .
+$$
+由换元、微分及分部积分，
+$$
+ \beta'(b)=-b K_0(b),\qquad
+ \beta''(b)-\beta'(b)/b=\beta(b),\qquad
+ \int_0^\infty b K_0(b)\,db=1.
+$$
+因此 $\beta(0)=1,\ \beta(\infty)=0$。对 $C=M^2>0$，置 $\mathcal L_C=-\partial_w^2+C/(w^2-1)$。由 $w=\cosh s$ 有
+$$
+ \mathcal L_C\beta(sM)=-R_C(w),\qquad
+ R_C(w)=\frac{(s\coth s-1)C K_0(sM)}{\sinh^2 s}\ge0,
+ \qquad \int_1^\infty R_C(w)\,dw\le1 .
+$$
+末步用 $s\coth s-1\le s^2$ 和 $\sinh s\ge s$。
+
+令 $\epsilon=1$ 用于标量，$\epsilon=-1$ 用于正自旋。对上述两类家族，
+$$
+ V=Y_{h,\ell}-\epsilon\mathcal K_{h,\ell}\beta(sM)
+$$
+在 $w=1$ 及无穷远都趋零。由 (86)，
+$$
+ \mathcal L_C V=2C w a_{h,\ell}+\epsilon\mathcal K_{h,\ell} R_C(w).
+$$
+在半直线上可用零边界的 $-\partial_w^2$ 核 $\min(w-1,v-1)$ 上盖非负源给出的解。具体地，将此核对非负源积分，就得一枚 $\mathcal L_C$ 的上解，因非负零阶项只会增加作用结果。比较差在两端的下极限非负，正的零阶系数排除内部负极小。于是
+$$
+ -x\mathcal K_{h,\ell}\le V\le x\mathcal K_{h,\ell}
+    +2\int_1^\infty\min(x,v-1) v C a_{h,\ell}(v)\,dv .             \tag{97}
+$$
+由 (96) 可在 $v\downarrow1$ 对所有源合计积分，在无穷远则 $\sum_{\rm sp,sc} C a_{h,\ell}(v)=O(v^{-3})$，因为保留的家族能量至少为三，正时间可吸收 $C$。用 (89)、(96) 和
+$$
+ \int_0^\infty\min(x,y)y^{-p}\,dy
+     =\frac{x^{2-p}}{(2-p)(p-1)}
+$$
+得到
+$$
+ -O(x)\le\sum_{\rm sp,sc}V
+ \le\left(\frac{4p(p-1)}{(p+1)(2-p)}A+o(1)\right)x^{2-p}.
+$$
+有限个低标量的 $Y_{h,0}=\mathcal K_{h,0}+O(x(1+|\log x|))$，因为 (86) 给二阶导数 $O(1/x)$，在 $x=0$ 已有有限极限。由 (89) 相减，
+$$
+        Y(w)=\Delta(s)+\sum_{\rm sp,sc}V+O(x(1+|\log x|)).
+$$
+这就证明了 (95)。
+
+### 从平滑尾恢复通常尾
+
+对标量，(93) 给 $\mathcal K_{h,0}\sim\pi 2^{d+1}w_h/h$。将 (64) 分部求和，注意 $M\sim h$ 及 $\alpha=1-\kappa$，就得到 (94) 的第二个等价式。记其中常数为 $B$。于是
+$$
+ \sum_{\rm sc}\mathcal K_{h,0}(1-\beta(sM))
+ \sim B s^\kappa \int_0^\infty u^{1-\kappa}K_0(u)\,du
+ = B s^\kappa\,2^{-\kappa}\Gamma(1-\kappa/2)^2.
+$$
+这是按 $1-\beta(b)=\int_0^b u K_0(u)du$ 交换积分。由 (95) 对正自旋一侧也有相同的等价式。
+
+给出此处逆向所需的唯一性论证。记 $\mu=\sum_{\rm sp}\mathcal K_{h,\ell}\delta_M$。因为 $1-\beta$ 非减且在一处严格为正，平滑估计先给 $\mu((T,\infty))\lesssim T^{-\kappa}$。考虑缩放测度 $\mu_T(A)=T^\kappa\mu(TA)$ 在开半轴上的任一模糊极限 $\nu$。上述统一尾界给出相对紧性，且在无穷远可忽略尾。在零端用 $1-\beta(u)\lesssim u^2(1+|\log u|)$ 和同一尾界即可交换极限，此核界由 $K_0$ 的积分式直接得到。因此对每个 $a>0$，
+$$
+ \int(1-\beta(az))\,d\nu(z)
+    =B a^\kappa\,2^{-\kappa}\Gamma(1-\kappa/2)^2.
+$$
+对 $a$ 求导再除以 $a$，确定所有 $\int z^2 K_0(az)\,d\nu(z)$，求导由相同的零端估计及无穷远指数衰减保证。因
+$$
+           K_0(az)=\int_z^\infty\frac{e^{-au}}{\sqrt{u^2-z^2}}\,du,
+$$
+Laplace 变换唯一性给出了几乎处处的 $H(u)=\int_{(0,u)}z^2(u^2-z^2)^{-1/2}\,d\nu(z)$。再用
+$$
+ \int_0^X \frac{2uH(u)}{\sqrt{X^2-u^2}}\,du
+                 =\pi\int_{(0,X)} z^2\,d\nu(z)
+$$
+便唯一确定 $\nu$。幂尾 $\nu((z,\infty))=B z^{-\kappa}$ 已给出同样的变换，故就是唯一极限。它在一处无原子，配合无穷远统一尾界得 $T^\kappa\mu((T,\infty))\to B$，完成 (94)。
+
+## 用四次 Casimir 消去二阶角谐
+
+### 一维恒等式
+
+置 $H=h(h-3)$，$J=\ell(\ell+1)$，$C=H+J$。对 $h>\ell+1$，定义
+$$
+ \lambda_{h,\ell}=\begin{cases}
+  1/4,&\ell=0,\\
+  -C/(2H(J-2)),&\ell\ge2.
+ \end{cases}
+$$
+有简单的消元公式
+$$
+ \boxed{\qquad
+       \mathcal D_{h,\ell}(w)=\lambda_{h,\ell}\,w
+                    \big((w^2-1)a''(w)-C a(w)\big).
+ \qquad}                                                          \tag{98}
+$$
+由此也可看出 (82) 的符号。确实，$a$ 的每个非零幂 $t^b$ 具有 $b\ge h+\ell$，括号中的算子为
+$$
+           (t\partial_t)^2+\frac{1+t^2}{1-t^2}t\partial_t-C,
+$$
+其中 $b(b+1)-C\ge 2h(\ell+2)>0$。标量与正自旋的分号完全来自 $\lambda_{h,\ell}$。
+
+**证明。** 用 [Dolan 和 Osborn，式 (4.14)–(4.17)](https://arxiv.org/pdf/1108.6194#page=20) 的四次 Casimir，外维差 $a=b=0$，$\epsilon=1/2$，$\lambda_1+\lambda_2=h$，$\lambda_1-\lambda_2=\ell$。以 (85) 的 $X,\bar X$ 写 $D_X=X^2((1-X)\partial_X^2-\partial_X)$，则该算子为
+$$
+ \frac{X\bar X}{X-\bar X}(D_X-D_{\bar X})
+       \frac{X-\bar X}{X\bar X}(D_X-D_{\bar X}),
+ \qquad\text{特征值 }\Upsilon=(h-1)(h-2)\ell(\ell+1)=J(H+2).
+$$
+设 $w=\cosh s$、$z=\cos\theta$，$D=w^2-z^2$。由 (85) 证明中的换元，
+$$
+ \frac{X-\bar X}{X\bar X}=i\sinh s\sin\theta,\qquad
+ D_X-D_{\bar X}=i\sinh s\sin\theta\,\mathcal B,\qquad
+ \mathcal B=-\partial_w\partial_z-\frac wD\partial_z+\frac zD\partial_w.
+$$
+故 $G=W_{h,\ell}$ 满足
+$$
+     -\mathcal B Z=\Upsilon G,\qquad
+     Z=(w^2-1)(1-z^2)\mathcal B G .
+$$
+下文积分均在 $-1<z<1$。由于 $Z$ 在角端点为零，将第一式乘 $D$ 积分有 $\Upsilon m=\partial_w\int z Z\,dz$。
+
+简记 $b(w)=\int z^2 G\,dz$。将 $\mathcal B G$ 的混合导数项对 $z$ 分部一次，得
+$$
+ \begin{aligned}
+ \int z(1-z^2)\mathcal B G\,dz
+   &= a'-3b'+\int\frac{z^2(1-z^2)}D G_w\,dz
+                              -w\int\frac{z(1-z^2)}D G_z\,dz\\
+   &= 2w^2a'-2b'+\frac w2((w^2-1)a''-C a)\\
+   &= -2\mathcal D_{h,\ell}+\frac w2((w^2-1)a''-C a).
+ \end{aligned}
+$$
+第二行用 (85) 除以 $D$ 后积分，将末项换为
+$$
+    \frac w2((w^2-1)a''+2w a'-C a)
+                 +w^2(w^2-1)\int G_w/D\,dz.
+$$
+两个有分母的项相加，因 $z^2(1-z^2)+w^2(w^2-1)=D(w^2+z^2-1)$，正好消去分母。再乘 $w^2-1$ 求导，用 (86) 的 $Y'=-C m$，得到
+$$
+ 2(\Upsilon-2C)m
+       =\partial_w\left[w(w^2-1)\big((w^2-1)a''-C a\big)\right].
+                                                                    \tag{99}
+$$
+因为 $\Upsilon-2C=H(J-2)$，这就是 (98) 乘以 $w^2-1$ 后的导数关系。在 $h+\ell>3$ 时，两边均在 $w\to\infty$ 趋零，故积分常数为零。$1<h<3,\ell=0$ 时两边在 $1/w$ 的展开只含 $w^{3-h-2j}$，没有常数项。最后 $h=3,\ell=0$ 时，(86) 给 $Y$ 为常数，(99) 也给右侧括号内的整个乘积为常数，在无穷远直接比较 $a$ 的首项即可核对因子 $1/4$。这证明 (98)。
+
+### 正自旋权重的闭式
+
+以下取偶数 $\ell\ge2$ 及 $h>\ell+1$。用 $B_{h,\ell}$ 表示 $W_{h,\ell}$ 的首项系数，约定首项为 $B_{h,\ell}(4t)^h P_\ell(z)$。定义
+$$
+ R_{h,\ell}=
+ \frac{2P_\ell(0)^2}{h-1}
+ \frac{\Gamma((h-\ell)/2)\Gamma((h+\ell+1)/2)}
+      {\Gamma((h-\ell-1)/2)\Gamma((h+\ell)/2)}.
+$$
+则以 (93) 证明中的 $c(h)$ 有
+$$
+ \boxed{\qquad
+  \mathcal K_{h,\ell}
+    =4^h B_{h,\ell}\,c(h)\, R_{h,\ell}
+                       \frac{2C}{H(J-2)} .
+ \qquad}                                                         \tag{100}
+$$
+这个公式在 $h\downarrow3,\ell=2$ 给出的乘数趋于 $16$，与 (83) 吻合。固定偶数 $\ell\ge2$ 时，$R_{h,\ell}\to P_\ell(0)^2$，$c(h)\sim\sqrt{\pi h}/4$。特别地，(94) 已是直接针对全部 $B_{h,\ell}$ 的一条加权估计。
+
+为证明 (100)，先求 (81) 的标量角平均。将自旋 $\ell$ 的原初态沿 $u$ 的 $\ell$ 次无迹对称张量收缩，该张量取单位范数，两个方向的内积为 $P_\ell$。对 $u$ 均匀平均。它在各平移级别只能读出标量，各级至多一份。若位移取 $\rho u$，与反足点端的配对除以 $\sqrt{4^h B_{h,\ell}}$，所得是 (87) 之后算过的函数
+$$
+ A_\ell(y)=(1+y)^{1-h}(1-y)^{2-h}
+ \int_0^1 \big((1-y)^2+4y q^2\big)^{(h-3)/2} P_\ell(q)\,dq,
+ \qquad y=\rho^2 .
+$$
+若有重数，先在重数空间按三点系数的方向取单位向量。另将两枚同样平均的原初态相配，记位移半径乘积为 $v$。由自旋张量二点式，得到
+$$
+ \begin{aligned}
+ N_\ell(v)
+ &=\int_{-1}^1 (1+v^2-2v z)^{-h}
+          P_\ell\left(\frac{(1+v^2)z-2v}{1+v^2-2v z}\right)\frac{dz}2\\
+ &=(1-v^2)^{2-2h}\int_{-1}^1(1+v^2+2v q)^{h-2}P_\ell(q)\frac{dq}2.
+ \end{aligned}
+$$
+第一行的余弦可将远端方向先作关于自身的反射，再作关于两点之差的反射求得。第二行以该余弦为变量。令 $A_{\ell,j}=[y^{\ell/2+j}]A_\ell$、$N_{\ell,j}=[v^{\ell+2j}]N_\ell$。则
+$$
+ a_j=2\cdot4^h B_{h,\ell}\frac{A_{\ell,j}^2}{N_{\ell,j}},\qquad
+ N_{\ell,j}=\frac{(2-h)_\ell}{(3/2)_\ell}
+          \frac{(h+\ell)_j(h-1/2)_j}{(\ell+3/2)_j j!}.             \tag{101}
+$$
+为算后式，先对最后一行的积分按 $P_\ell$ 的 Rodrigues 公式分部 $\ell$ 次，再将 $(1+v^2+2v q)^{h-2-\ell}$ 的幂级数按 $(1-q^2)^\ell$ 逐项积分。所得为
+$$
+ \frac{(2-h)_\ell}{(3/2)_\ell}v^\ell
+ {}_2F_1(2-h+\ell,3/2-h;\ell+3/2;v^2).
+$$
+用 Euler 变换消去前因子 $(1-v^2)^{2-2h}$，就得 (101)。因 $h>\ell+1$，所有 $N_{\ell,j}>0$，保证这些平移态确实张成相应标量。亦有
+$$
+  N_{\ell,j}/N_{0,j}\longrightarrow
+        \frac{\Gamma(h-1)\Gamma(h)}
+             {\Gamma(h-\ell-1)\Gamma(h+\ell)}.
+$$
+
+$A_\ell(y)$ 的主奇性仍是 $y=-1$。令
+$$
+ r_{h,\ell}
+   =\frac{\int_0^1 (1-q^2)^{(h-3)/2}P_\ell(q)\,dq}
+          {\int_0^1 (1-q^2)^{(h-3)/2}\,dq}
+   =P_\ell(0)
+       \frac{\Gamma((h-1)/2)\Gamma(h/2)}
+            {\Gamma((h-\ell-1)/2)\Gamma((h+\ell)/2)} .
+$$
+第二个等号将 $P_\ell(q)/P_\ell(0)={}_2F_1(-\ell/2,(\ell+1)/2;1/2;q^2)$ 按有限和作 Beta 积分即可。则 $A_{\ell,j}/A_{0,j+\ell/2}\to r_{h,\ell}$。给出取系数的控制。因为 $(h-3)/2>0$，$((1-y)^2+4y q^2)^{(h-3)/2}$ 在闭单位盘上按从零点的支连续，且一致 Hölder 连续，直接分解成两枚 $1-e^{\pm i\theta}y$ 的幂即可。因此 $A_\ell-r_{h,\ell} A_0$ 在 $y=-1$ 附近为 $O(|1+y|^{1-h+\eta})$，某个 $0<\eta<1$，在 $y=1$ 附近为 $O(|1-y|^{2-h})$，其它弧上一致有界。用半径 $1-1/n$ 的 Cauchy 积分，得其第 $n$ 阶系数是 $o(n^{h-2})$。配合 (93) 中 $A_j$ 的等价式便得所称比值。
+
+于是
+$$
+        \lim_{j\to\infty} j a_j
+               =2\cdot4^h B_{h,\ell} c(h) R_{h,\ell},
+$$
+其中 $R_{h,\ell}$ 即 $r_{h,\ell}^2$ 除以上述范数比的极限，用倍角公式化简。对于任意这样的 $a$，将 $w=\cosh s,\ t=e^{-s}$ 代入级数并对几何级数求导即得
+$$
+ \lim_{w\downarrow1}w(w^2-1)((w^2-1)a''-C a)
+                              =2\lim_{j\to\infty}j a_j.
+$$
+结合 (98) 就是 (100)。
+
+## 各固定自旋的原初计数与联合尾中的比例
+
+上一节的二阶算子 $\mathcal B$ 还能移到更高维的共形块。此处只把它用在四点函数的计算，不假设高维磁化场存在。令 $m\ge0$ 为固定偶数，沿用 $p=2d$、$\alpha=4d-2$。置
+$$
+ \begin{aligned}
+ w_{h,m}&=2^{h-d-1}(h-1)
+        \frac{\Gamma(h-1/2)}{\Gamma(h/2)\Gamma((h-1)/2)} B_{h,m},\\
+ \widehat w_{h,m}&=\frac{R_{h,m}}{(2m+1)P_m(0)^2}\,w_{h,m}
+                       \qquad(h>m+1).
+ \end{aligned}
+$$
+$m=0$ 时 $B_{h,0}=\sum_{v\in\mathcal B_h} c_v^2$，$R_{h,0}=1$，两种权都是 (63) 的 $w_h$。对守恒层 $h=m+1$ 令 $\widehat w_{h,m}=0$。
+
+**命题。** 对每个固定偶数 $m$，存在实常数 $c_m$ 和 $\xi_m>0$ 使
+$$
+ \sum_h \widehat w_{h,m}e^{-s h}
+    =\frac{2^{2-d}\Gamma(\alpha)}{\Gamma(\alpha/2)^2}
+                  s^{-\alpha}+c_m+O_m(s^{\xi_m}) .
+                                                                    \tag{102}
+$$
+特别地
+$$
+ \sum_{h\le T} w_{h,m}
+    \sim(2m+1)\frac{2^{2-d}}{\alpha\Gamma(\alpha/2)^2}T^\alpha.
+                                                                    \tag{103}
+$$
+对于 $m=0$ 已有 $c_0=c_*>0$。后面给出其余 $c_m$ 的有收敛控制的积分，不推断它们的符号。这里的权和角归一化写明在上，和 (64) 后所引的固定自旋计数文献比较时应先换算这两处。
+
+作为 (94) 的加强，在所有正自旋家族中以 $M>T$ 截断，再按 $\mathcal K_{h,\ell}$ 取概率，则自旋的极限分布为
+$$
+ \boxed{\qquad
+       \pi(m)=\frac{2(2m+1)P_m(0)^2}{m(m+1)-2},
+                  \qquad m=2,4,6,\ldots .
+ \qquad}                                                          \tag{104}
+$$
+例如自旋二所占比例为 $5/8$。极限在总变差意义成立。
+
+### 将原来的自旋变成标量
+
+以下取 $m\ge2$。在形状变量 $p_1,p_2$ 上令
+$$
+ g(p_1,p_2)=f(1,p_1^{-d},p_2^{-d}),\qquad
+ L_i=\partial_{p_i}(p_i\partial_{p_i}),\qquad
+ g_m=1+\frac{(L_2-L_1)^m g}{(d)_m^2}.
+$$
+由 $p_1=(w+z)^2/4,\ p_2=(w-z)^2/4$ 得 $L_2-L_1=\mathcal B$。按 [Dolan 和 Osborn，式 (4.34)–(4.37)](https://arxiv.org/pdf/1108.6194#page=24)，一次作用把维数 $D$ 的一枚等外维共形块升到 $D+2$ 维，能量加一，自旋减一，自旋零时得零。归一化使首项为 $(4t)^h$ 乘在一处取一的球谐多项式，则每一步乘数为 $(h-1)\ell(\ell+D-2)/(2(D-1))$，这里 $h,\ell,D$ 取当步作用前的值。它也可从 $\mathcal B$ 作用在首项后角多项式在一处的导数核对。于是 $g_m-1$ 只保留 $\ell\ge m$ 的家族，新参数为
+$$
+       D=3+2m,\qquad H'=h+m,\qquad j=\ell-m .
+$$
+它们满足 $H'\ge D-2+j$。新块的标量首项系数为
+$$
+       B'_h=\frac{(h-1)_m(2m)!}{4^m m!(d)_m^2} B_{h,m}.              \tag{105}
+$$
+实际微分均在 $w>1$ 作，径向展开的固定正间隙吸收有限次导数。每步将 $P_\ell$ 换为相应高维归一化球谐，关于能级的损失也只有多项式。所用共形块的径向级别、球谐范围与守恒层上的解释见 [Hogervorst 和 Rychkov，§2–3](https://arxiv.org/pdf/1303.1111#page=7)。
+
+置 $d'=d+m$，$n=D-1=2m+2$，用
+$$
+     f_m(u,v,w')=u\,g_m((v/u)^{-1/d'},(w'/u)^{-1/d'})
+$$
+给新四点，其中三个配对的二点幂为 $2d'$，$u$ 取原来内外两对各自的配对。这里不对 $f_m$ 的三槽假定置换对称。若原来取 Wick 和，则 $g_m=1+p_1^{-d'}+p_2^{-d'}$，故得到同一外维的 Wick 和。
+
+### 更高维的角积分
+
+取外端球面为 $S^n$，内端仍为 $0,r e_1$。以 $W(x),V(x)$ 暂记 (43) 中两个球面读数用新四点与内端配对所得的数，减去各端自身配对，按条件 $x=1-n_1\cdot n_2$ 均匀平均。定义
+$$
+ F_m(r)=\int_0^2 x^{d-1}(2-x)^m
+      \left[V(x)+\partial_x W(x)-\frac{m}{2-x}W(x)\right]dx .
+                                                                    \tag{106}
+$$
+因 $m\ge2$，不需要 (43) 的反足点减项。这个公式只读新家族中的标量，具体为
+$$
+ \begin{aligned}
+ F_m(r)=\sum_{h\ge m+1} B'_h\,
+    &2^{h-d-1}(h+m-1)
+            \frac{\Gamma((h-m)/2)m!}{\Gamma((h+m)/2)}
+             r^{h+m-2d'}\\
+   &\cdot {}_2F_1\left(\frac{h+m}2,\frac{h-m-1}2;
+                                     h-1/2;r^2\right).
+ \end{aligned}                                                     \tag{107}
+$$
+
+为说明 (107)，先对单块使用保持单位球面的变换。径向 $V$ 与 $W$ 的外维分别为 $d'+1,d'$。(47) 中的 $2$ 改为 $n$，角概率元正比于 $x^m(2-x)^m dx$。将 (106) 按 (48) 截断，把 $\partial_x W$ 分部积分，权的 $(2-x)^m$ 导数恰好由末项抵消。故余下两权为
+$$
+ x^{d-1}(2-x)^m f_\epsilon,\qquad
+ x^{d-2}(2-x)^m((1-d)f_\epsilon-x f_\epsilon').
+$$
+除以角概率元后，幂恰为 $d'+1-n,d'-n$。因此 (48) 的右边只多一个因子 $(2-x)^m$。
+
+说明零端截断。固定与球面分离的两枚内点。外点接近时，$w\asymp x^{-1/2}$，$|z|\le1$。一枚新标量块给
+$W_i=A_i x^\gamma+O(x^{\gamma+1})$、
+$V_i=-\gamma A_i x^{\gamma-1}+O(x^\gamma)$，
+其中 $\gamma=(H'-2d')/2$，下标 $i$ 表示额外乘两方向之和的第 $i$ 个坐标。确实 $(4t)^{H'}$ 的首系数是常数，后项在反足点展开中至少高两阶。将 $w$ 写回两种交叉距离的和除以原配对长度，首项为 $x^\gamma$ 乘外点附近的光滑系数，相对误差 $O(x)$。均匀平均切向方向会消掉该光滑系数的一次切向项。两半径的混合导数对 $x+\cosh(s_1-s_2)-1$ 给 $-\gamma/x$，余项至多损失一次 $x^{-1}$。同样估计不乘额外的角向量也成立。对正自旋只需 $W_i=O(x^\gamma),\ V_i=O(x^{\gamma-1})$，此时 $H'\ge2m+3$。因此 (106) 可积，且标量的截断首项为 (48) 中全导数
+$-A_i\partial_x(x^{\gamma+d}f_\epsilon')$
+再乘 $(2-x)^m$。分部后它与误差都是 $O(\epsilon^{\gamma+d})$，其中 $\gamma+d\ge1/2$。正自旋的截断贡献至多 $O(\epsilon^{\gamma+d-1})$，指数仍为正。所有这些控制也适用于有固定正间隙的家族求和，因为在 $x$ 小处只需先分离 $H'\le2m+3$ 的有限部分，余项可多取两次角导数。故 (106) 确实被全部 $P_i-K_i$ 消去。
+
+对内端乘回自身配对的倒数，所得函数只依赖两点在单位球内的双曲距离。将一枚内点置于零，记该函数为 $F^\circ(r)$。其径向方程为
+$$
+ \left[\Theta(\Theta-D)-r^2\Theta(\Theta-D+2)\right]F^\circ
+     =[H'(H'-D)+j(j+D-2)]F^\circ,\qquad \Theta=r\partial_r .
+$$
+确实，一般内点 $x,y$ 下的参数可取 $|x-y|^2/((1-|x|^2)(1-|y|^2))$，用 (85) 证明中的混合导数式在 $y=0$ 计算即得。若 $j>0$，球面平均只读标量，最早可能的幂为 $r^{H'+j}$，因为 $j$ 阶以前的平移不含标量。在 $j\ge2$ 及 $H'\ge D-2+j$ 时，代入这个幂的指标值 $(H'+j)(H'+j-D)$ 已严格大于方程右侧的特征值，往后各阶也如此，故该配对为零。这里 $j$ 为偶数，没有 $j=1$ 的情形。
+
+若 $j=0$，首项在 (106) 中只需将 $W$ 换成 $B'_h r^{H'-2d'}(2x)^\gamma$，$V+\partial_x W$ 换成其 $H'^2/4$ 倍，与 (44) 相同。用 Beta 积分得到 (107) 的首项，随后逐阶解径向方程即得该超几何级数。以上都是单个共形块的运算，不使用高维场的存在。
+
+### 高维角积分的近球面展开
+
+记 $s=\sqrt{1-r^2}$，
+$$
+ Q_m=\frac{(2m+1)!}{2^m(d)_m^2},\qquad
+ J_m=\int_{-1}^1(1-z^2)^m dz=\frac{2^{2m+1}(m!)^2}{(2m+1)!}.
+$$
+则对某个 $\eta_m>0$ 及实常数 $C_m$ 有
+$$
+       \frac{r^{2d'} F_m(r)}{Q_m}
+      =2^{3d-1}s^{-\alpha}+2c_m\log(1/s)+C_m+O_m(s^{\eta_m}).
+                                                                    \tag{108}
+$$
+其中 $c_m$ 有如下形状积分。令 $y_1,y_2\in\mathbb R^n$，$b_i=|y_i|,\ b_{12}=|y_1-y_2|$，$\mathcal A=\{1\le\max(b_1,b_2)<2\}$，$\Sigma_n$ 为 $S^n$ 面积。记 $(u,v,w')=(b_{12}^{-2d'},b_1^{-2d'},b_2^{-2d'})$。则
+$$
+ c_m=\frac{2^{1+m-d}J_m\,4(d')^2}
+            {Q_m\Sigma_n^2(n-1)\log2}
+      \int_{\mathcal A} b_{12}^{p-n}
+       \frac{|y_1\wedge y_2|^2}{b_{12}^2 b_1^2 b_2^2}
+               [-v w' (f_m)_{v w'}(u,v,w')]\,d^n y_1 d^n y_2 .
+                                                                    \tag{109}
+$$
+$m=0$ 时它回到 (55)。
+
+**推导。** (52) 在维数 $D$ 中仍适用，只须将该式的 $d$ 换成 $d'$，把 $\chi$ 换为 $\chi/(n-1)$，且使用 $f_m$。确实 (51) 用到的是垂直于两个方向的一枚指定坐标的平方均值，垂直空间现在有 $n-1$ 维。公式的其余部分只用齐次性和乘积法则。以下用 $\delta=1-r$，$s_i=|n_i-e_1|$，$s_{12}=|n_1-n_2|$。
+
+先取 Wick 和。$V+\partial_x W$ 不依赖于 $x$，其值为
+$$
+ \frac{2(d')^2(1-r^2)}{J_m}
+     \int_{-1}^1\frac{(1-z^2)^m}{(1-2rz+r^2)^{d'+1}}\,dz.
+$$
+对 $x$ 积分再乘 $2^{d+m}\operatorname{Beta}(d,m+1)$。在 $z$ 积分中置 $u=2r(1-z)/\delta^2$，其首项为 $\delta^{-2d}\operatorname{Beta}(m+1,d)/2$，误差为 $O(1+\delta^{1-2d})$。这是将 $(1+z)^m$ 换为 $2^m$，$u$ 的上端补到无穷，再把外因子 $r^{-m-1}$ 换为一所得。因 $d'\operatorname{Beta}(d,m+1)=m!/(d)_m$，就给出 (108) 的幂项和正幂误差。(106) 的末项只有常数极限和正幂误差，由单点积分在 $z$ 近一处的可积幂 $m-d'=-d>-1$ 得到。
+
+下证减掉 Wick 后的控制。以 $U_m=u+v+w'-f_m$，三边为 $r s_{12},\sqrt{D_1},\sqrt{D_2}$，最大边与最小边记为 $L,l$。对 $U_m$ 作至多两次关于 $u,v,w'$ 的对数导数，含不作导数时，结果满足上盖
+$$
+ C_m' L^{-2d'}
+ \begin{cases}
+    (L/l)^{p-1}, &\text{第一边最短},\\
+    (L/l)^{2d'-1},&\text{第二或第三边最短}.
+ \end{cases}                                                       \tag{110}
+$$
+若第一边最短且远小于其余两边，按提升后的径向展开看。最早的非真空能量为至少 $2m+1$，且在 $2m+3$ 以前只有标量首项，它不带角变量。特别是 $(4t)^{H'}$ 中的 $t$ 仅依赖 $w=\sqrt{p_1}+\sqrt{p_2}$，对数导数在这些项上没有角损失。其余项两次导数至多损失 $(L/l)^2$，得第一行。
+
+若第二边最短，先把第一边定为一，$p_1=l^2\ll1$，$p_2=1+O(l)$。使用提升前的普通径向 OPE，减去占优真空 $p_1^{-d}$ 后，各项形如
+$$
+ l^{b-p}\,P_j(Z),\qquad Z=\frac{1+p_1-p_2}{2l}.
+$$
+在原始磁场的这类项中 $b-j\ge1$，由原初态的幺正界、最低正偶能量大于一及平移的角动量上界给出。$L_1,L_2$ 每用一次，最多损失 $l^{-2}$，且余因子仍为 $l,Z$ 的多项式，$Z$ 次数至多 $j$。这是因为 $p_1\partial_{p_1} Z=(l-Z)/2$、$\partial_{p_2}Z=-1/(2l)$、$p_2=1+l^2-2lZ$。作用 $m$ 次之后，再取两次对数导数额外损失的次数至多 $\min(j,2)$。在固定第一边及最后恢复齐次性时，三槽的对数导数都只是 $p_i$ 的对数导数及常数的线性组合。故得到第二行。只需对 $b\le3$ 的项作多项式论证，高阶余项按固定正间隙取到 $2m+2$ 阶形状导数即可。第三边对称。这里占优真空在提升时恰变为新的占优真空，已经相减。对再多一阶导数，只需粗略按 $L/l$ 的固定幂增长，同样可得。
+
+具体说明 (110) 对积分的作用。两份球面概率元乘 $2^{1+m-d}J_m s_{12}^{p-n}$ 即为 (106) 中不带末项附加因子的测度。在 $\max(s_1,s_2)\asymp\rho\ge\delta$ 的壳上，测度乘 $L^{-2d'}$ 总计至多 $C\rho^2$。若第一边比 $\rho$ 小，进一步限制 $l\asymp\tau\rho$，$0<\tau\ll1$，测度多出 $\tau^p$，所以 (110) 的第一行只剩 $C\rho^2\tau$。若第二或第三边很小，则测度多出 $\tau^n$，第二行只剩 $C\rho^2\tau^{3-p}$，此时 $\tau\gtrsim\delta/\rho$。乘上 (52) 的因子时，$\chi/(D_1D_2)\lesssim\rho^{-2}$，因 $\chi\le\min(s_1^2,s_2^2)$。其余各项由 $1,a_i,a_1a_2$ 控制。对 $\tau$ 作二幂求和后，它们每壳的代价依次至多
+$$
+         C\rho^2,\qquad C\rho(\delta/\rho)^{2-p},\qquad
+                                  C(\delta/\rho)^{3-p}.
+$$
+最内块 $\max(s_1,s_2)\le\delta$ 按 $\rho=\delta$ 用同样估计，因 $D_i\asymp\delta^2$。这些控制尤其证明 (109) 绝对收敛。最后 (106) 的 $1/(2-x)$ 只在反足点附近有额外奇性，那里第一边大于常数，且第二、第三边至少一个大于常数。固定近点一侧，另一侧距反足点 $\tau$ 以内的附加代价为 $O(\tau^{n-2})$，因 $n\ge6$ 足够可积。
+
+现在沿用 (66) 的连续壳求和。明确地，不带 $a_i$ 和 $\chi$ 的项由 $C\rho^2$ 得常数极限，带单个 $a_i$ 的总和是 $O(\delta^{2-p})$。带 $a_1a_2$ 的项以 $\delta$ 为尺度缩放两枚近点，极限存在，尾壳由 $(\delta/\rho)^{3-p}$ 控制。$\chi$ 项用 $\rho=\max(s_1,s_2)$ 作连续壳坐标时，在 $\delta<\rho<\rho_0$ 的壳密度是 $B(\rho,\delta/\rho)$ 乘 $d\rho/\rho$。当两变量同为零时，切平面上的 $\chi/\rho^2$ 极限为 $|y_1\wedge y_2|^2/b_{12}^2$，故每单位对数尺度的积分正是 $Q_m c_m$。这些极限都有正幂控制。对壳密度先挖去相对最短边小于 $\tau$ 的部分，费用 $O(\tau)+O(\tau^{3-p})$，其余部分的形状导数由 (110) 后的多项式界控制，故与 (66) 一样对两个小参数分别有一致 Hölder 界。最内块和 $a_1a_2$ 的缩放积分先截到有限倍率 $T$ 再挖去短边，误差的其余常数至多按 $T$ 的多项式增长，可令 $T$ 按 $1/\delta$ 的充分小正幂增长。远处及反足点以同一挖球法得到正幂误差。于是扣除两坐标轴上的壳密度之差后，余项按 $\min(\rho^\gamma,(\delta/\rho)^\gamma)$ 求和，为正幂小量。用 $\log(1/\delta)=2\log(1/s)+\log(1+r)$ 即得 (108)。
+
+### 比例和尾的紧性
+
+在 (107) 中令 $s=\sqrt{1-r^2}$，两边乘 $r^{2d'}/Q_m$。守恒层 $h=m+1$ 的超几何函数为一，只给常数及正幂误差。其余各项均有两个严格正的上参数。在 (67) 作同一 Euler 换元，所得核为
+$$
+ I_{h,m}(s)=(1-s^2)^{(h+m)/2}
+       \int_0^\infty(1+su)^{-(h+m)/2}
+          (1+s/u)^{-(h-m-1)/2}\frac{du}{u}.
+$$
+由 (105) 及倍角公式，核前面的系数就是 $\widehat w_{h,m}$。在固定 $m$ 下，(68) 的证明只须将两指数分别改为 $(h+m)/2$、$(h-m-1)/2$，它们和 $h/2$ 相差固定常数，且第二个有正下界，由谱离散性及已去掉守恒层得到。故 $K(hs)=2K_0(hs)$ 的一致比较仍有同一误差阶。由 (108) 和 (69)–(70) 的反演即得 (102)。再用 $R_{h,m}/P_m(0)^2\to1$ 及 (64) 的正测度论证得到 (103)。
+
+最后对固定偶数 $m\ge2$，(100) 与 (103) 一起给
+$$
+    \sum_{h:\, M>T}\mathcal K_{h,m}
+      \sim \frac{2(2m+1)P_m(0)^2}{m(m+1)-2}
+                 \frac{8\pi}{\kappa\Gamma(p-1)^2}T^{-\kappa}.
+$$
+这些逐个极限已经占满 (94) 的总量。事实上，令 $b_m=P_m(0)^2$，则 $b_{m+2}/b_m=(m+1)^2/(m+2)^2$，并有
+$$
+   \pi(m)=\frac{2m}{m-1}b_m-\frac{2(m+2)}{m+1}b_{m+2}.
+$$
+从 $m=2$ 起求和，首项为一，尾项趋零，故 $\sum\pi(m)=1$。固定有限多个自旋先用逐个收敛，其余用总量之差上盖即可得 (104) 所称的总变差收敛。这里无需在维数提升中对 $m$ 取一致常数。
+
+## 常数项在同一非负形状密度上的表示
+
+(109) 需要高阶导数，但其所有常数可只用三维四点的同一个二阶导数表示。令
+$$
+ \begin{gathered}
+ P=p_1,\quad Q=p_2,\quad u=P-Q,\quad
+ v=\sqrt{2(P+Q)-1-u^2},\quad R=\sqrt{u^2+v^2},\\
+ H(P,Q)=-\partial_P\partial_Q g(P,Q)\ge0,\qquad
+ S_m(u,v)=\frac12\int_{-1}^1 P_m(u+i v t)\,dt .
+ \end{gathered}
+$$
+区域为 $P,Q>0,v>0$，$P_m$ 是 Legendre 多项式。$H$ 的符号来自 [形状曲率](shadow.md#三个配对变量)。有
+$$
+ \boxed{\qquad
+ c_m=\frac{2^{-d-1}}\pi
+      \lim_{T\to\infty}\iint_{R<T} v\,H(P,Q) S_m(u,v)\,dP\,dQ.
+ \qquad}                                                          \tag{111}
+$$
+$S_m$ 为实多项式。如果将 $(u,v)$ 理解为四维空间的第一坐标及其余三维坐标的长度，则 $S_m$ 是轴对称调和多项式，在轴上等于 $P_m$。测度 $v\,dP\,dQ=v^2\,du\,dv/2$ 正比于对应的体积元。对 $m>0$ 应保持 (111) 的球截断，以下证明先作角平均后的尾可积。$m=0$ 时 $S_0=1$，即 (55) 的非负积分。
+
+### 换元和形式伴随
+
+在 (109) 中置 $a=b_{12}^2,\ b=b_1^2,\ c=b_2^2$，$P=b/a,Q=c/a$。令 $\Delta=4bc-(b+c-a)^2=a^2 v^2$，则
+$$
+ d^n y_1 d^n y_2\ \longmapsto    2^{-n}\Sigma_{n-1}\Sigma_{n-2}\Delta^{(n-3)/2}da\,db\,dc .
+$$
+这是对两向量的夹角及两半径换元。因 $|y_1\wedge y_2|^2=\Delta/4$，原来的尺度积分是 $da/a$ 在该壳上的积分，等于 $2\log 2$。代入 $\Sigma_n=J_m\Sigma_{n-1}$、$\Sigma_{n-2}/\Sigma_n=(n-1)/(2\pi)$，再用
+$\partial_P L_1=(P\partial_P^2+2\partial_P)\partial_P$
+及 $Q$ 的同式，得
+$$
+ \begin{aligned}
+ c_m&=\frac{2^{-d-1}}{\pi (2m+1)!}
+            \iint v^{2m+1}\,\mathcal T^m H\,dP\,dQ,\\
+ \mathcal T&=Q\partial_Q^2+2\partial_Q-P\partial_P^2-2\partial_P,\qquad
+ \mathcal T^*=Q\partial_Q^2-P\partial_P^2.
+ \end{aligned}                                                     \tag{112}
+$$
+第一式绝对收敛，第二行的伴随按 $dP\,dQ$ 取。
+
+**多项式公式。** 有
+$$
+                    (\mathcal T^*)^m v^{2m+1}
+                               =(2m+1)!\,v S_m(u,v).
+                                                                    \tag{113}
+$$
+置 $b=P+Q=(1+u^2+v^2)/2$，以下在独立坐标 $b,u$ 中计算。记
+$$
+ \mathcal H_k=(2b-1)\partial_b^2+2u\partial_b\partial_u+
+                                    \partial_u^2+(k+2)\partial_b .
+$$
+它是独立坐标 $u,v$ 中的 $\partial_u^2+\partial_v^2+(k/v)\partial_v$。而 $\mathcal T^*=-u(\partial_b^2+\partial_u^2)-2b\partial_b\partial_u$。直接展开有
+$$
+       \mathcal H_{k+2}\mathcal T^*
+                 =(\mathcal T^*-2\partial_u)\mathcal H_k .
+$$
+$\mathcal H_{-2m}$ 消去 $v^{2m+1}$，故 (113) 左端关于 $u,v$ 二维调和。又对于任意多项式 $A(b,u)$，若 $j\ge1$，则 $\mathcal T^*(v^{2j+1} A)$ 为 $v^{2j-1}$ 乘多项式。除去此因子后在 $v=0$ 的边值为
+$$
+      (2j+1)\left(2j u+(u^2-1)\frac{d}{du}\right)
+                  A\left(\frac{1+u^2}2,u\right).
+$$
+两条性质都可用 $\partial_P v^2=2(1-u)$、$\partial_Q v^2=2(1+u)$ 算出。由
+$2j u+(u^2-1)\partial_u=(u^2-1)^{1-j}\partial_u (u^2-1)^j$
+和 Rodrigues 公式，(113) 左侧除以 $v$ 的边值为 $(2m+1)! P_m(u)$。二维调和且对 $v$ 奇的多项式由其轴上法向导数唯一确定。因 $v S_m(u,v)$ 等于 $P_m$ 的实系数原函数在 $u+iv$ 处的虚部，这就证明了 (113)。
+
+### 端点及球截断
+
+先对 $H$ 作大半径平滑截断，并在 $P=0,Q=0$ 各挖小球。在余下的紧域内，对 $\mathcal T$ 分部 $m$ 次是合法的，因为 (113) 证明中的中间权在每步分部前都至少含 $v^3$，它及其一阶导数在 $v=0$ 消失。对 $P=0$ 附近，令 $l=\sqrt P$。由 (110) 证明中提升前的近对展开，$H=O(l^{E-p-3})$，一次 $\mathcal T$ 至多再损失 $l^{-2}$，当截断是 $l$ 对小球半径之比的光滑函数时也如此。这里已去掉真空，它的混合导数为零。小球内 $v\le2l$，$Q=1+O(l)$，所以半径 $l$ 的壳在 (112) 中花费至多 $O(l^{1+E-p})$，分部后的同一壳也满足这一上盖。另一小球对称，故可放回两小球。
+
+为处理无穷远，在四点构形 $-e_1,e_1,R\omega,\infty$ 中取 $\omega\cdot e_1=u/R$。以第一对和第二对的二点乘积归一，交叉长度比平方正是 $P,Q$。当 $R>1$ 时，$g$ 除真空外有项
+$$
+                   R^{-a} A_{a,j} P_j(u/R),\qquad a-j\ge1 .
+$$
+这是普通径向展开，真空已被混合导数消去。此处 $\partial_u$ 固定 $b$，$\partial_b$ 固定 $u$，故 $H=(\partial_u^2-\partial_b^2)g$ 的展开项均是 $R^{-a'}$ 乘 $u/R$ 的多项式，次数 $j'$ 满足
+$$
+                              a'-j'\ge5 .                           \tag{114}
+$$
+确实两次 $u$ 导数将次数降二、幂指数增二，两次 $b$ 导数不增次数、幂指数增四。每个固定的 $m$ 只需在有限多个低能量项上用 (114)，足够高的余项以径向间隙和任意固定阶导数控制。
+
+取在 $R\le T$ 为一、$R\ge2T$ 为零的固定缩放截断。即使 $\mathcal T^m$ 也作用在这个截断上，(112) 在 $R\asymp T$ 的贡献仍是 $O_m(T^{-1})$。为看清幂次，将 (114) 的多项式先拆成单项。算子 $\mathcal T=\mathcal T^*-4\partial_u$ 的每一项或将次数降一且幂指数增一，或将次数增一且幂指数增三。截断只依赖 $R$，其径向导数给同样或更好的幂。故经过 $m$ 次后幂指数至少为 $a'+2m-j'\ge 2m+5$。壳内 $v^{2m+1}dP\,dQ$ 的质量至多 $O_m(T^{2m+4})$，得到所称误差。
+
+最后，按 (113) 分部后也可将平滑截断换成球截断。在四维球坐标中 $S_m$ 的逐次齐次项是 $R^k U_k(u/R)$ 的常数倍，$U_k(\cos\theta)=\sin((k+1)\theta)/\sin\theta$，直接将 $P_m$ 的每个单项代入定义即得。对固定 $R$ 作角积分，$U_k$ 与次数小于 $k$ 的多项式正交，因角权是 $\sin^2\theta\,d\theta$。由 (114)，保留下的 $H$ 项幂指数至少为 $k+5$。乘 $R^k$ 及四维体积元后径向尾至多 $O_m(R^{-2})\,dR$。这便给出 (111)，没有对绝对值不一定可积的多项式矩交换两个无界积分。
+
+## 把全部常数项压到实区间
+
+(111) 的四维调和矩可同时写成 $(0,1)$ 上一个对称密度的 Legendre 系数。这个密度在内点实解析，并且两个端点的主项只读**能量减角动量恰为一**的层。以下沿用 $1/2<d<3/4$，置 $\sigma=d-1/2\in(0,1/4)$。
+
+### 结论
+
+存在 $\omega\in L^1(0,1)$，$\omega(x)=\omega(1-x)$，使每个偶数 $m\ge0$ 满足
+$$
+                 c_m=\int_0^1 P_m(2x-1)\,\omega(x)\,dx .          \tag{115}
+$$
+有一个非负常数 $A$ 使在 $x\downarrow0$ 时
+$$
+     \partial_x^k\left(\omega(x)-A x^{-\sigma}\right)
+              =o(x^{-\sigma-k})\qquad(k\ge0).
+$$
+$A$ 在 (122) 给出，只要 $B_2>0$ 就严格为正。最近邻情形可用[应力与磁对的配对](stress.md)。于是
+$$
+ \boxed{\qquad
+   c_m=2A\frac{\Gamma(1-\sigma)}{\Gamma(\sigma)}\,
+       m^{2d-3}+o(m^{2d-3})\qquad(m\to\infty,\ m\text{ 偶}).
+ \qquad}                                                          \tag{116}
+$$
+这给出充分高偶自旋的常数项正性。这里没有对所有 $x$ 断言 $\omega(x)\ge0$，也没有用到能量减自旋在一之上的一致间隙。
+
+### 两个复变量
+
+令 $Z$ 在上半平面，$Y=\bar Z$，$P=ZY,\ Q=(1-Z)(1-Y)$，则 $u+i v=2Z-1$。写
+$$
+ \begin{aligned}
+ \mathcal U(Z,Y)&=1+P^{-d}+Q^{-d}-g(P,Q),\\
+ \mathcal G(Z,Y)&=P^d g(P,Q),\qquad G^\circ=\mathcal G-1,\\
+ \rho(Z)&=\frac{1-\sqrt{1-Z}}{1+\sqrt{1-Z}} .
+ \end{aligned}
+$$
+以下也令 $Z,Y$ 独立，先在两个相反半平面。按 (81) 的反足点展开，有绝对收敛的级数
+$$
+  G^\circ(Z,Y)=\sum_{a,b} b_{a,b}\rho(Z)^a\rho(Y)^b,\qquad
+       b_{a,b}=b_{b,a}\ge0,\quad a,b\ge1/2,\quad a-b\in2\mathbb Z .
+                                                                    \tag{117}
+$$
+确实，$\mathcal G=g(1/P,Q/P)$，由配对置换和齐次性得到。取 $Y=\bar Z$，在 (81) 中用 $t=|\rho(Z)|$ 和 $z=\cos(\arg\rho(Z))$。Legendre 多项式 $P_j(\cos\theta)$ 的 Fourier 权非负，由生成函数分成 $(1-e^{i\theta}t)^{-1/2}(1-e^{-i\theta}t)^{-1/2}$ 可见。若能量为 $\lambda$、角频率为 $k$，则 $a,b=(\lambda\pm k)/2$。因 $\lambda-j\ge1$ 及 $j$ 为偶数，得到 (117)。两个模长都小于一时，可用它们的较大者作同半径绝对上盖。由此得到向独立变量的解析延拓，幂选相应的上下半平面边值。
+
+在这两个相反半平面上由解析延拓有
+$$
+ \mathcal U
+ =1+P^{-d}-Q^{-d}G^\circ(1-Z,1-Y)
+ =P^{-d}+Q^{-d}-G^\circ(1/Z,1/Y).                                 \tag{118}
+$$
+两式在原来的共轭变量上都来自配对对称，两个变量上的幂分别续接。特别是 $Z,Y$ 都在 $(0,1)$ 时
+$$
+  \mathcal G(Z,Y)=\left(\frac{ZY}{(1-Z)(1-Y)}\right)^d
+                             \mathcal G(1-Z,1-Y).
+$$
+记 $z_*=4|\rho(Z)|/(1+|\rho(Z)|)^2$，同样定义 $y_*$。由 (117) 可将 $|G^\circ(Z,Y)|$ 用 $G^\circ(z_*,y_*)$ 上盖。后面常用的两个实变量估计为
+$$
+ \begin{aligned}
+   \mathcal G(x,y)&\lesssim ((1-x)(1-y))^{-d},\qquad 0<x,y<1,\\
+   G^\circ(x,y)&\lesssim x^{1/2}(1-y)^{-d},\qquad 0<x\le1/2,\ 0<y<1.
+ \end{aligned}                                                     \tag{119}
+$$
+第一式可先将小于 $1/2$ 的参数增至 $1/2$ 再交叉。第二式在 $x$ 的正系数展开中提出 $\rho(x)^{1/2}$ 后用第一式。
+
+### 球截断的复积分
+
+下文在奇数 $m$ 时也用 (111) 定义 $c_m$，这时由 $P,Q$ 交换得到 $c_m=0$。记 $F_m^*(Z)=(1-Z)P_m(2Z-1)$。用 $H=\partial_P\partial_Q\mathcal U$，在 (111) 中对 $P$ 分部一次，得
+$$
+ c_m=\frac{2^{-d}}\pi \int_{\mathbb C}
+        F_m^*(Z)\,(-\partial_Q\mathcal U)(Z,\bar Z)\,d^2 Z.         \tag{120}
+$$
+在无穷远按 $|Z|$ 作球截断。确实，$v S_m$ 是 $P_m$ 原函数在 $2Z-1$ 的虚部。其 $P$ 导数为 $2\operatorname{Re}F_m^*(Z)/v$，而 $dP\,dQ=2v\,d^2 Z$。在上半平面计算后再作共轭反射就得到常数。$v=0$ 的边界项为零。在 $P=0,Q=0$ 附近用 (114) 证明中的短边展开，$\partial_Q\mathcal U$ 最多为 $O(l^{E-p-2})$，其中 $l$ 为短边，故两处小球都可放回。
+
+说明无穷远的分部及球心选择。在 $R$ 大处，$\partial_Q\mathcal U$ 的各项是 $R^{-a'}$ 乘 $u/R$ 的多项式，次数 $j'$ 满足 $a'-j'\ge3$。对 $g$ 的部分这是 (114) 的一次导数版本，$Q^{-d}$ 的导数则给 $a'-j'\ge p+2$。采用 (114) 证明中的 $R$ 平滑截断。截断的 $P$ 导数是径向的 $O(T^{-2})$ 项，乘 $v S_m$ 后只有 $j'\ge k$ 的项能与 $v R^k U_k(u/R)$ 有非零角积分，故该壳的总误差至多 $O(T^{-1})$。在 (120) 自身的二维积分里，$(2Z-1)^k$ 同样只与角次数至少 $k$ 的项配对，故先积分角度后径向尾为 $O(T^{-1})$。换球心时，可将关于 $|2Z|/T$ 的平滑截断在移位量 $1/T$ 作有限 Taylor 展开。第 $j$ 项为 $O(T^{-j})$ 乘角次数至多 $j$ 的多项式，故在相应项中 $j'+j\ge k$，代价仍是 $O(T^{-1})$。余项只须展开到次数超过 $\deg F_m^*+2$。以 $|Z|$ 为半径时也有同样的尾估计，因为将 $R^{-a'}(u/R)^j$ 绕新球心按半径倒数展开，每多一阶角次数至多增一。因此可改用 $|Z|$ 的球截断。
+
+### 切口上的实积分
+
+对于 $0<x<1<y$，记
+$$
+   b(x,y)=\operatorname{Im}\mathcal U(x-i0,y+i0),\qquad
+   \Psi(x)=\frac1\pi\int_1^\infty\frac{b(x,y)}{y-x}\,dy,\qquad
+   \Theta(x)=\frac1\pi\int_1^\infty\frac{b(x,y)}{(y-x)^2}\,dy .
+$$
+下面证明这些通常积分存在，且 (115) 中可取
+$$
+                \omega(x)=2^{-d}x(1-x)(2\Theta(x)-\Psi'(x)).
+                                                                    \tag{121}
+$$
+
+先在 (120) 固定 $P=|Z|^2\ne1$，令 $Y=P/Z$，则 $Q=1+P-Z-P/Z$。沿逆时针圆，除去 $2\pi$ 的角积分为
+$$
+ -\frac{1}{2\pi i}\oint \frac{F_m^*(Z)}{Y-Z}
+                         \frac{d}{dZ}\mathcal U(Z,P/Z)\,dZ .
+$$
+原被积函数在 $Y=Z$ 处的奇性可消，因该导数为 $(Y-Z)\partial_Q\mathcal U/Z$。先将圆略向内缩，再对 $Z$ 分部，把导数移到 $F_m^*/(Y-Z)$ 上。由 (117)–(118)，到圆内只须留切口 $0<x<\min(1,P)$。确实负实轴两侧的幂相位由 $a-b\in2\mathbb Z$ 抵消。两个变量都在 $(0,1)$ 时直接用 (117)，都大于一时改用倒数变量，均能通过实轴。切口上则用 (118) 第一式，两个 $\rho$ 的模均小于一。
+
+在切口的右端，$P\ne1$ 时 $\mathcal U$ 至多为到端点距离的 $-\sigma$ 次幂，由 (119) 第二式及 (118) 给出。在 $Z\to0$ 时，$\mathcal U=O_P(|Z|^{-d})$。具体地，若 $|\arg Z|\le\pi/2$，在 (118) 第一式中有 $1-(1-Z)_*\asymp |Z|$ 以及 $1-(1-Y)_*\asymp |Y|^{-1}$，再用 $|Q|\asymp |Y|$。若 $|\arg Z|\ge\pi/2$，则直接用 $Z_*=O(|Z|)$ 和 $1-Y_*\asymp |Y|^{-1}$。所以两端的小圆均无贡献。下侧切口有 $Y=y+i0$，上侧为其共轭，故该角平均是
+$$
+ \frac1\pi\int_0^{\min(1,P)} b(x,P/x)
+     \left[\frac{(F_m^*)'(x)}{y-x}
+            +\frac{(x+y) F_m^*(x)}{x(y-x)^2}\right]_{y=P/x}dx .
+$$
+以 $dP=x\,dy$ 积分，(120) 就给出
+$$
+       c_m=2^{-d}\int_0^1
+        \left[(x F_m^*(x))'\Psi(x)+2x F_m^*(x)\Theta(x)\right]dx .
+$$
+再对 $x$ 分部得到 (121)。以下给出此处的换序和端点控制。
+
+在 $x$ 的复圆盘 $|X-x|<c x(1-x)$ 内，取 $c>0$ 充分小。把 $b$ 解析延拓为两侧边值的差除以 $2i$，用 (118) 第一式确定这两支。若 $t=y-1\ge1$，有某个 $\eta>0$ 使在缩半的圆盘内
+$$
+       |\mathcal U(X,y\pm i0)|\lesssim
+                          [x(1-x)]^{-d}t^{-\eta}.
+$$
+这里 $X$ 取与相应边值配套的局部解析支。证明时，先在原盘上用 $(1-X)_*\asymp1-x$、$1-(1-X)_*\asymp x$ 以及 $(1-y)_*=t/(1+t)$。由 (118) 第一式及 (119) 得不含 $t^{-\eta}$ 的同一上盖。在 $y+i0$ 情形的下圆弧 $\operatorname{Im} X\le-c x(1-x)/2$，可改用 (118) 第二式，此时 $1-(1/X)_*\gtrsim x(1-x)$，由 $\rho$ 的公式直接算出。用 (119) 第二式就多出 $t^{-1/2}$。对绝对值的对数用圆盘的 Poisson 上界，因这段圆弧在缩半盘的调和测度有正下界，得到所需估计。另一支用上圆弧。
+
+若 $0<t\le1$，在同一盘上由 (118) 第一式和 (119) 得
+$$
+                  |b(X,1+t)|\lesssim x^{-d}(1-x)^{-d} t^{-\sigma}.
+$$
+常数一和 $P^{-d}$ 在边值之差中消失。因 $F_m^*(x)=O_m(1-x)$，两项合用即给上述双积分绝对收敛，靠近 $x=1,t=0$ 时只须积 $(1-x)^{-d}t^{-\sigma}/(1-x+t)$，此处 $d+\sigma<1$。还给出 $\Psi,\Theta$ 的局部解析性，$x F_m^*(x)\Psi(x)$ 在两端趋零。对 $x$ 的一次导数用 Cauchy 估计至多多付 $C/(x(1-x))$，故 (121) 可积。对所有奇数 $m$，(120) 已知为零，所以所有奇阶 Legendre 系数为零。由多项式稠密性和内点的连续性可知 $\omega(x)=\omega(1-x)$。
+
+### 守恒层给出的端点系数
+
+令 $\epsilon=1-x$，$\tau(t)=(\sqrt{1+t}-1)/(\sqrt{1+t}+1)$。定义正幂和
+$$
+    B(t)=\tfrac12\sum_b b_{1/2,b}\tau(t)^b.
+$$
+则 (116) 中的系数为
+$$
+ \boxed{\quad
+        A=\frac{2^{-d}\sigma\sin(\pi\sigma)}\pi
+                          \int_0^\infty t^{-d-1} B(t)\,dt .
+ \quad}                                                           \tag{122}
+$$
+(117) 中若 $a=1/2$，能量减角频率为一，必须来自一枚满足原初能量减自旋为一的正自旋家族，且只取保持此差的后裔。特别地 $b_{1/2,5/2}=24 B_2$，这是 $4^3 B_2 P_2(\cos\theta)$ 的二次复 Fourier 系数。积分的有限性下面一并证明。
+
+固定 $t>0$，由 (118) 第一式可取 $\epsilon\downarrow0$。因 $\rho(\epsilon)\sim\epsilon/4$，$\rho(-t-i0)=-\tau(t)-i0$，在 (117) 只剩 $a=1/2$，此时 $b=1/2+2j$，所有项的相位都是 $-i$。$Q^{-d}$ 的相位为 $e^{i\pi d}$，故
+$$
+       \epsilon^\sigma b(1-\epsilon,1+t)
+                    \longrightarrow -\sin(\pi\sigma) t^{-d}B(t).
+                                                                    \tag{123}
+$$
+为对切口积分，以下估计仍在前述缩小复圆盘内成立。若 $0<t\le1$，有
+$$
+ |b(X,1+t)|\lesssim
+       (\epsilon t)^{E/2-d}
+          +(\epsilon t)^{-\sigma}(\epsilon+t)^2 .                  \tag{124}
+$$
+确实，(117) 中 $a+b<3$ 时只有标量首项，因 $a=b$ 且能量不低于 $E$，得到第一项。其余的幂先各提出 $1/2$，剩余总幂不低于二。两个 $\rho$ 的模分别为 $O(\epsilon),O(t)$，都留有固定的收敛间隙，得到第二项。
+
+对 $t\ge1$，除前一节的 $t^{-\eta}$ 界外，还有
+$$
+ |b(X,1+t)|\lesssim
+               1+\epsilon^{-\sigma}t^{-\sigma/(2d)} .              \tag{125}
+$$
+置 $x_0=\max((1-X)_*,\tfrac12 t^{-1/(2d)})\le1/2$，这里只考虑充分小的 $\epsilon$。由 (117) 的正幂、交叉及 (119) 得
+$$
+ \begin{aligned}
+ G^\circ((1-X)_*,t/(1+t))
+   &\lesssim (\epsilon/x_0)^{1/2}\mathcal G(x_0,t/(1+t))\\
+   &\lesssim (\epsilon/x_0)^{1/2}(x_0 t)^d
+                       (1+x_0^{-d}t^{-1/2})\\
+   &\lesssim \epsilon^{1/2}t^d
+                     (\epsilon^\sigma+t^{-\sigma/(2d)}).
+ \end{aligned}
+$$
+乘上 $|Q|^{-d}$ 就得 (125)。这一优化利用了两侧各自的 $1/2$ 次幂，没有把任何大自旋项单独换成极限。
+
+在 $\epsilon^\sigma\Psi(1-\epsilon)$ 中，$0<t<1$ 时 (124) 的第二项除以 $\epsilon+t$ 再乘 $\epsilon^\sigma$ 后由 $C t^{-\sigma}$ 控制，第一项的积分趋零。$t\ge1$ 时，(125) 的衰减项给可积上盖。常数一只用到 $t=\epsilon^{-N}$，贡献 $O(\epsilon^\sigma|\log\epsilon|)$，其余用前一节的 $t^{-\eta}$ 界，取固定 $N$ 充分大即可。故 (122) 有限，并且
+$$
+ \epsilon^\sigma\Psi(1-\epsilon)
+     \to -\frac{\sin(\pi\sigma)}\pi\int_0^\infty t^{-d-1}B(t)dt,
+ \qquad \epsilon^{1+\sigma}\Theta(1-\epsilon)\to0 .
+$$
+第二式多一个 $\epsilon/(\epsilon+t)$，同样的控制即够。上述估计在 $X=1-\epsilon z$、$|z-1|$ 足够小的固定复邻域内一致有界。对实 $z$，第一式极限多因子 $z^{-\sigma}$，第二式仍为零。由正规族及解析函数唯一性，收敛在稍小邻域内逐阶可微。这在 (121) 中正给出 $x\uparrow1$ 的全部端点等价式，另一端用对称性。
+
+最后
+$$
+ \int_0^1 x^{-\sigma}P_m(2x-1)\,dx
+   =(-1)^m \frac{\Gamma(1-\sigma)\Gamma(m+\sigma)}
+                        {\Gamma(\sigma)\Gamma(m+2-\sigma)} .
+$$
+由 Rodrigues 公式积分即得。减去 $A[x^{-\sigma}+(1-x)^{-\sigma}]$ 后的余项，在距端点 $m^{-2}$ 以内直接积分为 $o(m^{2\sigma-2})$。在余下区间对余项用一次 $-\partial_x(x(1-x)\partial_x)$，这是 $P_m(2x-1)$ 的本征算子，特征值 $m(m+1)$。可用光滑截断过渡，二阶端点估计给出作用后的 $L^1$ 范数为 $o(m^{2\sigma})$。因 $|P_m|\le1$，除以特征值就得 (116)。
+
+## 端点展开中的低幂正系数
+
+(121) 的实密度还保留了低能家族的幂。这里先按 (117) 的**单侧角幂** $a$ 分组。同一组可有不同自旋的贡献，并不直接等于自旋零的谱表。写
+$$
+ \lambda_a(x)=x^{-d}\rho(x)^a,\qquad
+ J_b(x)=\sum_{n\ge0}
+ \frac{2b\,\Gamma(2d+2n)}
+      {4^{d+n}\Gamma(1+d+n-b)\Gamma(1+d+n+b)}x^n .
+$$
+$\Gamma$ 倒数在极点处取零。则在充分小的 $x>0$，
+$$
+ \boxed{\quad
+ \omega(1-x)=2^{-d}x(1-x)
+    \sum_{a,b} b_{a,b}\,
+       \big(\lambda_a'(x)J_b(x)-\lambda_a(x)J_b'(x)\big).
+ \quad}                                                          \tag{126}
+$$
+对固定的 $a$，将 (126) 的相应项除以 $x^{a-d}$ 即得到在零点解析的函数。记其常数项为
+$$
+ D_a=2^{-d}4^{-a}(a-d)\sum_b b_{a,b}
+       \frac{2b\,\Gamma(2d)}
+            {4^d\Gamma(1+d-b)\Gamma(1+d+b)}.
+                                                                    \tag{127}
+$$
+若 $1/2\le a<d+1$ 且 $a\ne d$，只要该组出现，就有 $D_a>0$。特别是每一枚能量 $h\in(E,3]$ 的双磁点可见标量都向 $D_{h/2}$ 作严格正的贡献。
+
+### 交叉给出的可和性
+
+对某个 $u\in(0,1)$，有
+$$
+       \sum_{a,b} b_{a,b}\,u^a
+                   |\sin\pi(b-d)|(1+b)^{-2d}<\infty.             \tag{128}
+$$
+这个估计不直接来自将一个角变量取到收敛圆上。证明时令 $t\ge1,\ v=\tau(t)$，并在 $\operatorname{Re} z>0$ 考虑
+$$
+ L_t(z)=t^{-d}\left(1+\sum_{a,b} b_{a,b}e^{-a z}v^b\right)
+              -4^d e^{-d z}(1-e^{-z})^{-2d}.
+$$
+由 (117) 的正系数和 (119)，$\operatorname{Re} z\ge2$ 时它一致有界。实 $z\ge2$ 时，令 $X=4e^{-z}/(1+e^{-z})^2$，交叉给出
+$$
+ L_t(z)=\left(\frac{X}{1-X}\right)^d
+                G^\circ(1-X,1/(1+t))=O(t^{-1/2}).
+$$
+在矩形 $2<\operatorname{Re} z<4,\ 0<\operatorname{Im} z<4\pi$ 上对 $\log|L_t|$ 用调和测度。实边在 $3+2\pi i$ 的调和测度严格为正，故 $L_t(3+2\pi i)=O(t^{-\eta})$，某个 $0<\eta<1/2$。将它乘 $e^{2\pi i d}$ 后取实部，再从 $L_t(3)$ 中减去，末尾的显式函数恰好抵消。对 $u=e^{-3}$ 得
+$$
+  t^{-d}\sum b_{a,b}u^a v^b\,(1-\cos(2\pi(a-d)))\lesssim t^{-\eta}.
+$$
+这里还舍去一个由真空给出的非负项。因 $a-b\in2\mathbb Z$，用 Cauchy 不等式及 (119) 得
+$$
+  t^{-d}\sum b_{a,b}u^a v^b |\sin\pi(b-d)|\lesssim t^{-\eta/2}.
+$$
+以 $dt/t$ 从一积至无穷，利用
+$\int_1^\infty t^{-d-1}\tau(t)^b dt\gtrsim(1+b)^{-2d}$
+就得 (128)，该下界只须取 $t\asymp(1+b)^2$。
+
+### 解析部分和混合幂的抵消
+
+对 $b\ge1/2$ 令
+$$
+ I_b(x)=\int_0^\infty \frac{t^{-d}\tau(t)^b}{t+x}\,dt .
+$$
+则
+$$
+      J_b(x)=\lambda_b(x)+\frac{\sin\pi(b-d)}\pi I_b(x).
+                                                                    \tag{129}
+$$
+证明时，将 $z^{-d}\rho(z)^b$ 的 Cauchy 公式用于从负实轴切开的半径 $r_0<1$ 的圆盘。它在 $-t$ 的上、下边值之差为 $2i\sin\pi(b-d) t^{-d}\tau(t)^b$，零端因 $b-d>-1$ 可积。故右端等于圆周积分再加 $I_b$ 在 $t>r_0$ 的部分乘上述正弦因子，是 $|x|<r_0$ 的解析函数。在 $|x|\le r_0/2$ 的统一上盖为
+$$
+       C_{r_0}\left(\rho(r_0)^b+
+                |\sin\pi(b-d)|(1+b)^{-2d}\right).                  \tag{130}
+$$
+圆周上用 $|\rho(z)|\le\rho(r_0)$。尾积分的不等式可令 $s=\tau(t)$ 并用 $t=4s/(1-s)^2$，只需对 $s^{b-d-1}(1-s)^{2d-1}(1+s)$ 在 $s\ge\tau(r_0)$ 积分。
+
+为算其第 $n$ 个系数，先取实 $b>d+n$。在正轴上对 $I_b$ 直接取系数并用同一换元，得到
+$$
+          (-1)^n\int_0^\infty t^{-d-n-1}\tau(t)^b dt
+         =\frac{(-1)^n\,2b\,\Gamma(2d+2n)\Gamma(b-d-n)}
+                 {4^{d+n}\Gamma(1+b+d+n)}.
+$$
+此时 $\lambda_b$ 对这阶没有贡献。乘正弦因子后由反射公式正好得 $J_b$ 的系数。对于任意固定 $n$，上述圆周与尾积分给出的系数关于 $b$ 在 $b>d-1$ 实解析，故结论延至所需的 $b\ge1/2$，证明 (129)。
+
+由 (118) 第一式及 (117)，
+$$
+ b(1-x,1+t)=\sum_{a,b} b_{a,b}
+       \lambda_a(x)\, t^{-d}\tau(t)^b \sin\pi(b-d).
+$$
+左边的 $b(\cdot,\cdot)$ 是切口边值，求和指标 $b$ 是右侧角幂。乘以 $(t+x)^{-1}$ 或 $(t+x)^{-2}$ 时，$t\ge1$ 的绝对换序由 (128) 得到，$t\le1$ 用 (124) 同一正幂上盖。于是 (121) 给出 (126) 的形式，其中 $J_b$ 先换为 $I_b\sin\pi(b-d)/\pi$。再用 (129)，多出的一项是 $\lambda_a'\lambda_b-\lambda_a\lambda_b'$ 对 $b_{a,b}$ 求和，因对称性恒为零。这解释了为何没有留下 $x^{a+b-2d}$ 一类混合幂。
+
+固定足够小的 $r_1>0$。由 (128)、(130) 及 (117)，将每项除以 $x^{a-d}$ 后所得解析函数 $F_{a,b}$ 满足
+$$
+       \sum_{a,b} r_1^a\sup_{|x|\le r_1}|F_{a,b}(x)|<\infty .
+$$
+确实 $\rho(x)/x$ 在零点取 $1/4$，其幂的固定阶导数只多付 $a$ 的多项式，故只要 $r_1$ 小到能用 (128) 的 $u$ 即可。这样 (127) 及以下截断都允许 $a$ 的集合有聚点。
+
+### 三以下各次幂
+
+若 $a<d+1<7/4$，则 $b=a+2j,\ j\ge0$。当 $d<a<d+1$ 时，$\Gamma(1+d-b)$ 的符号为正。若 $1/2\le a<d$，则不可能有 $b=a$，否则 $a+b<2d<E$。故 $j\ge1$，$\Gamma(1+d-b)$ 的符号为负。两种情形都给出 (127) 的严格正性。$a=d$ 时 $D_a=0$，$a=1/2$ 时 $D_a=A$。
+
+因此有绝对可和的端点展开
+$$
+ \omega(1-x)
+     =\sum_{1/2\le a\le3/2} D_a x^{a-d}
+                     +D_* x^{3/2-d}+o(x^{3/2-d}),                  \tag{131}
+$$
+其中 $D_*$ 仅为 $a=1/2$ 组在除以 $x^{1/2-d}$ 后的一次系数。正幂级数上盖允许对 $a>3/2$ 以及 $a>1/2$ 的一次余项分别用支配收敛，得到小阶。低于或等于三的标量首项在 $a=b=h/2$，其余沿同一侧最低角幂的后裔贡献也取同号。另一方面，一枚非标量原初态的最高角频率也给 $a=(h-\ell)/2$。故 (131) 的正性排除了同一幂下不同家族的抵消，尚不能把所有这些同号项判成标量。
+
+### 改写为原初态系数
+
+对于 $1/2\le a<3/2$ 且 $a\ne d$，(127) 有一个不必另算后裔的形式。以 $b'=a+\ell$，有
+$$
+ \boxed{
+ D_a=\frac{2^{-d}\Gamma(d)^2}\pi (a-d)\sin\pi(a-d)
+    \sum_{\ell\ {\rm even}\ge0}
+    B_{2a+\ell,\ell}\frac{(1/2)_\ell}{\ell!}
+    \frac{\Gamma(2b')\Gamma(b'-d)}
+         {\Gamma(b')^2\Gamma(b'+d)} .
+ }                                                                 \tag{132}
+$$
+求和只取实际出现的家族，因此 $b'>d$。$a=3/2$ 的情形除式中各项外，还可能有 $a=1/2$ 家族单侧幂提高一的项。
+
+为证明，固定原初态能量 $h$ 与自旋 $\ell$，在 $Z\to0$ 时，(117) 中该家族最小的第一幂为 $a=(h-\ell)/2$，其余第一幂均在 $a+\mathbb N$ 中。这由平移的最高角频率及奇偶性直接得到。故 $a<3/2$ 时只能有该最小幂。该幂的配对为
+$$
+  \lim_{Z\downarrow0} Z^{-a} G_{h,\ell}(Z,Y)
+  = B_{h,\ell}\frac{(1/2)_\ell}{\ell!}\,k_{b'}(Y),\qquad
+  k_{b'}(Y)=Y^{b'} {}_2F_1(b',b';2b';Y).
+$$
+这里 $G_{h,\ell}$ 指 $G^\circ$ 中一族。在 (85) 证明的复坐标算子中取 $Z$ 的首幂，余下 $Y$ 方程是
+$Y^2((1-Y)\partial_Y^2-\partial_Y)k=b'(b'-1)k$，其首项 $Y^{b'}$ 的归一化由 $P_\ell(\cos\theta)$ 的最高 Fourier 系数确定。对角幂只差整数的解由幂级数递推唯一确定，因 $b'>1/2$。取 $Y=t/(1+t)$，与 (117) 逐幂比较后即得
+$$
+    4^{-a}\sum_b b_{a,b}\tau(t)^b
+       =\sum_{\ell\ {\rm even}\ge0}B_{2a+\ell,\ell}
+              \frac{(1/2)_\ell}{\ell!}\,k_{a+\ell}(t/(1+t)).
+$$
+对每个固定角幂 $b$ 只有有限多族有贡献，且每个读数非负，故可用单调收敛。由 (127) 与 (129) 的零阶积分，所需积分正是
+$$
+ \begin{aligned}
+ \int_0^\infty t^{-d-1} k_{b'}(t/(1+t))\,dt
+   &=\int_0^1 u^{b'-d-1}(1-u)^{d-1}{}_2F_1(b',b';2b';u)\,du\\
+   &=\frac{\Gamma(2b')\Gamma(b'-d)\Gamma(d)^2}
+           {\Gamma(b')^2\Gamma(b'+d)} .
+ \end{aligned}
+$$
+末步由逐项 Beta 积分后剩下的 Gauss 求和得到。于是 (132) 成立。
+
+(115) 的全体常数就能确定 (132) 的每个 $D_a$，即使这些 $a$ 不离散。事实上，用多项式稠密性先由 (115) 确定 $\omega$，取固定充分小的 $x_0>0$，考察
+$$
+ L(z)=\int_0^{x_0} \omega(1-x) x^{d-z-1}\,dx
+                         \qquad(\operatorname{Re}z<1/2).
+$$
+由 (131)，此函数减去
+$\sum_{1/2\le a<3/2}D_a x_0^{a-z}/(a-z)$
+后延拓到 $\operatorname{Re}z<3/2$ 全纯。故可在割去 $[1/2,3/2)$ 的该半平面内由 $L$ 确定
+$$
+        D_a=\lim_{\eta\downarrow0}\eta\operatorname{Im}L(a+i\eta).
+$$
+这是因为每一项的极限只保留该处原子，而 $\sum D_a<\infty$ 给支配收敛。故对任意 $E<h<3$，若 $D_{h/2}=0$ 就能排除对应可见标量。其逆向仍受 (132) 中高自旋项的限制。
