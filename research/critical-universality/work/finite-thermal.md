@@ -1012,6 +1012,225 @@ $$
 $$
 首个不等式用两种配对质量的差被和上盖。每一项导数非负，故 (59) 可沿互有重叠的盒相加，不需 $\rho$ 与一保持固定距离。
 
+
+## 偶传递的行列式和两枚贯穿簇
+
+回到临界原格。以下只用 (1)–(3)、(6)、(8)、(15) 和[同域三分量的严格幂 (31)](finite-rank.md#严格超过三)。最后一项的准确前提是，某 $\zeta>0$ 使任给一域，半径 $s$ 至 $t$ 的环带中出现三枚不同的同域实边贯穿分量的概率至多 $C(s/t)^{3+\zeta}$。只在环带内部判断连通。若只用非严格的三次幂，则本节全部公式取 $\zeta=0$ 仍成立。
+
+取 $R\gg r\gg1$，$f$ 为支在 $Q_r$ 的实偶函数，$h$ 为支在 $Q_R^c$ 的实偶函数，均在二次空间内。为两端选两枚**参考环带**
+$$
+ A=Q_{4r}\setminus Q_{2r},\qquad B=Q_{R/2}\setminus Q_{R/4},
+ \qquad f_0=\left(\frac{\sum_A\sigma_i}{v_r}\right)^2,\qquad
+ h_0=\left(\frac{\sum_B\sigma_j}{v_R}\right)^2 .
+$$
+记 $K(f,h)=\operatorname{Cov}(f,h)$，$k=K(f_0,h_0)$。由 (10)、(13) 对四点求和，或由 (2) 及 (15) 后的正窗下盖，
+$$
+                             k\asymp P(r,R).                         \tag{60}
+$$
+下面构造一份以两枚不同贯穿簇为标记的概率 $\nu_{r,R}$，使最小的非平凡偶行列式满足
+$$
+ \boxed{\quad
+ \frac{1}{k^2}
+ \det\begin{pmatrix}
+       K(f,h)&K(f,h_0)\\ K(f_0,h)&k
+     \end{pmatrix}
+   =\operatorname{Cov}_{\nu_{r,R}}(\Psi_f,\Psi_h)
+       +O\left(\frac{(r/R)^{3+\zeta}}{P(r,R)}\right)\|f\|_2\|h\|_2 .
+ \quad}                                                             \tag{61}
+$$
+$f,h$ 中任一为自旋二次多项式时，误差恰为零。两者都是二次多项式时，$\Psi_f,\Psi_h$ 分别只读标记的这两枚簇在各自端的占据站点，不读其余簇。一般偶函数还需各自支撑内的无号划分。
+
+### 忘掉域标
+
+在双副本真实开边图中，把包括单站的全部实簇组成的划分记为 $\Pi$，簇上的 $\sigma$ 号记为 $\xi_C$，$\sigma\tau$ 号记为 $d_C$。先在有限图上，给定 $\Pi$，$\xi_C$ 是独立公平符号且与全部 $d_C$ 独立。$d$ 的条件分布是以簇为顶点的反铁磁 Ising 模型，
+$$
+ \Pr(d\mid\Pi)\ \propto\
+    \exp\left(-\sum_{\{C,D'\}}\mathcal J_{C,D'}d_Cd_{D'}\right),
+ \qquad
+     \mathcal J_{C,D'}=\sum_{i\in C,\ j\in D'} K_{\rm c}(i-j).       \tag{62}
+$$
+其中 $\{C,D'\}$ 计不同的无序簇对，$K_{\rm c}$ 是临界有效键。确实，每条开边要求同域同号，权 $e^{2K_e}-e^{-2K_e}$。闭边同域时权 $e^{-2K_e}$、异域时权一。簇内的闭边因子为常数，簇间全为闭边，给出 (62)。忘掉簇内的哪些实边打开不改变这些条件分布。原格上每个指定站的簇几乎必有限，由 (6) 及可数并。故 $\xi$ 的条件独立性和 (62) 的有限条件规格可由耗尽得到。以下用原格联合律所诱导的条件分布，不要求任意给定无限划分上反铁磁规格唯一。
+
+给定划分，用公平簇号的 Walsh 系数
+$$
+ \widehat f_\Pi(I)=\mathbb E_\xi\left[
+                 f\big((\xi_{C(i)})_i\big)\prod_{C\in I}\xi_C
+                                  \ \middle|\ \Pi\right] ,
+$$
+其中 $I$ 为有限簇集。$f$ 偶使奇数簇系数为零。若某簇未碰支撑，含该簇的系数也为零。两副本差的协方差恒等式给出
+$$
+ K(f,h)=
+ \mathbb E\!\!\sum_{\substack{I\ne\varnothing\\|I|\ {\rm 偶}}}
+                   \left(1-\prod_{C\in I} d_C\right)
+                           \widehat f_\Pi(I)\widehat h_\Pi(I).       \tag{63}
+$$
+因为 $\tau$ 号为 $d_C\xi_C$，且 $\tfrac12(1-\prod d_C)^2=1-\prod d_C$。每枚被计的簇都须碰两个支撑，两个域各被计入奇数枚。
+
+### 三分量误差
+
+若 $|I|\ge4$，有一域至少三枚不同全簇都连接两端。它们在中间环带 $Q_{R/L}\setminus Q_{Lr}$ 中仍给三枚不同的实贯穿分量，$L$ 为大固定数。以 $J$ 表两域中至少一域满足这个局部三分量事件。由 Parseval 与 Cauchy，(63) 中 $|I|\ge4$ 部分的绝对值至多
+$$
+ 2\left(\mathbb E[\mathbf1_J f(\sigma)^2]\,
+         \mathbb E[\mathbf1_J h(\sigma)^2]\right)^{1/2}
+           \le C(r/R)^{3+\zeta}\|f\|_2\|h\|_2 .                    \tag{64}
+$$
+第一步可额外给定实际开边集，因为允许的公平符号律不变。第二步用中间环带与任一端的相对密度比较，$L$ 大到包括各处的固定倍缓冲和 $m$ 层误差。该证明不损失半个概率幂，也不要求先把函数截断到有界。用 $f_0$ 或 $h_0$ 时，二次多项式没有四簇以上的系数，误差为零。
+
+### 双簇上的概率
+
+对无序对 $\{C,D'\}$ 记
+$$
+ w_\Pi(C,D')=1-\mathbb E[d_Cd_{D'}\mid\Pi]\in[0,2],\qquad
+       F_0(C,D')=\widehat f_{0,\Pi}(\{C,D'\})
+                       =2\,|C\cap A|\,|D'\cap A|/v_r^2 .
+$$
+同理写 $H_0=2|C\cap B|\,|D'\cap B|/v_R^2$。下标 $0$ 表参考函数。定义
+$$
+ d\nu_{r,R}(\Pi,\{C,D'\})
+    =k^{-1} w_\Pi(C,D')\,F_0(C,D')H_0(C,D')\,d\Pr(\Pi),           \tag{65}
+$$
+其中无序对用计数测度。(63) 及二次性说明这是概率。$\nu_{r,R}$ 只要求标记两枚不同的贯穿簇，允许同一划分中还有别的贯穿簇。在其支撑上定义
+$$
+ \Psi_f=\frac{\widehat f_\Pi(\{C,D'\})}{F_0(C,D')},\qquad
+ \Psi_h=\frac{\widehat h_\Pi(\{C,D'\})}{H_0(C,D')}.
+$$
+由于 $A,B$ 分隔各自测试和对侧参考支持，凡同时出现在两侧系数中的簇均碰 $A,B$，参考因子不会遗漏非零项。若只用一侧参考函数，另一端测试与该参考之间同样必须穿过另一枚参考环带。于是
+$$
+ \begin{aligned}
+ K(f,h_0)&=k\,\mathbb E_\nu\Psi_f,\qquad
+ K(f_0,h)=k\,\mathbb E_\nu\Psi_h,\\
+ K(f,h)&=k\,\mathbb E_\nu[\Psi_f\Psi_h]
+                     +O((r/R)^{3+\zeta})\|f\|_2\|h\|_2 .
+ \end{aligned}                                                       \tag{66}
+$$
+这证明 (61)。因而对任意固定 $\eta>0$，要使扣去这一个参考方向后的全部偶传递上盖为 $O((r/R)^{3+\min(\eta,\zeta)})$，只须证明
+$$
+ |\operatorname{Cov}_\nu(\Psi_f,\Psi_h)|
+             \le C (r/R)^{3+\eta} P(r,R)^{-1}\|f\|_2\|h\|_2 .       \tag{67}
+$$
+在 $0<\eta\le\zeta$ 时，反向也成立。若只对立方不变的测试要求相同估计，上述等价关系仍适用。若从任意四个测试出发，不取参考为第二行和第二列，则主项为
+$$
+ \tfrac12 k^2\,\mathbb E_{\nu\otimes\nu}
+ \left[
+   (\Psi_{f_1}\Psi'_{f_2}-\Psi'_{f_1}\Psi_{f_2})
+   (\Psi_{h_1}\Psi'_{h_2}-\Psi'_{h_1}\Psi_{h_2})
+ \right],
+$$
+两份标记划分独立。误差由 (2)、(64) 上盖为 $C P(r,R)(r/R)^{3+\zeta}$ 乘四个二次范数。这里用的是两份**独立**划分，不能在同一个已给定的划分内取行列式替代。
+
+### 对端点分布的具体读法
+
+若
+$$
+ f=v_r^{-2}\sum_{i,j\in Q_r} a_{ij}\sigma_i\sigma_j,\qquad a_{ij}=a_{ji},
+$$
+则
+$$
+             \Psi_f=\frac{\sum_{i\in C\cap Q_r,\ j\in D'\cap Q_r}a_{ij}}
+                               {|C\cap A|\,|D'\cap A|}.               \tag{68}
+$$
+外侧有相同公式，用 $B$ 代 $A$。这使一切磁二点对之间的实测行列式成为两个无序簇对占据测度的双线性测试。对任意实有限站权 $u_i$ 及 $f=\cosh(\sum_i u_i\sigma_i)$，写 $U_C=\sum_{i\in C}u_i$，则
+$$
+     \Psi_f= \frac{\sinh U_C\,\sinh U_{D'}}{F_0(C,D')}
+                   \prod_{C'\notin\{C,D'\}}\cosh U_{C'} .           \tag{69}
+$$
+这是一个明确的非标记簇因子。一般情形也可先给无标记簇赋独立公平号，只对标记的两簇各做一次正负半差，再平均未标记号。这样只需划分在该侧等价关系上的限制，不使用未标记簇在另一端的形状。
+
+还可直接看清两枚活跃簇以外的域标信息。给定 $\Pi$，$\Psi_f$ 不依赖 $d$。在 (65) 中也可先按原联合律抽样，再以 $2\mathbf1_{\{d_C\ne d_{D'}\}}F_0H_0/k$ 加权。若担心 $w_\Pi$ 极小，后一读法不需要控制任何单一划分的反铁磁二点。
+
+### 小质量不造成无界的归一化损失
+
+对 $1\le p<q<\infty$ 有
+$$
+                   \|\Psi_f\|_{L^p(\nu)}\le C_{p,q}\|f\|_{L^q},
+            \qquad \|\Psi_h\|_{L^p(\nu)}\le C_{p,q}\|h\|_{L^q}.      \tag{70}
+$$
+说明内端。令 $W_A=\sum_C(|C\cap A|/v_r)^2$，类似地定义 $W_B$。给定无号记录，$W_A=\mathbb E_\xi f_0$，故其任意固定正整数阶矩由同阶的 $f_0$ 矩控制，后者由 Wick 和行和一致有界。相同结论可乘上一个给定无号记录可读的事件。具体地，以 $Z$ 表中间环带 $Q_{R/L}\setminus Q_{Lr}$ 中有两域实贯穿，保留两端宽缓冲，则
+$$
+              \mathbb E[\mathbf1_Z W_A^j W_B^j]\le C_j P(r,R).
+$$
+这是将两幂按 Cauchy 分开后分别用条件 Jensen 和密度比较，最后用 (15)。同样
+$$
+           \mathbb E[\mathbf1_Z(\mathbb E_\xi|f|)^q]
+                                \le C P(r,R)\|f\|_q^q .
+$$
+对每份划分，$\sum_{\{C,D'\}}F_0H_0\le C W_A W_B$，由 Cauchy 立即得到。结合 (65) 的实际异域指示读法与 (60)，对每个 $q'<q$ 有 $\|\mathbb E_\xi|f|\|_{L^{q'}(\nu)}\le C_{q',q}\|f\|_q$。
+
+若 $\widehat f_\Pi(\{C,D'\})\ne0$，标记两簇均碰 $Q_r$，又均碰 $B$，故都贯穿全部 $A$。由 (8)，给定中间贯穿所需的外记录后，存在某枚这样的簇在 $A$ 中的质量小于 $\epsilon v_r$ 的概率至多 $C e^{-c\epsilon^{-a}}$。只需在半径 $3r$ 的厚圈取有限个小盒，使试验及三倍缓冲完全位于 $A$。该薄簇事件与 $Z$ 的联合率至多 $C P(r,R)e^{-c\epsilon^{-a}}$。再以 $W_AW_B$ 上盖所有候选的参考权，Cauchy 及刚才的矩界表明
+$$
+ \nu\{\widehat f_\Pi(\{C,D'\})\ne0,\ F_0<\epsilon^2\}
+                  \le C e^{-c'\epsilon^{-a}} .
+$$
+故此支撑上的 $F_0^{-1}$ 有一致的任意固定阶矩。取 $p<q'<q$，由 Hölder 和 $|\widehat f|\le\mathbb E_\xi|f|$ 证得 (70)。外端用 $B$ 内的小盒同理。对无限外端二次函数，(63)–(66) 由二次逼近和 Parseval 直接成立，(70) 在所列更高矩有限时使用。上述估计没有证明 (67)。
+
+
+## 两枚标记簇的定向
+
+在 (65) 中先保留全部 $d$，每份无序对按 $2\mathbf1_{\{d_C\ne d_{D'}\}}$ 计权，始终把 $d_C=-1$ 的簇置前。相应定向概率仍记为 $\nu$，忘掉 $d$ 后即 (65)。对有序反对称权 $\varphi_{ij}=-\varphi_{ji}$，$i,j\in Q_r$，记
+$$
+   \Xi_\varphi=\frac{\sum_{i\in C,\ j\in D'}\varphi_{ij}}{|C\cap A|\,|D'\cap A|}.
+$$
+对支在 $Q_R^c$ 的反对称权 $\psi_{ab}$ 用 $B$ 作分母，先取有限支撑。则两者均值为零，且
+$$
+ \boxed{\quad
+ k\,\mathbb E_\nu[\Xi_\varphi\Xi_\psi]
+     = \frac{1}{v_r^2 v_R^2}
+       \sum_{i,j,a,b}\varphi_{ij}\psi_{ab}
+        \{G(i,a)G(j,b)-G(i,b)G(j,a)\}.
+ \quad}                                                            \tag{71}
+$$
+确实，交换两域保持律，每个量变号。乘回权后右边原为 $2\sum\varphi_{ij}\psi_{ab} F(i,j;a,b)/(v_r^2v_R^2)$。两种配对相减消去共同的 $U$，给出 (71)。定向量与任意未定向量的混合二矩为零。在每一端，(68) 所用的对称测度恰为 (71) 所用的反对称测度的全变差，均按两种次序的平均来定义。这里用到两簇的站集不交。这是逐样本的事实，取全变差与取期望未作交换。
+
+再采用[镜像差分估计 (3)](trace.md)，对任意均满足该估计的核，包括其文中同时有坐标站镜及键中镜序的情形，有
+$$
+ \begin{aligned}
+ k\,|\mathbb E_\nu[\Xi_\varphi\Xi_\psi]|
+ &\le C \frac{q_R}{q_r}\frac rR
+        (r^{-6}\|\varphi\|_1)(R^{-6}\|\psi\|_1),\\
+ k\,|\mathbb E_\nu[\Xi_\varphi\Xi_\psi]|
+ &\le C \frac{q_R}{q_r}\left(\frac rR\right)^2
+        (r^{-6}\|\varphi\|_1)(R^{-6}\|\psi\|_1)
+              \quad\text{若 }\varphi_{-i,-j}=\varphi_{ij}.
+ \end{aligned}                                                       \tag{72}
+$$
+特别是第二行获得 $2+2\alpha>3$ 的严格幂。权的一范数取全部有序点对的绝对值和。证明中只需将 $G(i,a)$ 写成 $G(0,a)+b_i(a)$。在原点和 $a$ 附近的两个互不相交完整盒各取预测，差分估计给
+$$
+ |b_i(a)|\le C q_R r/R,\qquad
+ |b_i(a)+b_{-i}(a)|\le C q_R(r/R)^2 .
+$$
+第二项是因为
+$$
+ b_i(a)+b_{-i}(a)
+            =-\mathbb E[(\sigma_i-\sigma_0)(\sigma_{a+i}-\sigma_a)] .
+$$
+将每个位移拆成三个坐标移动即可。行列式的常数项抵消。一次项在同时反演 $i,j$ 后取平均，二次项用两个一阶差分，得到 (72)。若只采用坐标站镜的对应差分界，可限于允许的偶位移。
+
+### 乘一枚重叠自旋
+
+对任意偶 $f$ 取 $V_f=(f(\sigma)-f(\tau))/2$。给每个端点另外选择一站 $x\in Q_r,y\in Q_R^c$。设 $d_x=\sigma_x\tau_x$，则
+$$
+ \begin{aligned}
+ k\,\mathbb E_\nu[d_x d_y\Psi_f\Psi_h]
+    &=G(x,y)\,\mathbb E[\sigma_x\sigma_y f(\sigma)h(\sigma)]\\
+    &\quad-\mathbb E[\sigma_x\sigma_y f(\sigma)]
+                     \mathbb E[\sigma_x\sigma_y h(\sigma)]
+       +O((r/R)^{3+\zeta})\|f\|_2\|h\|_2 .                           \tag{73}
+ \end{aligned}
+$$
+这里 $d_xd_y$ 只乘在标记对的系数外，不假定 $x,y$ 落在标记簇中。因为
+$$
+ d_x V_f=\tfrac12\{(\sigma_x f(\sigma))\tau_x
+                                  -\sigma_x(\tau_x f(\tau))\}
+$$
+是两个奇量的反对称积，$2\mathbb E[d_x V_f\,d_y V_h]$ 正好为右边的两项。另一方面 $d_x,d_y$ 不读公平簇号，可按 (63)–(64) 计算，给出 (73)。若 $f,h$ 任一为二次多项式则无误差。特别地，翻号偶的标量与重叠自旋相乘，进入奇量外幂的通道，右边是原模型中的普通矩。
+
+若 $f$ 为二次磁窗，且在每个对称项 $\sigma_i\sigma_j$ 乘 $d_i$，则对应定向符号把该项改成 $\pm1$ 倍的有序对。具体地，
+$$
+           d_i V_{\sigma_i\sigma_j}
+                     =\tfrac12(\tau_i\sigma_j-\sigma_i\tau_j).
+$$
+所以 (71) 是逐项取这种标记的完全显式版本。定向试验消去了共同四阶累积量，而非定向的 (61) 中它仍存在。仅凭 (72) 不能给全变差之间的相同协方差上盖。
+
 [boxsl]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/scale/boundary.md
 [sep]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/separation.md
 [prod]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/product.md
