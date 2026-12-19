@@ -80,20 +80,20 @@ $m_W$ 指 $W$ 钉正。(5) 中的外图允许在外面另接一层。用全正�
 在有限零场铁磁图上，令 $d$ 表示两组站 $I,O$ 各自收为一端后的二点。设两组自旋的联合表为 $p(u,v)$。铁磁格条件在边际化后保持，可由依次消去单站验证。故 $p(u,v)p(-,-)/(p(u,-)p(-,v))$ 在 $1$ 和 $\big((1+d)/(1-d)\big)^2$ 之间，$-$ 表整组负号。把分母中的两个单变量因子归一化，再换到真实边际，知 $d\le1/2$ 时联合表相对边际乘积的对数密度为 $O(d)$。用于两副本时二次应用，再局部独立取实边。分隔端接线后，分隔外的任意无场铁磁外图都只贡献与端号无关的因子。
 
 依据[有限图偶图样式 (4)][fkeven]，若有一边只读模整体翻号的图样，对数误差改为 $O(d^2)$。由于全局翻号对称，可同时模掉两组翻号。用 $p[\alpha,\beta]$ 表这张表，$+$ 表全同号。考察
-$
+$$
  \frac{p[\alpha,\beta]p[+,+]}{p[\alpha,+]p[+,\beta]} .
-$
+$$
 在分子与分母中分别按顺序取两副本 $\sigma,\tau$，给定重叠 $\sigma\tau$ 在两组上的值。两边允许的重叠均为 $[\alpha],[\beta]$。固定全图重叠后，以 $\tau$ 为代表色，每域在两组内各收成一端，域内用双倍键。若缺一个端补独立公平符号，所有站数和计数修正只依赖两组已固定的重叠。记两域的端间二点为 $u,v$。分子要求两域在两组内端号分别相等，分母在第二组内要求相反。故固定两组重叠后的商为 $(1+\mathbb E uv)/(1-\mathbb E uv)$，期望按两域零场接线配分乘积加权。该分区律有以下证明的正关联，$u,v$ 反向单调，所以 $\mathbb E uv\le\mathbb E u\,\mathbb E v$。把所有端点都移到第一域，通过添第一域外键、删第二域外键只使 $\mathbb E u$ 增大。所得值为 $2d/(1+d^2)$，因为这是原两端分别接线后取两份独立自旋、条件于两端都在第一域的二点。$\mathbb E v$ 同界。逐重叠求和后仍有商在 $1$ 和 $1+O(d^2)$ 之间，归一化即证。此估计只在下文的 (11) 用于单盒收缩，尚未使用 (2)。
 
 ### 电流的一访与二访
 
 在有限零场铁磁图 $H$，取一份源 $ij$、一份无源的独立随机电流。记 $K_{ij}$ 为并图中带两指定点的分量，$Q=G_H$。用 $Q(i,j)$ 乘其分布，约定缺点或分母为零时该质量为零。用总整数中的可辨单位重分两色，若要求换色的标记在每个分量中个数为偶，换色前后分法数相同。故
-$
+$$
  \begin{split}
  Q(i,j)\Pr(z\in K_{ij})&=Q(i,z)Q(z,j),\\
  Q(i,j)\Pr(z,w\in K_{ij})&\le Q(i,z)Q(z,w)Q(w,j)+Q(i,w)Q(w,z)Q(z,j).
  \end{split}
-$
+$$
 首式将 $z,j$ 移入第二色。次式从首式减去双无源中删掉 $w$ 的完整分量后对应的两腿积期望。确实根不碰 $w$ 时可先独立揭示该分量，剩余正是删图上的源对加真空，配分比相同。两腿积的损失由每腿损失乘另一条原腿之和控制。每条腿的平均损失正是它的根命中 $w$ 的质量，再用首式。相关有限图换源见 [Aizenman–Duminil-Copin，引理 3.3 及附录 A](https://arxiv.org/abs/1912.07973)。
 
 ### 域的关联与厚度
@@ -334,75 +334,75 @@ $$
 ## 随机孔与全尺度的改进下界
 
 这里把[盒边 Simon–Lieb 比较][boxsl]用于可跳面键，得到比轴向求和更强的界
-$
+$$
  \boxed{\qquad
      P_t(r,R)\ge c\,\frac{\chi_r}{\chi_R}
         \ge c'(r/R)^{3-2\alpha},\qquad 1\le r\le R,
  \qquad}                                                            \tag{18}
-$
+$$
 其中 $\chi_s=\sum_{Q_s}G(0,z)\asymp s^3q_s$。由于 $2\alpha>1$，此处的指数严格小于二。证明使用上面已独立取得的粗下界与 (4)，不依赖严格上幂或热通道秩一。
 
 ### 两个删除估计
 
 在有限零场铁磁图 $H$ 上取站集 $S$，内顶点边界 $I$ 包含 $S$ 中所有和 $H\setminus S$ 有正键的站。以 $W_j\subset S$ 覆盖 $I$，$x\in S\setminus I$，$z\notin I$，$x\ne z$。以 $m_B^T(x)$ 表在自由诱导图 $T$ 中把 $B\cap T$ 钉正后的磁化。则
-$
+$$
  0\le G_H(x,z)-G_S(x,z)
      \le\sum_j m_{W_j}^{S}(x)\,m_{W_j}^{H}(z).                       \tag{19}
-$
+$$
 下界是 GKS。对上界，给定 $\sigma_z$ 为正或负时 $x$ 磁化的半差是 $G_H(x,z)$。在同一自由 FK 图上翻转 $z$ 簇的颜色，耦合这两种条件下的边界图样。给定 $I$ 的图样后 $x$ 只读内部条件核。若 $z\in S$，先在内部给定相同边界只改变 $z$ 值，半差由 [Ding–Song–Sun，定理 1.1](https://arxiv.org/abs/2107.09243) 至多为 $G_S(x,z)$。若 $z\notin S$ 这项为零。再把边界差异站分配到所碰到的若干 $W_j$ 中，一块一块改变。由同一不等式，每次半差至多是该块差异站在无共同背景下钉正的磁化，故不超过 $m_{W_j}^S(x)$。只有 $z$ 簇碰到该块内边界时才可能需要此项，概率上盖于接线后的 $m_{W_j}^H(z)$。平均即得 (19)。这一步只用顶点分隔，$I$ 可以有厚度和孔洞。
 
 第二个估计对任意有限铁磁图 $T$、站集 $B$ 及 $u v$ 加真空的完整根 $K$ 成立，
-$
+$$
       G_T(u,v)\Pr(K\cap B\ne\varnothing)
                   \le m_B^T(u)m_B^T(v).                              \tag{20}
-$
+$$
 沿 $B$ 的生成树加键，必要时增加辅助边。给定不碰 $B$ 的整个根记录，内权不变，剩余因子 $(Z_{T-K}/Z_T)^2$ 随这些键增强非增，故不碰质量非增。总质量非减，于是命中质量至多是收缩 $B$ 后通过新点的质量。收缩时可先在两色均加同一大树键，在给定原有边和树边奇偶后树边总数为零的概率趋零，余下总权按收缩图计算。等价地，用配置中 $B$ 全同号的概率比较每个不碰记录的配分比，并对总二点取极限。收缩图一访给 (20)，端点在 $B$ 中也成立。
 
 ### 靠近孔的响应
 
 取相互距离在 $[R,2R]$ 的四点 $x,z,b,d$，例如边长 $R$ 的正方形四角。$H$ 为充分大自由盒。在 $bd$ 加真空电流中揭完整根 $K$，$D'=H\setminus K$。有
-$
+$$
           \mathbb E[G_H(x,z)-G_{D'}(x,z)]
                        =U_H(x,z,b,d)/G_H(b,d)\ge c q_R .           \tag{21}
-$
+$$
 等式由分离根换源。下界可直接在 (17) 取距四端均为 $R$ 固定倍的 $R$ 尺度盒的示性权，用 $G\asymp q_R$、每行平方和 $O(R^3 q_R^2)$，先在无限格得 $U\gtrsim q_R^2$，再对每个固定 $R$ 取充分大的自由耗尽。
 
 只保留 $K\subset Q_{M R}(b)$ 及 $\operatorname{dist}(K,\{x,z\})\ge\delta R$，仍可保留 (21) 一半下盖。确实 (20) 用于两小盒，(5) 给 $m_{Q_{\delta R}(x)}^H(b),m_{Q_{\delta R}(x)}^H(d)\lesssim q_R/g_{\delta R}$，另一小盒同样。用于半径 $M R$ 的整张厚圈时，全正臂给两项磁化均 $\lesssim g_{M R}$。总概率损失至多 $C(q_R/q_{\delta R}+q_{M R}/q_R)$，逐份二点下降至多 $Cq_R$。故先取 $\delta$ 小、$M$ 大，均与尺度无关。
 
 取 $r\le c_*R$。在保留记录上从 $D'$ 再删 $K$ 的 $Lr$ 邻域得 $S$，$L$ 先取大到满足 (5) 且 $L>10m$，再取 $c_*$ 使 $Lr\ll\delta R$。边界 $I$ 相对于 $H$ 定义，距 $K$ 在 $Lr$ 至 $Lr+m$ 的带内。在 $I$ 上取极大 $r$ 分离中心，以其半径 $r$ 盒 $B_j$ 覆盖，(19) 使用 $W_j=B_j\cap S$。所有 $B_j$ 有界重叠，且在 $D'$ 仍有半径 $Lr/2$ 的完整缓冲。于是由 (5)
-$
+$$
  m_{W_j}^S(x)\le m_{B_j}^{D'}(x)
              \le\frac{C}{r^3g_r}\sum_{y\in B_j}G_{D'}(x,y),
  \qquad m_{W_j}^H(z)\le Cq_R/g_r .
-$
+$$
 由 $G_S\le G_{D'}$ 和 (19)，对 (21) 的保留记录求和，最后丢掉保留条件，得到
-$
+$$
  \chi_r\lesssim
  \sum_{\substack{y\in Q_{2M R}(b)\\|y-x|\ge\delta R/2}}
       \mathbb E\!\left[G_{D'}(x,y)
              \mathbf1_{\{K\cap Q_{C_*r}(y)\ne\varnothing\}}\right] .  \tag{22}
-$
+$$
 这里 $C_*$ 固定，包含所有厚度误差。
 
 ### 把近孔项换成两域贯穿
 
 令 $B=Q_{C_*r}(y)$，$s=\min(|y-b|,|y-d|)$。将 (22) 的一项乘 $G_H(b,d)$，两分离根为 $xy$ 和 $bd$。改成先揭 $xy$ 加真空完整根 $K'$，在 $T=H\setminus K'$ 上用 (20)，得
-$
+$$
  G_H(b,d)\,\mathbb E[G_{D'}(x,y)\mathbf1_{\{K\cap B\ne\varnothing\}}]
        \le G_H(x,y)\,\mathbb E_{K'}[m_B^T(b)m_B^T(d)] .             \tag{23}
-$
+$$
 当 $s\le C'r$ 直接以上界 $G_H(x,y)\lesssim q_R$ 处理 (22) 的一项。否则交换 $b,d$ 使 $b$ 较近，$|y-d|\gtrsim R$，$m_B^T(d)\le Cq_R/g_r$。此处无需 $T$ 完整，先补回删站再用 (5)。
 
 对 $m_B^T(b)$，在 $T$ 上把 $B\cap T$ 接成一点，接线二点恰为该磁化。按双副本分区，接线图中 $b$ 与新点的 $E$ 域实连接率为此二点的一半。只保留从 $b$ 到 $Q_{C_1r}(y)$ 的首次进入，$C_1\gg C_*$、$C'\gg C_1$，则所用站和边均未触新接线。接线图的两份自旋是各给定 $B\cap T$ 全同号后的律，对所读记录的相对密度均有常数上盖，因为在删图中两端接线可补图至原格再用接线界。因此
-$
+$$
           m_B^T(b)\le C\,\Pr_T(b\stackrel E{\longleftrightarrow}Q_{C_1r}(y)).
-$
+$$
 给 $xy$ 源分量 $K'$ 赋 $D$ 标，其余双无源分量公平赋标，再按 (10) 前后的补边计算补全实键。$T$ 上的未定分量恰按上式的无源分区律取样。补边保留已存在的 $E$ 路，故
-$
+$$
  G_H(x,y)\mathbb E_{K'} m_B^T(b)
  \le C\Pr_H(x\stackrel D{\longleftrightarrow} y,\
             b\stackrel E{\longleftrightarrow}Q_{C_1r}(y)).           \tag{24}
-$
+$$
 两边的路径读法均是原图实际开边。$C$ 含给 $K'$ 赋指定域的因子二。
 
 估计 (24) 的右边时只取有固定分离的局部必要事件。若 $s$ 是 $R$ 的小固定倍以下，依次需有
@@ -414,12 +414,229 @@ $
 * $x$ 走出半径为 $R$ 小固定倍的 $D$ 单站臂，费用 $C g_R$。
 
 这些区域间均可留固定倍率的空隙，含跳面误差，故用相对密度界逐组乘开即可。$s\asymp R$ 时省去第四项，调整其余缓冲为相对于 $\delta,M$ 的固定比例，结果仍为 $C g_r q_R P_t(r,s)$。有限自由盒中先取局部必要事件，再作耗尽即可使用 (15)。由此 (23) 在除去 $G_H(b,d)$ 后给 (22) 中一项的上界 $C q_R P_t(r,s)$。总和按二幂层计，
-$
+$$
     \chi_r\lesssim q_R
       \left(r^3+\sum_{C'r<s\le C R,\ s\text{ 二幂}}s^3P_t(r,s)\right)
                 \lesssim q_R R^3P_t(r,R).
-$
+$$
 最后一步用 (4) 与准乘，$r$ 与 $R$ 可比时直接用固定倍径比较，证得 (18)。所以现在 (4) 可把右端的幂 $2-2\gamma$ 提高到 $2\alpha>1$。
+
+
+## 高温侧的真实热尺度
+
+固定族中任一核，略去下标 $t$。在临界有效键 $K$ 上取 $K^{(u)}=(1-u)K$，$0<u<1/2$，亦即 $\beta=(1-u)\beta_c$。临界的 $p(r),q_r,g_r$ 保持原意，另记
+$$
+ U_r=r^3q_r,\qquad \mathcal T(r)=r^3p(r),\qquad
+ G_u(z)=\langle\sigma_0\sigma_z\rangle_{K^{(u)}},\qquad
+ \chi(u)=\sum_z G_u(z).
+$$
+$\chi(u)$ 在 $u>0$ 有限且二点指数衰减，见 [Duminil-Copin–Tassion，定理 2.1](https://arxiv.org/abs/1502.03050)。在 $u=0$ 用原格临界自由态。给定充分小固定 $b>0$，令 $R=R(u)$ 为首个满足 $u\mathcal T(R)\ge b$ 的二幂半径。则 $u\mathcal T(R)\asymp1$，由 (1)、(18) 有
+$$
+ (r/s)^{3-2\alpha-\xi}\lesssim \mathcal T(r)/\mathcal T(s)
+                      \lesssim q_s/q_r\lesssim(r/s)^{2\alpha}
+                     \qquad (1\le r\le s).                          \tag{25}
+$$
+下述结论中 $b$ 可改成任意正常数，所得半径只差固定倍数。所有估计对具有前述一致输入的核族一致。
+
+**高温几何界。** 当 $u$ 充分小时，有
+$$
+ \begin{aligned}
+ G_u(z)&\asymp q_{1\vee |z|} &&(|z|\le R),\\
+ c q_R e^{-C|z|/R}&\le G_u(z)\le C q_R e^{-c|z|/R} &&(|z|\ge R),\\
+ \chi(u)&\asymp U_R,\qquad
+ \left(-\lim_{n\to\infty}n^{-1}\log G_u(ne_1)\right)^{-1}
+ \asymp \left(\frac{\sum_z |z|_2^2G_u(z)}{6\chi(u)}\right)^{1/2}
+ \asymp R .
+ \end{aligned}                                                       \tag{26}
+$$
+指数长度的极限由 GKS 超乘性存在。结论只以临界二点和临界能量二点定标，不要求幂指数已经存在。若二者分别为 $r^{-2\Delta+o(1)}$ 和 $r^{-2E+o(1)}$，便有 $2\Delta<E\le3-2\Delta<2$，两种长度指数为 $1/(3-E)$，易感率指数为 $(3-2\Delta)/(3-E)>1$。
+
+证明采用 [Goel 的全易感率与随机切口思路，§§6、9](https://hexagonmath.org/pdf/2612.03280v1#page=20)。下面用两个域的实连接估计带权命中，在局部稳定的尺度上将远端响应接回单位键，保留尺度比较中的常数。
+
+### 首次损失以前
+
+令临界温度处 $u=0$。称 $u$ 在半径 $L$ 以内稳定，如果
+$$
+                  G_u(z)\ge \tfrac12 G_0(z)\qquad(|z|\le L).
+$$
+此时 $[0,u]$ 全部稳定。把 $\pi,p,P$ 在当前耦合的定义加上上标 $(u)$，其中归一化的 $q$ 仍取临界值。有 $\lambda>0$ 使稳定时，目标尺度至多 $\lambda L$ 的 (1)–(4) 及其环面版本均可用 $p^{(u)},P^{(u)},\pi^{(u)}$ 和原 $q,g$，常数一致。下文在环面上只用边长至少 $8L$ 的情形。说明局部化的几个细节。
+
+* 两端接线及全正臂的上界由 GKS 对所有尺度保持。完整缓冲内的短腿在任意铁磁外图中介于自由内盒值和外圈接线值之间。二者差至多 $C q_h$，$h$ 为缓冲宽度，由 GHS 及全正磁化上界。内点间距不超过 $L$，取 $h$ 为该间距的大固定倍数，就有内点双向比较。因而[内点证明 (4)–(5)][ann]中最大点、厚壳补偿、一访二访的论证不变，那里只需各内部距离二点与 $q$ 可比及 $q_s/q_r\gtrsim(r/s)^2$。单盒去接线也可直接在[单端比较 (6)][bubble]的吸收步骤使用临界壳。在距钉正盒 $Q_s$ 一个充分大的固定倍径 $j$ 处，临界整格的钉正磁化至多 $Cq_j/g_s\ll g_j$，先用临界 (5) 即得。亚临界整格由单调性，任意外图再付更宽外缓冲的 $O(g_h)$，后者由极端边界夹逼和 GHS 支付。故该吸收步骤的厚壳小量可以一致选定，得到亚临界 (5)。在这两项比较中，远端可以在稳定区之外，完整缓冲内的测试尺度才需要限制。
+* (6)–(9) 只要求所用完整小盒的 (5)。 (10)–(15) 的证法只需在目标尺度的固定倍数内使用双向估计。向外归纳可多走固定的 $k$ 步，为此先选定所有倍率再缩小 $\lambda$。轴向望远镜从目标半径走到固定大倍即可，因为左端有稳定下界，右端有临界上界。(16)–(17) 也只用这些局部输入。极远处所留的必要条件可与内部记录用临界接线上界分开。尤其是对 (11) 必要条件取两远根首次入盒时，远根间没有距离限制。
+* 虽然 $p^{(u)}$ 是实际路径概率，所需微分只对有限图的普通矩进行。给定厚壳以后，环面与全格的局部条件核相同。局部投影的上确界和受限实路径下界均如临界情形转移。
+
+固定大常数 $A$，取边长 $N=\lceil A L\rceil$ 的周期立方。记 $d=\lfloor\lambda L\rfloor$，假定 $L$ 足够大，并令
+$$
+ \Phi(v)=L^3\sqrt{\operatorname{Cov}_{N,v}(\varepsilon_0,\varepsilon_{de_1})}
+            \asymp L^3p^{(v)}(d),\qquad 0\le v\le u.
+$$
+令 $G_{N,v}$ 为对应二点。则
+$$
+ \big|(\Phi^{-1})'(v)\big|\le C,\qquad
+ |\partial_v G_{N,v}(z)|\le C q_{1\vee |z|}\Phi(v)\quad (|z|\le L),
+ \qquad -\partial_v\log G_{N,v}(de_1)\ge c\Phi(v).                   \tag{27}
+$$
+前两式是[环面一阶微分 (12)–(14)](finite.md#环面上的一阶微分)取 $\eta=0$，可把其中 $p^{(v)},g$ 在 $d$ 以上固定为 $d$ 的值。具体地，若间距为 $s\ll d$ 的扰动键和能量键相遇，将二者分别投到 $s$ 的小固定倍径，取居中乘积，再投到 $d$ 的小固定倍径。费用为 $C p^{(v)}(s)^2p^{(v)}(d)/p^{(v)}(s)$，另一能量端付 $C p^{(v)}(d)$。与磁端相遇时改用奇投影，费用为 $C p^{(v)}(s)g_h$，其中 $h=\min(1\vee |z|,d)$ 是两磁点的截断间距，此时只需处理 $s\ll h$。较远的扰动键分开投影，距离大于 $d$ 一律只用 $d$ 的小固定倍径。求和用 (4)，固定 $A,\lambda$ 后 $N^3p^{(v)}(d)\lesssim\Phi(v)$。最后一式由 GKS 和 (3) 在与两磁端均相距 $\asymp d$ 的体盒内取全部最近邻键即得，其权有正下界。
+
+稳定时 $G_{N,v}(de_1)\asymp q_d$，由 (27) 积分得 $u\Phi(0)\lesssim1$，因为 $\Phi(v)\ge\Phi(0)/(1+Cv\Phi(0))$。反过来，任意 $v\in[0,1/2]$ 下，
+$$
+       |G_{N,v}(z)-G_v(z)|\le Cq_{\lfloor N/8\rfloor}\qquad (|z|\le L).
+$$
+这是同一自由盒与外圈接线的夹逼，常数与 $A$ 无关。选 $A$ 足够大使此误差至多 $G_0(z)/16$。对每个有限 $L$，$G_v(z)$ 在 $v=0$ 连续可由自由耗尽及 GKS 得到，在 $v>0$ 由尖锐性和四点导数上界得到。若 $u\mathcal T(L)$ 足够小，因 $\Phi(0)\asymp\mathcal T(L)$，在首次损失前 (27) 保证 $\Phi(v)\asymp\Phi(0)$ 且 $|G_{N,v}(z)-G_{N,0}(z)|\le G_0(z)/8$，遂无首次损失。缩小 $b$ 后可将 $L$ 取为 $R$。对每个更小的 $L$ 同样计算，利用 (25) 和固定倍率比较，得到
+$$
+       p^{(v)}(r)\asymp p(r)\qquad
+        (1\le r\le\lambda R,\quad 0\le v\le u).                     \tag{28}
+$$
+有界小半径由最近邻有限改动补足。以上还证明以任一点发生二点减半为标准的首次损失温差与 $1/\mathcal T(L)$ 可比。
+
+### 易感率和加权命中
+
+固定 $v\in[u/2,u]$，以下至积分前所有路径和期望都在 $K^{(v)}$，简写 $G=G_v,\ \chi=\chi(v)$，$B_2=\sum_x G(x)^2$。定义
+$$
+ k(h)=\chi^{-2}\sum_{a,y} F(0,h;a,y),\qquad
+ -\chi'(v)=\chi^2\sum_h K(h)k(h)\asymp\chi^2 k(e_1).                \tag{29}
+$$
+最后的比较用正最近邻键与[长键剥离 (2)](finite.md#有限图中的长键剥离)，先将两种配对相加，对 $a,y$ 求和后二者各占一半。微分可先取自由盒再取极限，实际导数的交叉二点积上界在任意远离零的紧参数区间上由较强的一端给出可和控制。对重复标记，$F$ 仍按指定域的概率定义，分离记录中的重合源对在无源电流中标出相应站所在分量。
+
+以 $G(0,a)/\chi$ 抽取 $a$，再抽 $0a$ 加真空的完整根 $C$。记 $\chi_{-C}(i)$ 为删去 $C$ 后 $i$ 的整行和，删点行记为零。记 $W(i,j)$ 为二点乘 $ij$ 加真空完整根的律，任意删图作相应下标。分离根有两种等价的揭示次序，故
+$$
+ \mathbb E\chi_{-C}(i)=\chi k(i),\qquad
+ \mathbb E[\mathbf1_{\{z\in C\}}\chi_{-C}(i)]
+                              \le G(0,z)\chi k(i-z).                \tag{30}
+$$
+第二式把两根 $0a,iy$ 改为先揭 $iy$ 的根 $D'$，再在余图一访 $z$。用 $G_{-D'}(0,z)\le G(0,z)$，其余两腿对 $a,y$ 的和给出 $\chi^2 k(i-z)$，还要除以 $\chi$。这些操作可先在有限自由盒完成。固定标记时，根离远盒的质量由 (20) 对厚圈和临界正臂上界趋零。固定根记录只涉及有限内部电流和余图配分比，后者可用有限相关函数取极限。非负标记和由有限子集增加，或由交叉二点积上界控制。因此无限体积的换序保持。
+
+先取 $S$ 为 $C$ 的补集，对 $G(0,y)$ 用 (19)，每个内边界点单独一块。距 $C$ 不超过 $m$ 的 $y$ 直接付 $G(0,y)$。由一访 $\Pr(z\in C)=G(0,z)$，这部分平均至多 $C B_2$。其余先对 $y$ 求和，再对每一枚内边界点 $i$ 取距其至多 $m$ 的 $z\in C$，按 (30) 上盖。于是
+$$
+ \chi\le C B_2(1+\chi k(e_1)),\qquad
+ B_2\lesssim\chi^\theta,\qquad
+ \theta=\frac{3-4\alpha}{3-2\alpha}<\tfrac12 .
+$$
+第二式在半径 $\chi^{1/(3-2\alpha)}$ 切开，内用临界平方行和，外用临界二点上界乘实际行和。结合 (29)，$\chi$ 大时 $-\chi'\gtrsim\chi^{2-\theta}$，积分得
+$$
+                         \chi(v)\lesssim v^{-1/(1-\theta)} .         \tag{31}
+$$
+
+下面取 $r$ 为稳定半径 $R$ 的充分小固定倍以下，记 $H_r=\chi/U_r$，则 $H_r\ge c$，且
+$$
+                       B_2\lesssim U_rq_r H_r^\theta .               \tag{32}
+$$
+切开半径改为 $r\max(1,H_r)^{1/(3-2\alpha)}$ 即可。取大固定整数 $A_0$，对远端入盒事件作双和
+$$
+ w_{a,y}(r)=\Pr(a\stackrel E{\longleftrightarrow}Q_r,\
+                 y\stackrel D{\longleftrightarrow}Q_r),\qquad
+ S(r)=\sum_{|a|,|y|\ge A_0 r}w_{a,y}(r).
+$$
+由反向关联与 (5)，$S(r)\le C\chi^2/q_r$。这里用到对远根 $a$ 的一个域的命中率至多 $C m_{Q_r}(a)\lesssim G(0,a)/g_r$，仍是把内盒移到该域接线后的上界。下证
+$$
+           1\le C H_r^\theta\left(H_r^{-1}+\frac{q_r S(r)}{\chi^2}\right).
+                                                                        \tag{33}
+$$
+
+在格网 $r\mathbb Z^3$ 上记 $J_z=Q_r(z)$，$b_z=\sum_{Q_{D_0r}(z)}G(0,i)$，$\overline G_z=b_z/r^3$。$D_0$ 是足够大的固定倍数，下述各局部邻域均可包含。由 (5)、稳定性、临界上界及重叠数，
+$$
+ \begin{gathered}
+ \overline G_z\lesssim q_r,\qquad
+ \overline G_z\asymp q_r\ \ (|z|\le D_0 r/2),\qquad
+ G(0,z)\lesssim\overline G_z\ \ (|z|\ge L_0r),\\
+                    \sum_z\overline G_z^2\lesssim B_2/r^3 .
+ \end{gathered}
+$$
+缩小 $r/R$ 使所需内点有稳定性。对 $|i-z|\le D_1r$，其中 $D_1$ 充分大固定，先于 $D_0$ 选取，存在大固定倍数 $K_1$ 使
+$$
+ \begin{aligned}
+ \Pr(C\cap J_z\ne\varnothing)&\lesssim\overline G_z/q_r,\\
+ \mathbb E[\mathbf1_{\{C\cap J_z\ne\varnothing\}}\chi_{-C}(i)]
+                      &\lesssim\overline G_z\big(r^3+S(K_1r)/\chi\big).
+ \end{aligned}                                                       \tag{34}
+$$
+取 $K_1$ 大到能包含以下首次入盒的目标和分离缓冲，$D_0$ 再大到包含 $Q_{A_0K_1r}(z)$。先处理 $|z|>2L_0 r$。第一式中 $a\in Q_{A_0K_1r}(z)$ 的费用至多 $b_z/\chi$。其余用 (20)，$m_{J_z}(0)\lesssim\overline G_z/g_r$，远 $a$ 的磁化和至多 $C\chi/g_r$。
+
+第二式中先付同一近 $a$ 的费用 $b_z$，因为 $\chi_{-C}(i)\le\chi$。把其余各项写成分离根之和，先揭 $iy$ 根，再用 (20)，将余图 $m_{J_z}(0)$ 以原图上盖。对另一因子 $m_{J_z}(a)$ 逐项使用 (23)–(24) 的换域补边，得到上盖
+$$
+ \frac{C\overline G_z}{\chi g_r}
+ \sum_{\substack{|a-z|\ge A_0K_1r\\y\ \mathrm{任意}}}
+   \Pr(i\stackrel D{\longleftrightarrow}y,\
+            a\stackrel E{\longleftrightarrow}Q_{C_1r}(z)).
+$$
+$C_1$ 与 (24) 的首次入盒缓冲相同。若 $|y-z|< A_0K_1r$，两域反向关联，第一项对 $y$ 的和至多 $C U_r$，第二项对 $a$ 的和至多 $C\chi/g_r$，故总费用至多 $C b_z$。两远端时，必要条件是 $i$ 在 $Q_{K_1r/2}(z)$ 内的一条长度 $\asymp r$ 的单站臂，以及两远端首次入 $Q_{K_1r}(z)$。把单臂半径取小，$K_1$ 取大，相对密度比较给出该和至多 $C g_r S(K_1r)$，这就证明远 $z$ 的 (34)。
+
+若 $|z|\le 2L_0r$，第一式直接成立。第二式丢掉命中条件，用 (30) 首式的两根表示。在原点周围以与上段相同的 $K_1r$ 为半径，$K_1$ 预先选到能同时容纳 $0,i$ 和足够缓冲。近端费用由二点积上界为 $C U_r$。两远端时，用两枚 $D,E$ 单站臂及两远端首次入盒，得 $C q_r S(K_1r)/\chi$ 的上盖。两单站靠近时用反向关联即可。因 $\overline G_z\asymp q_r$，得 (34)。
+
+最后用 (19) 作随机切口。取 $D>10L_0+10m$ 固定，$D_1>D+10m$。先对 $\operatorname{dist}(y,C)\le 3Dr$ 的 $y$ 直接付 $G(0,y)$。其余取 $\operatorname{dist}(\cdot,C)>Dr$ 的站为内域，内边界用 $J_w$ 相交覆盖。若 $J_w$ 碰内边界，则 $|w|>L_0r$，$w$ 在删去 $C$ 后仍有完整缓冲，并有 $|w-z|\le D_1r$ 的某 $J_z$ 碰 $C$。由 (5)，两磁化的乘积至多
+$$
+         C\,\overline G_w G_{-C}(y,w)/q_r .
+$$
+令 $D_0>4D$。对 $y$ 求和、对 $C$ 平均、用 (34) 和有界重叠，
+$$
+ \begin{aligned}
+ \chi
+ &\le \sum_z b_z\Pr(C\cap J_z\ne\varnothing)
+   +\frac{C}{q_r}\sum_{|w-z|\le D_1r}
+       \overline G_w\,\mathbb E[\mathbf1_{\{C\cap J_z\ne\varnothing\}}\chi_{-C}(w)]\\
+ &\lesssim\frac{B_2}{q_r}\left(1+\frac{S(K_1r)}{r^3\chi}\right).
+ \end{aligned}
+$$
+这里的切口可先对固定有限 $C$ 作自由耗尽。除以 $\chi$ 并用 (32)，再把 $K_1r$ 当作新的半径，便得 (33)。若所需半径不是 $K_1$ 的整数倍，可将 $r$ 向下取整，并把两端中处于两种远端截断之间的项用 $C\chi r^3$ 上盖，余项按入盒单调性。下文也可只用 $K_1$ 整数倍的 (33)。
+
+### 未知的远端几何
+
+这里的远端 $a,y$ 可能相距很近，也可能远在稳定半径之外。固定充分大的整数 $B$。对每个 $\eta>0$，有 $r_\eta,C_\eta<\infty$ 和 $c_\eta>0$，使
+$$
+ \begin{aligned}
+ w_{a,y}(r)&\le C_\eta F(0,e_1;y,a)/p(r)+\eta w_{a,y}(Br)
+                        &&(|a|,|y|\ge A_0Br),\\
+ S(r)&\le C_\eta\chi^2 k(e_1)/p(r)+\eta S(Br)+C\chi r^3
+                        &&(r_\eta\le r\le c_\eta R).
+ \end{aligned}                                                       \tag{35}
+$$
+第一行也在第二行的尺度范围内。下面的证明只需一层良好入盒率，避免从最远端开始假定任何尺度比较。
+
+若 $w_{a,y}(r)\le\eta w_{a,y}(Br)$，第一式已成立。否则在半径 $2r$ 的厚圈用 (8)，恰如向内双臂的证明，在相互分离 $\rho_\eta r$ 的两枚标点 $x_1,x_2$ 上得到
+$$
+            F(y,a;x_1,x_2)\ge c_\eta w_{a,y}(Br)q_r .
+$$
+标点在半径 $3r/2$ 至 $5r/2$ 之间。固定 $B$ 只须使 $Q_{Br}$ 的厚圈及其外侧远离上述局部试验。应用 (11) 时唯一保留的外端必要条件是 $y,a$ 分别首次进入 $Q_{Br}$。先排除任一根触及 $Q_{\delta r}$，再沿两条不相交的粗管引到半径 $h\asymp_\eta r$ 的两枚内向避锥窗。取 $\delta$ 小再取 $h/r$ 小，按 (11) 第二行排除对方标点邻域内的命中，第一行排除对侧管余段的命中。总费用可小于上述下盖的一半。补边并按受限移动引到目标窗后，保留两条避开相反内向锥的路径，概率至少 $c'_\eta w_{a,y}(Br)$。再要求路径不进半径 $h/A_\eta$ 的小盒，额外贯穿按 (6) 使损失小于一半。
+
+内端取 $0,e_1$ 的向外避锥窗，截在半径远小于 $h/A_\eta$ 的盒内，概率 $\gtrsim_\eta p(r)$，这里用了 (28)。内外按密度比较同时取得，再按 (14) 的四管与两次接合完成指定配对。用 (9) 时的必要条件是内端先走出其窗尺度一半及两远端首次入 $Q_{Br}$，其联合概率至多 $C_\eta p(r) w_{a,y}(Br)$，所以 (9) 的舍弃系数可另选足够小。得到 $F(0,e_1;y,a)\gtrsim_\eta p(r) w_{a,y}(Br)$。所需最小半径可在 $\eta$ 和固定比例都选定后再取，$B$ 不随 $\eta$ 增大。至此第一行成立。
+
+对 $A_0r\le|a|< A_0Br$ 的项，用反向关联。$a$ 入盒率至多 $C g_r$，另一端率求和至多 $C\chi/g_r$。$y$ 靠近时同理。其余项直接求和并用 (29)，得第二行。
+
+### 吸收远端误差
+
+置 $M=\chi/U_R$。由 (31)、$v\asymp 1/\mathcal T(R)$ 及 (25)，$M\le C R^D$，其中 $D<\infty$ 固定。取 $\kappa>0$ 充分小，使
+$$
+      D\kappa<1/2,\qquad
+      \theta'=\theta(1+\kappa(3-2\alpha))<1 .
+$$
+选 $\eta$ 使 $\eta B^3<1/2$ 且 $\eta B^{2\gamma}\le B^{-2/\kappa}$。以下只考虑 $M$ 大于充分大的常数。取 $n=\lceil\kappa\log_B M\rceil$，选 $r$ 为 $K_1$ 的倍数，使
+$$
+                 r\asymp c_*R B^{-n},\qquad B^n r\le c_*R ,
+$$
+$c_*$ 小到 (33)、(35)、(28) 均可用。因 $D\kappa<1/2$，$r$ 一致趋于无穷。由 (35) 迭代，最后一项用 $S(B^nr)\lesssim\chi^2/q_{B^n r}$，再用 (18) 和准乘控制 $p(B^jr)^{-1}\lesssim B^{(3-2\alpha)j}p(r)^{-1}$，得
+$$
+ \frac{q_r S(r)}{\chi^2}
+          \le C_\eta k(e_1)\frac{q_r}{p(r)}+C H_r^{-1}
+                       +C(\eta B^{2\gamma})^n .
+$$
+而 $cM\le H_r\le C M^{1+\kappa(3-2\alpha)}$。代回 (33)，后两项乘 $C H_r^\theta$ 后均可吸收。由 (1)，$p(r)/q_r\gtrsim p(R)/q_R$，故
+$$
+              k(e_1)\gtrsim \frac{p(R)}{q_R}\,M^{-\theta'}.
+$$
+现在恢复对 $v$ 的依赖，$R=R(u)$ 固定。若 $M(u)$ 低于上述阈值即已得到上界，否则整个 $[u/2,u]$ 上有
+$$
+             -M'(v)\gtrsim\mathcal T(R)\, M(v)^{2-\theta'} .
+$$
+积分得 $M(u)^{-(1-\theta')}\gtrsim u\mathcal T(R)\gtrsim1$。结合稳定性，$\chi(u)\asymp U_R$。
+
+### 从易感率到长度
+
+回到 $G_u$。取 $r$ 为 $R$ 的小固定倍数，对 $|y|>4L$，用 (19) 在半径 $l\in[L,2L]$ 的盒上分隔 $0,y$，$L$ 是 $R$ 的大倍数。用 $r$ 网格的盒 $J_z$ 覆盖厚边界。由 (5)，每项至多 $C G_u(z)G_u(y-z)/q_r$，且 $G_u(z)$ 可由 $J_z$ 上的平均值上盖。对 $l$ 平均，每格盒至多出现 $Cr$ 次，故
+$$
+      G_u(y)\le \frac{C\chi(u)}{L r^2 q_r}
+                 \sup_{|z|\le3L}G_u(y-z).
+$$
+取 $L=C_*R$ 使系数小于 $1/2$，迭代至剩余距离在 $[L,4L]$，用临界上界得 (26) 的指数上盖。下盖直接用 (5) 将半径 $R$ 的已知下界沿间隔 $r$ 的短步移到 $y$。沿最大范数不降的格路，每步只损一个常数，至多 $C |y|/R$ 步。二阶矩长度由内区稳定性、临界行和及该指数上界立即得到，证毕。
 
 [boxsl]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/scale/boundary.md
 [sep]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/separation.md

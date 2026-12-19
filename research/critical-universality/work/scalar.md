@@ -417,6 +417,213 @@ u=F(11,10)/z
 assert (3-u)*(1-y)-u > 2*F(1,3000)+F(11,10)*q*F(756,1000)
 ```
 
+## 三阶交叉泛函的改进
+
+三阶交叉可进一步给出
+
+$$
+ 1<p\le\frac98\quad\Longrightarrow\quad
+           \boxed{\displaystyle\sum_{h_v<15/8}|c_v|^2>\frac1{1500}} .
+ \tag{18}
+$$
+
+与上节相同，若另用 [Goel][WK] 的 $E\le3-p$ 处理 $p>9/8$，则整个范围内
+
+$$
+ E_1<15/8,\qquad \nu<8/9 . \tag{19}
+$$
+
+第二项还用 $\nu=1/(3-E_1)$。以下只证 (18)。
+
+### 一套同时用于交叉与有号场的谱权
+
+把 $f$ 扩成平面四点比
+$f(z)=|z|^p\langle X(0)X(z)X(1)X(\infty)\rangle$。取 $z=r e^{i\theta}$，$0<r<1$。此处 $r=|z|$，与 (10) 的反足点参数不同。设 $Y$ 是角阶 $\ell$ 的实单位球谐，$M_Y=\int Y(n)X(n)\,dn$，$V_Y=SM_Y-\mathbf E[SM_Y]$。记
+$w_{\lambda,\ell}=\|\mathbf1_{\{\lambda\}}(D)V_Y\|^2$，由转动不变性与同阶具体球谐无关。则
+
+$$
+ f(z)=1+\sum_{\lambda>0,\ell}(2\ell+1)w_{\lambda,\ell}
+                       r^\lambda P_\ell(\cos\theta). \tag{20}
+$$
+
+事实上原点与无穷远分别预测到内、外球面，每端得到一个 $S$ 乘磁迹，内端的尺度由 $r^p$ 抵消。用径向传递和球谐加法公式即得 (20)。也可先从球内逼近磁迹。角谐级数在固定 $r<1$ 处绝对收敛，因为对齐时由两端作反射配对，所有平方项之和就是分离点四点密度减真空。由此和旋转权 $\ell\le\lambda$，在 $0<r<1$ 的紧子区间可逐项取任意固定阶导数。
+
+令
+$$
+ b_{\ell,k}(x)=\frac{(x)_{\ell+k}(x-1/2)_k}{(3/2)_{\ell+k}k!},
+ \qquad B_{\ell,k}(h)=\frac{b_{\ell,k}(h/2)^2}{b_{\ell,k}(h)},
+ \qquad L_{10}(x)=\frac{x}{x^2+100}.
+$$
+
+把 (12) 的 $z$ 换成 $P_\ell(z)$，右侧对应为 $\sum_k b_{\ell,k}(u) r^{\ell+2k}$。由 Rodrigues 公式分部积分 $\ell$ 次，权 $(1-z^2)^\ell$ 的归一偶矩是 $(1/2)_j/(\ell+3/2)_j$，套用同一有限卷积即得。因此 (13) 的推导给两件事。
+
+* 每枚标量 $v$ 在 $w_{h_v+\ell+2k,\ell}$ 中贡献 $|c_v|^2 B_{\ell,k}(h_v)$。以下保留 $h_v<3$ 的所有这些项。其余正谱权来自与上述标量及其后裔正交的部分。
+* 在有号场检验中对每个 $\ell$ 取频率 $10$，保留 (11) 的全部谱权，有
+  $$
+  \sum_{\lambda>0} w_{\lambda,\ell}L_{10}(\lambda-d)
+   \le U_\ell(d):=\mathbf 1_{\ell=0}L_{10}(d)
+         +\sum_{k\ge0}b_{\ell,k}(d)L_{10}(d+\ell+2k). \tag{21}
+  $$
+  $\ell=0$ 时，同零点、无穷远分别配对的两个项中，一个抵消真空，另一个为 $e^{-d|t|}$，故有右侧首项。
+
+剩余正谱权的支撑满足
+
+$$
+ \lambda\ge3,\qquad \lambda\ge\ell+1,\qquad
+                   \ell=1\ \Longrightarrow\ \lambda\ge4. \tag{22}
+$$
+
+为证，在每一能级中取所有 $K_i$ 的共同核，正交补由低一能级上各 $P_i$ 的像张成，如 H §35.4。反复下降即得初级态与其平移后裔分解。自旋 $j\ge1$ 的初级态能量至少 $j+1$。对称无迹极化 $T_{iI}$ 满足 $\sum_i J_{ki}T_{iI}=(j+1)T_{kI}$，因首指标贡献二，其余每个贡献一，取迹项消失。和 (10) 前相同的散度平方即给下盖。标量初级态的正偶能量至少 $p>1$。每次平移增能一，角阶最多加一，故 $\lambda\ge\ell+1$。奇自旋或空间反演奇的初级态不能与相同自旋场的两点配对，因将初级态置在无穷远后，两点只提供一条无向轴。三点函数恒零时全部后裔的配对也为零。剔除 $h_v<3$ 的标量族后，剩下可见初级态的能量至少为三，角阶一至少还要一次平移。由此得 (22)。
+
+### 交叉多项式
+
+取以下有理数
+
+$$
+ A=\frac{2407}{2400},\quad B=\frac{407}{400},\quad
+ C=\frac{223}{75},\quad F=\frac{1593}{1600},\quad
+ \delta=\frac{167}{20},\qquad
+ k_0=\frac{111}5,\ k_2=\frac{181}{10},\ k_3=3
+$$
+
+且其余 $k_\ell=0$。写 $y=\lambda-p$，$L=\ell(\ell+1)$，定义
+
+$$
+ W_p(\lambda,\ell)=Ay^3-B(\lambda^2-p^2)+Cy-\delta-F(y-2)L .
+$$
+
+由交叉方程 $|1-z|^p f(z)=|z|^p f(1-z)$，
+
+$$
+ \delta f(1/2)+ W_p(0,0)
+   +\sum_{\lambda>0,\ell} (2\ell+1) w_{\lambda,\ell}
+           2^{-\lambda} W_p(\lambda,\ell)=0 . \tag{23}
+$$
+
+核对系数。写 $z=(1+t)/2$，则 $|1-t|^p f((1+t)/2)$ 在 $t\mapsto-t$ 下不变。对 $P_\ell(\cos\theta)$ 的有限 Fourier 展开，各频率 $m$ 的系数和为一，奇矩为零，二阶矩为 $L/2$，最后一式由 $P_\ell'(1)=L/2$ 得出。对一项去掉 $2^{-\lambda}$ 后只须取
+
+$$
+ (1-t)^{p/2}(1+t)^{(\lambda+m)/2}
+ (1-\bar t)^{p/2}(1+\bar t)^{(\lambda-m)/2}.
+$$
+
+平均 $m$ 后，$t$、$t^2\bar t$、$t^3$ 的系数分别为
+
+$$
+ \frac y2,\qquad
+ \frac{y^3-yL/2-2y(\lambda+p)+L}{16},\qquad
+ \frac{y^3+3yL/2-6y(\lambda+p)-3L+8y}{48}.
+$$
+
+依次乘 $99/10,20,-593/50$ 相加正好为 $W_p+\delta$，故得 (23)。
+
+置
+$$
+ R_p(\lambda,\ell)=2^{-\lambda}W_p(\lambda,\ell)
+                    + k_\ell L_{10}(\lambda-d).
+$$
+
+由 (21)、(23) 与 $f(1/2)\ge2-2^{-p}$，
+
+$$
+ \sum_{\lambda>0,\ell}(2\ell+1)w_{\lambda,\ell}R_p(\lambda,\ell)
+ \le -\left[W_p(0,0)+\delta(2-2^{-p})
+          -\sum_\ell(2\ell+1)k_\ell U_\ell(d)\right]<-\frac1{200}. \tag{24}
+$$
+
+最右的不等式只需查 $p=9/8$。确实 $W_p(0,0)+\delta(2-2^{-p})$ 的导数为 $-3Ap^2+2Bp-C+\delta(\log 2)2^{-p}$，在 $p\ge1$ 为负。每个 $U_\ell(d)$ 在所需区间递增，因 $b_{\ell,k}(d)/d$ 在 $\ell+k>0$ 时非减，其余只须 $L_{10}(d)$ 递增。端点的有理估计见下。
+
+### 谱权的符号
+
+先证满足 (22) 的 $R_p$ 非负。在 $\lambda\ge3,\ L\le\lambda(\lambda-1)$ 上，
+$$
+ \partial_p W_p=-3Ay^2+2Bp-C+FL<0,\qquad
+ \partial_\lambda W_p=3Ay^2-2B\lambda+C-FL>0 .
+$$
+代入 $p=9/8$、$L=\lambda(\lambda-1)$ 逐项看二次多项式在 $\lambda=3$ 的符号及其后的单调性即可。若 $\lambda=5+x\ge5$，$W_p$ 可从下方以同一代入估计，所得为
+
+$$
+ \frac{16899}{409600}
+ +x\left(\frac7{960}x^2-\frac{2381}{12800}x
+                   +\frac{38797}{30720}\right)>0 .
+$$
+
+括号内判别式为负。若 $3\le\lambda<5$，只须检查 $\ell=0,1,2,3$。在各角阶最小的允许 $\lambda$、最大 $p$ 处检查 $2^\lambda R_p$ 即可，因为此区间的 $L_{10}(\lambda-d)$ 随 $\lambda$ 增大并随 $p$ 减小。
+
+对 $15/8\le h<3$ 的标量，需检查的量为
+
+$$
+ \sum_{\ell,k\ge0} (2\ell+1) B_{\ell,k}(h)\,
+                 2^h R_p(h+\ell+2k,\ell). \tag{25}
+$$
+
+除 $(\ell,k)=(0,0),(1,0)$ 外均满足 (22)。保留 $\ell+2k\le16$ 足以得到正下界。说明何以只在 $h=15/8$ 处估计。对非负各项 $B_{\ell,k}(h)$ 随 $h$ 非减，$W_p$ 随 $\lambda$ 递增，且 $2^h L_{10}(h+c)$ 在这里递增，对每个固定 $h$ 只须在 $d=1/2,9/16$ 中取较小的 $L_{10}$。前两项的 $W_p$ 也随 $p$ 减小、随 $\lambda$ 增大，这由上述两个导数在 $\ell=0,\lambda\ge15/8$ 和 $\ell=1,\lambda\ge23/8$ 直接核算。第一项 $B_{0,0}=1$。第二项 $3B_{1,0}=h/2$，故还要检查 $h W_p(h+1,1)$ 的导数非负。以 $p=9/8$ 代入该导数得到下界，其值在 $h=15/8$ 已经为正，此后因 $W_p$ 的一阶和二阶 $\lambda$ 导数都为正而递增。
+
+对 $p\le h<15/8$ 的标量，仍只有上述前两项可能为负。$W_p(\lambda,0)\ge-\delta$ 对 $\lambda\ge p$ 成立，因为 $\partial_\lambda W_p(\lambda,0)\ge C-2Bp-B^2/(3A)>0$。且 $W_p(h+1,1)\ge W_p(h+1,0)$。故在 (24) 左侧每枚此类标量的全部贡献至少为
+$$
+ -\left(\frac12+\frac{h}{8}\right)\delta |c_v|^2
+ \ge -\frac{3\delta}4 |c_v|^2 .
+$$
+合用 (24) 即得 (18)。
+
+### 有理端点计算
+
+下面先核对 (22) 中的四个低角阶和 (25) 的有限和，再核对 (24)。估算 $U_\ell$ 的尾部时对 $\ell=0,2,3$ 用
+$$
+ \frac{b_{\ell,n+1}(d)}{b_{\ell,n}(d)}
+ =\frac{(d+\ell+n)(d-1/2+n)}{(3/2+\ell+n)(n+1)}
+ \le \frac{n+1}{n+2}.
+$$
+把 $d=9/16$ 代入并通分即可验证。因此从 $n=48$ 起的尾部至多为 $\frac{49}{96} b_{\ell,48}(d)$。
+
+```python
+from fractions import Fraction as F
+from math import prod, factorial
+
+p = F(9, 8)
+d = p/2
+h = F(15, 8)
+a, b, c, e = F(2407,2400), F(407,400), F(223,75), F(1593,1600)
+delta = F(167,20)
+k = {0:F(111,5), 2:F(181,10), 3:F(3)}
+
+def W(t,l):
+    return a*(t-p)**3-b*(t*t-p*p)+c*(t-p)-delta-e*(t-p-2)*l*(l+1)
+
+def D(t,l):
+    return 3*a*(t-p)**2-2*b*t+c-e*l*(l+1)
+
+def L(t): return t/(t*t+100)
+def poch(x,n):return prod(x+j for j in range(n))
+def B(x,l,n):
+    return poch(x,l+n)*poch(x-F(1,2),n)/(poch(F(3,2),l+n)*factorial(n))
+
+for l in range(4):
+    t=3+l%2
+    assert D(t,l)>0 and W(t,l)/2**t+k.get(l,0)*L(t-d)>0
+assert D(h,0)>0 and W(h+1,1)+h*D(h+1,1)>0
+assert F(3667,1000)**8 < 2**15
+v=F(0)
+for j in range(17):
+    for n in range(j//2+1):
+        l=j-2*n
+        coeff=B(h/2,l,n)**2/B(h,l,n)
+        duty=W(h+j,l)/2**j + F(3667,1000)*k.get(l,0)*min(L(h+j-F(1,2)),L(h+j-d))
+        v+=(2*l+1)*coeff*duty
+assert v > 0
+assert F(459,1000)**8*2**9 > 1
+y = W(0,0) + delta*(2-F(459,1000))
+for l in k:
+    u = L(d) if l == 0 else F(0)
+    g = B(d,l,0)
+    for n in range(48):
+        u += g*L(d+l+2*n)
+        g *= (d+l+n)*(d-F(1,2)+n)/((F(3,2)+l+n)*(n+1))
+    u += g*F(49,96)
+    y -= (2*l+1)*k[l]*u
+assert y > F(1,200)
+```
+
 ## 解释边界
 
 证明 (3) 只需在所有充分大的 $n$ 上取得共同正裕量。也可只沿一条趋于无穷的 $n$ 子列证明同一严格裕量，因为 (2) 已给全极限。上面的 $O_m(n^{-\eta})$ 只负责有理化，未给 (5) 的有效速度。尚不能以一次有限盒计算声称 (G) 成立。

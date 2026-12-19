@@ -176,6 +176,125 @@ $$
 $$
 由 (F7) 可一致选取 $0<a_-<a_+<a(B)$，使括号中的加权和严格介于两者之间。因而 $a=a_-$ 时磁化递增，$a=a_+$ 时递减。令 $h\downarrow0$ 前先除以 $h$ 得到有限盒零场易感率的比较。若先取热力学极限再令 $h\downarrow0$，则得自发磁化的比较。由 Griffiths 不等式和 $\beta_c(J_t)$ 的单调性，所有 $(1+at)\beta_c(J_t)$ 均落在所选区间内。比较这两个 $a$ 对应的磁化转变位置即得 (F6)。
 
+## 严格比较的光滑磁窗版本
+
+设周期盒边长 $L\asymp R$ 为偶数。除上一节的假设外，设 $J_t$ 对每个半整数坐标镜面满足同侧差耦合非负。这只需对互不相同的同侧点 $u,v$ 有 $J_t(u-v)\ge J_t(u-\theta v)$，其中 $\theta$ 为该镜像，周期盒上取两个镜面之间的半盒为一侧。该条件对 $\ell^1$ 距离二的例子成立。可把 (F6) 的 $a_-$ 取小一些、$a_+$ 取大一些，仍满足 $0<a_-<a_+<a(B)$，使下述断言成立。
+
+取 $a=a_-$ 或 $a_+$，$K_t=\lambda J_t/(1+at)$，$\lambda$ 仍在上一节指定区间内。比较 $s<t$，前一种情形以 $K_t$ 为强端，后一种以 $K_s$ 为强端，另一端称弱端。记 $\chi$ 为强端的零场周期盒易感率。取满足 (F5) 前光滑性假设的 $f,h\ge0$，并设 $\|h\|_\infty\le H$。对每个 $\epsilon>0$，
+$$
+ \begin{aligned}
+ E_{\rm 强,h} F-E_{\rm 弱,h}F
+      &\ge -C_{M,\epsilon}(t-s)(R^{-1}+\chi R^{-2+\epsilon}),\\
+ \log E_{\rm 强,0}e^{h\cdot\sigma}-\log E_{\rm 弱,0}e^{h\cdot\sigma}
+      &\ge -C_{M,\epsilon}(t-s)(R^{-1}+\chi R^{-2+\epsilon}).        \tag{F11}
+ \end{aligned}
+$$
+参数 $a_\pm$ 可依赖 $B,H$，不依赖 $M,\epsilon$。当强端临界且满足本页下文的严格幂，选 $\epsilon<2\alpha-1$ 即得消失误差。第二式只需在场 $uh$ 和权 $f=h$ 上将第一式从 $u=0$ 积到一。
+
+**平移求和。** 固定路径上的一个核，用 $U(Y)=\operatorname{Cov}_h(F,Y)$，$F=f\cdot\sigma$。令 $\mathfrak C$ 为立方群，写
+$$
+       P_z=\frac1{|\mathfrak C|}\sum_{\rho\in\mathfrak C}
+                     \sum_x U(\sigma_x\sigma_{x+\rho z}),\qquad
+       P_1=P_{e_1},\qquad \Delta=R^{-1}+\chi R^{-2+\epsilon}.
+$$
+这些量非负由 Griffiths 不等式得。将证明对固定跨度内的非零位移
+$$
+ \begin{aligned}
+ P_z&\ge cP_1-C_M\Delta,\\
+ P_z&\le (|z|_2^2-c)P_1+C_{M,\epsilon}\Delta
+                                      &&(|z|_1\ge2).                \tag{F12}
+ \end{aligned}
+$$
+这里 $c>0$ 与 $M,\epsilon$ 无关。将这两式代入
+$$
+ \partial_t E_{K_t,h}F
+      =\frac{3\lambda}{(1+at)^2}
+                 \left(\frac16\sum_z B(z) P_z-aP_1\right),
+$$
+与 (F6) 同时选取 $a_\pm$，便得第一式。沿途零场易感率至多为 $\chi$ 只用前节的齐次场比较。
+
+令 $W=C_h f$。由 (F2)，矩阵 $R_{xy}=-\kappa_h(F,\sigma_x,\sigma_y)$ 半正定。故
+$$
+ \widetilde P_z
+ =\frac1{|\mathfrak C|}\sum_\rho\sum_x (R_{xx}-R_{x,x+\rho z})
+ =P_z+\frac1{|\mathfrak C|}\sum_\rho
+            \langle \nabla_{\rho z}m_h,\nabla_{\rho z} W\rangle
+$$
+条件负定，$\nabla_v$ 表平移 $v$ 格之差。由 (F5) 证明中的导数上盖，$\widetilde P_z=P_z+O_M(\chi/R^2)$。因此 (F7) 用到的三角不等式及分组次可加性都可对 $\widetilde P$ 使用。
+
+**带权的局部改动。** (F9) 中两因子改为
+$$
+       F_D=\sum_{u\in C_D} f_u,\qquad
+       T_E=\tanh\left(2\sum_{u\in C_E}h_u\right).
+$$
+固定分域求导的正性依旧成立。将 $a,b$ 两键交换再平均，$Z^{-2}\partial_{K_b}(Z^2 U(\sigma_a))$ 与 $Z^{-2}\partial_{K_a}(Z^2 U(\sigma_b))$ 的平均恰是 $U(\sigma_a\sigma_b)$，无须平移不变的外场。沿用 (F8) 的改动，在每个外部根簇按 $f,h$ 的相应总量选最大分支。令 $\operatorname{osc}_Q f$ 为 $Q$ 上的极差，因新根必在 $Q$ 内，改后两因子分别至少为
+$$
+         c F_D-C\operatorname{osc}_Q f,\qquad
+         c T_E-C\operatorname{osc}_Q h .
+$$
+例如改前 $F_D$ 至多为固定倍的最大分支权加 $|Q|\max_Q f$，而新根至少给出 $\min_Q f$。另一因子再用 $\tanh$ 的凹性及 Lipschitz 性。记录权之比仍有统一正下界。故从下方估计乘积，损失至多为 $C(T_E\operatorname{osc}_Q f+F_D\operatorname{osc}_Q h)$。异域指示下 $T_E,F_D$ 的期望分别由两个原根处的 $m_h,W$ 之和控制。确实 $E T_x=m_h(x)$，$W_x=2E[S_x\sum f_y S_y]$，在域内求和符号即得。对全部平移求和，Cauchy 不等式给损失至多
+$$
+       C\sum_i(\|\nabla_i f\|_2\|m_h\|_2+
+               \|\nabla_i h\|_2\|W\|_2)\le C_M/R .
+$$
+这也适用于把新根从 $a$ 的两端移到指定相对位移的情形，证明了 (F12) 第一式。对矩形和共线四点，所得 $\sigma_a\sigma_b$ 响应按平移求和再按立方群平均后至少为 $cP_1-C_M/R$。
+
+**镜像奇函数的估计。** 为证明 (F10) 的近似版，取支撑于固定小盒、关于上述半整数镜面 $\theta$ 变号的有界局部函数 $Y$。记 $Y_x$ 为将整个图样平移 $x$ 的函数。则对任意 $\delta>0$，
+$$
+ \left(\sum_x |E_h Y_x|^2\right)^{1/2}
+       +\left(\sum_x |U(Y_x)|^2\right)^{1/2}
+          \le C_{M,\delta,Y}\sqrt{\chi} R^{-1+4\delta}.             \tag{F13}
+$$
+固定一次平移，暂将其并入记号。零场下把镜像对折为 $S_u=(\sigma_u-\sigma_{\theta u})/2$ 和 $T_u=(\sigma_u+\sigma_{\theta u})/2$，$u$ 在开半盒 $\mathcal H$。给定各对类型 $\eta$，两组活跃符号独立，分别有两倍差耦合和两倍和耦合，均铁磁。写 $Q^\eta(u,z)=E_0[S_u S_z\mid\eta]$，记 $G$ 为原周期盒零场二点，则
+$$
+ 0\le Q^\eta\le1,\qquad
+ Q(u,z):=E_0 Q^\eta(u,z)=\tfrac12(G(u-z)-G(u-\theta z)).
+$$
+令
+$$
+ A_z=|h_z-h_{\theta z}|+|f_z-f_{\theta z}|,\qquad
+ B_z=h_z+h_{\theta z}+f_z+f_{\theta z},\qquad
+ \Phi_\eta=E_0[e^{A\cdot S+B\cdot T}\mid\eta].
+$$
+对 $|\zeta|\le1$ 的复数 $\zeta$ 有
+$$
+ \left|E_0[Y e^{(h+\zeta f)\cdot\sigma}\mid\eta]\right|
+      \le C_Y\Phi_\eta\sum_{u\in I,\ z\in\mathcal H}
+                                     A_z Q^\eta(u,z),
+$$
+其中 $I$ 是支撑折到正半盒的固定有限集。展开 $Y$ 为多重线性式，反射奇性使每项含奇数个 $S$。再展开指数取绝对值，零场 Griffiths 第一不等式把各场系数替成非负 $A,B$。在 $S$ 部分，奇单项式的期望由其各站磁化之和控制，这是对外场 $A,-A$ 的单调耦合。每点磁化由 [Ding–Song–Sun][dss] 的二点比较沿场积分，上盖为 $\sum_z A_z Q^\eta(u,z)$，$T$ 部分只用单项式不超过一。
+
+由于 $A\cdot S+B\cdot T$ 等于原格上二范数至多 $C M/\sqrt\chi$ 的场，Jensen 与零场 Wick 上盖给 $\|\Phi_\eta\|_{L^p}\le C_{M,p}$ 对每个固定 $p<\infty$。故对 $0<\delta<1$，用 Hölder 和 $0\le Q^\eta\le1$，换回原格后右边由
+$$
+                C_{M,\delta,Y}\sum_{u\in I,\ z\in\mathcal H}
+                                    A_z Q(u,z)^{1-\delta}
+$$
+控制。同一界控制 $\zeta=0$ 处导数，因而也控制 $|E_h Y|+|U(Y)|$，这里使用 $E_0e^{h\cdot\sigma}\ge1$ 及 $|E_hF|\le C_M$。
+
+令 $d(z)$ 为至最近镜面的格距，取正侧为正、负侧为负的有号距离。它是 1-Lipschitz 且镜像奇。对 $u\in I$ 有
+$$
+ 0\le 2\sum_{z\in\mathcal H}d(z)Q(u,z)
+     =\sum_z d(z)G(u-z)\le C_Y\chi.
+$$
+最后一步将中心 $u$ 镜像一次再作差，$u,\theta u$ 相距有界。又 $\sum_{\mathcal H}d(z)\lesssim R^4$，故
+$\sum_{\mathcal H}d(z)Q(u,z)^{1-\delta}\lesssim\chi R^{4\delta}$。
+恢复每个平移 $x$，$A_{x+z}$ 在平移变量的二范数至多为
+$C d(z)\sum_i(\|\nabla_i h\|_2+\|\nabla_i f\|_2)$。代入并用 Minkowski 不等式得 (F13)。
+
+**完成比较。** 逐一使用 (F10) 中的矩形、共线线性和 $Y$，将 $e^{\pm sY}$ 除去各点的 $\cosh$ 因子，得局部函数 $B_\pm$。写 $L_\pm=E_h B_\pm$，$N_\pm=U(B_\pm)$。Ding–Song–Sun 给 $N_+/L_++N_-/L_-\le0$，故
+$$
+    N_++N_-\le
+      (N_+-N_-)(L_+-L_-)/(L_++L_-).
+$$
+对固定 $s$，分母有正下界。$B_+-B_-$ 是反射奇函数，故右边绝对值对所有平移求和后由 (F13) 及 Cauchy 控制到 $C_{M,\epsilon,s}\chi R^{-2+\epsilon}$，取 $8\delta\le\epsilon$。左边恰好留下偶数点各项。对矩形用任一固定非零 $s$，对共线图样用足够小的固定 $s$。按立方群平均，四点下界、$\widetilde P_{3e}\le9\widetilde P_e$ 及 (F7) 的代数给
+$$
+ P_{e_1+e_2}\le(2-c)P_1+C_{M,\epsilon}\Delta,\qquad
+ P_{2e_1}\le(4-c)P_1+C_{M,\epsilon}\Delta.
+$$
+再对 $\widetilde P$ 使用三角不等式和变号平均。轴向长度 $n\ge2$ 时，可直接用
+$\widetilde P_{ne}\le(n/2)\widetilde P_{2e}+n(n-2)\widetilde P_e$
+来避免对误差开方。这证明了 (F12) 及 (F11)。
+
 ## 结论
 
 用 [有限程族](finite.md) 的 $\mathcal J_{m,c,C}$，即固定跨度、耦合有共同上盖、最近邻有共同正下界、立方对称、坐标及面对角站镜的同侧差耦合非负。各核都取自身临界点、零场无限体积自由态。特别包含全段
@@ -530,6 +649,71 @@ $$
                =\frac{8-b_t}{(1+8t)(1+t b_t)}>0 .                  \tag{18}
 $$
 因为临界逆温 Lipschitz 且 $b_t$ 连续，这些等式随即在整段成立，端点取单侧导数。特别地，带有真正距离二作用时 (F4) 严格。一般地，若实对称有限程权 $W$ 的 $D_W$ 非负，则 $\sum_z W(z)d(z)=3\int D_W/\Lambda\,d\rho\ge0$。若 $D_W$ 在穿孔原点邻域严格正，(17) 使之严格正。这排除了用严格单向的傅里叶序实现消热切向。
+
+## 热谱的角分布与严格负定性
+
+这里再用[原格镜像差上盖 (3)](trace.md)。只需点对高度为一，即差分步长为二的情形。该证明在整数坐标镜面单独进行，折叠后的法向高度均为整数，切向比较只调用面对角站镜。因此本节不需额外假设半整数镜面的差耦合非负。
+
+设 $\widetilde\rho=(\Lambda(2k)/\Lambda(k))\rho$。对 $\mathcal J_{m,c,C}$ 一致地有
+$$
+ |\widehat{\widetilde\rho}(z)|\lesssim D(r)/r^2,\qquad
+ r=1\vee|z|_\infty .                                               \tag{20}
+$$
+事实上 $\mathcal L$ 保持任意有限区域内的 Gibbs 条件平均，因为构造它的外窗终于在该区域之外。两枚支撑分开的自旋二格差分，各自投到半径 $r/10$ 的盒外，乘积在 $\mathcal L$ 下的值不变。两项预测上盖各为 $C g_r/r$，由 (2) 的泛函界，乘积的 $\mathcal L$ 值至多 $C q_r/(r^2p(r))$。小半径直接调常数。由平移不变性和 (16)，
+$$
+ \sum_{j=1}^3\big(d(z+2e_j)+d(z-2e_j)-2d(z)\big)
+                           =6\,\widehat{\widetilde\rho}(z)
+$$
+而左边是上述三项同向差分乘积的 $\mathcal L$ 值之负和，得 (20)。若还具有半整数镜面条件，则可直接用一格差分，(20) 对 $\rho$ 也成立。
+
+取光滑紧支非负函数 $\varphi$，在 (17) 给出的 $b\le |\xi|\le B$ 上等于一，支撑在 $b/2\le|\xi|\le 2B$。充分大 $s$ 时，令 $\nu_s$ 为
+$$
+         \frac{s^2}{D(s)}\varphi(sk)\,d\widetilde\rho(k)
+$$
+经 $k\mapsto sk$ 推前到 $\mathbb R^3$ 的测度。取频率环面在原点附近的标准坐标。则
+$$
+ \nu_s(\mathbb R^3)\asymp1,\qquad
+ |\widehat\nu_s(\xi)|\le C(1+|\xi|)^{-1-\omega},\qquad
+ \sup_s\iint \frac{d\nu_s(u)\,d\nu_s(v)}{|u-v|^\eta}<\infty
+                   \quad(0<\eta<\min(3,2+2\omega)).                \tag{21}
+$$
+总质量使用 (17) 及原点附近 $\Lambda(2k)/\Lambda(k)\asymp1$。第二式将 $\varphi(sk)e^{i s\xi\cdot k}$ 作周期 Fourier 展开，取绝对值后由 (20) 得
+$$
+ |\widehat\nu_s(\xi)|\lesssim_N
+ s^{-3}\sum_{z\in\mathbb Z^3}(1+|\xi-z/s|)^{-N}
+ \begin{cases}
+ ((1+|z|)/s)^{-2+\omega},& |z|\le s,\\
+ (|z|/s)^{-1-\omega},& |z|> s .
+ \end{cases}
+$$
+取 $N\ge8$，第一部分的权在单位球内可积，第二部分按 $|z/s-\xi|\le|\xi|/2$ 与其余项分组即得所需衰减。最后一式由 Riesz 能量的 Fourier 表示得，常数倍的积分是
+$\int_{\mathbb R^3}|\widehat\nu_s(\xi)|^2|\xi|^{\eta-3}\,d\xi$。也可把 $|u-v|^{-\eta}$ 写成 $e^{-t|u-v|^2}$ 对 $t^{\eta/2-1}\,dt$ 的积分，再用高斯函数的 Fourier 展开直接证明。
+
+特别地，每个 $\nu_s$ 和它们的任意弱极限都不荷任何非零实解析函数的零集，这里函数定义在整个 $\mathbb R^3$ 上。确实取 $2<\eta<\min(3,2+2\omega)$，能量上界在弱极限下保留。势函数有限处按势不超过整数分层，每层上以该点为心的半径 $h$ 球质量至多为该整数乘 $h^\eta$。故测度不荷光滑曲面。解析函数的任一零点属于某个偏导数的正则零集，只须取该点首个非零阶的前一阶导数。可数覆盖完成证明。
+
+**对全部有限程乘子的严格性。** 因此固定跨度 $m_0$，对称实权 $W(0)=0$ 在该跨度内且 $D_W\ge0$ 时有
+$$
+            c_{m_0}\|W\|_\infty\le
+                  \sum_z W(z)d(z)\le C_{m_0}\|W\|_\infty .          \tag{22}
+$$
+确实非零 $W$ 对应非零三角多项式 $D_W$。在任一充分大固定 $s$ 上用 $\nu_s$，$D_W(u/s)$ 几乎处处正。故 (16) 给严格正性，紧性及 (14) 给统一下界。特别地，若实对称非零有限程切向 $W$ 消去热投影，则 $D_W$ 必同时取严格正、负值。固定跨度且 $\|W\|_\infty=1$ 时，两侧极值的绝对值皆有统一正下界。
+
+**分开磁点的下界。** 取互异的 $z_1,\ldots,z_N\in\mathbb Z^3$，最小欧氏间距至少为 $r\ge1$。对任意实系数 $\sum v_j=0$ 有
+$$
+ -\mathcal L\left(\left(\sum_j v_j\sigma_{z_j}\right)^2\right)
+            \ge c_N D(r)\sum_j v_j^2.                             \tag{23}
+$$
+没有最大间距的限制。由 (16) 左边为
+$3\int|\sum_j v_j e^{ik\cdot z_j}|^2\,d\rho(k)/\Lambda(k)$。
+取 $s=\max(r,s_0)$，$s_0$ 为 (21) 的固定起始尺度，故该积分至少为固定常数乘
+$$
+                 D(r)\int\left|\sum_j v_j e^{iu\cdot z_j/s}\right|^2
+                            d\nu_s(u).
+$$
+若后一个积分在 $\sum v_j^2=1$ 的某列上趋零，可取子列使测度与系数各自收敛，每对 $z_i/s,z_j/s$ 的差或收敛、或长度趋于无穷。有限距离的指标各成一组，由 (21) 不同组的交叉项趋零。同组内减去共同平移后得到互异的极限频率。至少一组对应非零系数，指数和的模平方是非零实解析函数，按上面的零集结论其极限积分严格正，矛盾。
+
+对共线的 $z_j$，若 $r$ 充分大，(23) 的常数可取与 $N$ 无关。取 $s=r/K$，$K$ 为充分大的固定常数。按直线次序排列，(21) 给积分矩阵每行的非对角项绝对和至多
+$2C\sum_{j\ge1}(1+K j)^{-1-\omega}$，可小于对角下界的一半。用 $D(r/K)\asymp_K D(r)$ 即得结论。
 
 ## 两处消热的微分增益
 
