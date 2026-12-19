@@ -36,6 +36,38 @@ $$
 
 空系数仍会读取未标记分量的**无号划分**。只给两枚完整源站集 $K$ 后把余图也平均，得到的是另一个量 $\mathbb E_\bullet[a_f^0\mid K]$。[vacuum.md (2)–(3)](vacuum.md#结论) 给出的这一步代价尚未严格跨三。因而 (A) 没有直接对无号几何给出所求上界。
 
+### 无标记几何达到三次，严格余项外只剩一份删图自旋
+
+在 (A) 中，远端进一步取 $h=\cos(\sum_y w_y d_y/(R^3 q_R))$ 及其固定有限线性组合，$q_R=G(0,\lfloor R\rfloor e_1)$，$w$ 支于 $Q_{C_0 R}\setminus Q_{c_0R}$，强度有任意固定上盖 $W$。仍容许近端任意模至多一的类型偶读数。给定 $K$ 后令 $D=\mathbb Z^3\setminus\bigcup K$，$\mu_D$ 为单份删图自由律，$f_K$ 表在两枚源上填入相反类型后，在 $D$ 上用 $d=\sigma\tau$ 计算 $f$。定义
+$$
+     \bar f_K(\sigma)=\int f_K(\sigma,\tau)\,d\mu_D(\tau),
+                \qquad f_*=\mu_D(\bar f_K),
+$$
+远端同样。由 [remainder.md (1)、(3)、(11)](remainder.md#固定近端不限制远窗强度)，
+$$
+ \begin{aligned}
+ k\mathbb E_\bullet|\operatorname{Cov}(a_f^0,a_h^0\mid K)|
+                 &\le C_{m,c_0,C_0,W} R^{-3},\\
+ k\operatorname{Cov}_\nu(f,h)
+                 &=k\operatorname{Cov}_\bullet(f_*,h_*)
+                  +2k\mathbb E_\bullet\operatorname{Cov}_{\mu_D}
+                                           (\bar f_K,\bar h_K)
+                     +O_{m,c_0,C_0,W}(R^{-3-\epsilon}).
+ \end{aligned}                                                     \tag{C}
+$$
+第二项的绝对积分乘质量也至多 $C R^{-3}$。从偶单项协方差的两个不同正分量各切一条磁腿，远端有序站表作二次求和，所得删图二点平方和正适用三个终端的割集界。两份独立副本给出一个线性项和一个平方项，平方项多得 $q_R$。奇次有号项再用 (A) 的证明。故若 $E_2<3$，只取 (C) 右侧第一项的有限窗表，最大绝对值就与 $\mathcal S(r,R)$ 可比。恰为三时该删图协方差目前不能舍去。
+
+### 换用纯站集读数，仍覆盖等于三
+
+在原参考根权下，给定 $K$，两枚源分量内的带根连通电流和余图双真空彼此独立。把近端读数换成一枚源分量内部的正边事件，再**给定站集求均值**，只需逐枚计算有限连通配分比。另一端用 $H_j=(V_j)_*$。由于此时近端完全不读取余图，与远窗的联合矩也精确保持。取 [footprint.md (1)–(2)](footprint.md#试验与结论) 的有限张这样的 $F_J(K)$，仍在原 $\mathbb P_\bullet$ 上、不再条件化，则
+$$
+ \boxed{\quad E_2\le3\quad\Longrightarrow\quad
+     k\max_{J,j}|\operatorname{Cov}_\bullet(F_J,H_j)|
+                                     \asymp_{m,n,r}\mathcal S(r,R).
+                   \quad}                                         \tag{D}
+$$
+上盖无条件成立。故原题等价于这个表逐项严格跨三，增益可逐项不同。证明在固定小盒用下一节的边界基，移到 $A$ 后用立方平均平移差消去严格高于三的误差。[one-source.md](one-source.md) 另证，若近根改成原点和均匀抽取的一枚外邻站，忘去所抽位置，近端只用过原点的**一枚**完整站集也有无条件双向比较。以上使用正整数总流的完整分量。其连通配分比及远窗删图均值可能读到远离各自端点的站，(D) 并不声称两端局部足迹的协方差有同样比较。
+
 ### 只看一枚块的外邻站集
 
 另有一条不必先估计空系数的路线。固定大盒 $D=Q_m$，$S$ 为其外邻站集。两端装置相距偶数 $N$，第二端是第一端的镜像，每端各自模去立方群。
