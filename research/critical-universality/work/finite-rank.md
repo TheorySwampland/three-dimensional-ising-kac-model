@@ -988,6 +988,266 @@ $$
 $$
 最后 $N\le2n$，按 (36) 对中间记录求平均即得 (35)。无穷外端可先对有限柱函数证明，再以任意有限维压缩的核范数上确界刻画迹类。
 
+## 部分揭边与奇扇区的回归
+
+本节只用普通 FK。设 $D=Q_s$，$E(D)$ 是两端均在 $D$ 的相互作用边。令 $S=(\sigma_i)_{i\in D}$ 为列向量。给定已揭边记录的 $\sigma$ 代数 $\mathscr F$，以 $\mathcal P_{\mathscr F}$ 记向
+$$
+          \{\, b(\mathscr F)^\mathsf T S:
+                               b \text{ 为可测系数向量}\,\}
+$$
+的二次正交投影，闭包按联合律取。起始投影 $\mathcal P_0$ 是向 $D$ 内所有单自旋的线性回归，终端投影 $\mathcal P_1$ 允许系数使用 $E(D)$ 的全部 FK 开闭状态。这里的终端仍未揭示 $D$ 外的实边。若 $h$ 只读外部，任一投影作用于 $h$ 与作用于 $Y=E[h\mid \sigma_D]$ 完全一致，因为内部开边只用内部自旋及独立随机数。按目前的记录取条件期望 $E_*$，置
+$$
+ G=E_*[SS^\mathsf T],\qquad
+ R_*(F,H)=E_*[FH]-E_*[F S^\mathsf T]G^\dagger E_*[S H].
+$$
+$\dagger$ 为 Moore–Penrose 逆，允许若干站点已经合并。对向量读数按分量使用 $R_*$。在已揭图上每枚开边将两端认同，每枚闭边删去，其它边不变。因而所有下述矩阵及条件回归都可以用铁磁 Ising 模型的矩计算。
+
+### 一条边的精确增量
+
+令 $e=\{i,j\}$ 是下一枚边，$w_e=1-e^{-2K_e}$，$B_e$ 为其开边指示。定义
+$$
+ T_e=\sigma_i\sigma_j S,\qquad M_e=E_*[(1+\sigma_i\sigma_j)SS^\mathsf T],
+ \qquad
+ V_e=\frac{w_e}{2} M_e,\qquad
+ \Sigma_e=V_e-V_eG^\dagger V_e .
+$$
+投影的条件配对增量为
+$$
+ \boxed{\quad
+ E_*\big[F(\mathcal P_{\mathscr F\vee\sigma(B_e)}
+                          -\mathcal P_{\mathscr F})H\big]
+       =\frac{w_e^2}4 R_*(F,T_e^\mathsf T)
+                        \Sigma_e^\dagger R_*(T_e,H).
+ \quad}                                                           \tag{37}
+$$
+这里 $F,H$ 是自旋读数。新空间在旧空间上只添了 $B_eS$，其去旧回归后的 Gram 矩阵是 $\Sigma_e$，因为 $B_e^2=B_e$ 且 $E_*[B_e\mid\sigma]=w_e(1+\sigma_i\sigma_j)/2$。与 $F$ 的剩余配对恰为 $w_e R_*(F,T_e^\mathsf T)/2$，证明 (37)。其中 $T_e$ 在 $i,j$ 的分量只是交换的两个单自旋，故这两项的余配对严格为零。
+
+给内部边按任何次序逐一揭示。对 $H=F$，(37) 非负；对任意 $F,H$，所有增量绝对值的期望之和至多为 $\|F\|_2\|H\|_2$，由每一步条件 Cauchy 和正交增量即得。和本身是 $\langle F,(\mathcal P_1-\mathcal P_0)H\rangle$。若两个读数正交于 $D$ 内全部一次量，下式给这种和的奇扇区意义。
+
+### 只剩前段的三自旋响应
+
+令 $u\ll v\le s$，$F$ 为 $Q_u$ 内的翻号奇函数。令 $Y$ 只读 $D$ 的厚 $m$ 内圈。若 $\mathscr F$ 至少已揭完 $E(Q_v)$ 而至多揭完 $E(D)$，则
+$$
+         |\langle F,(I-\mathcal P_{\mathscr F})Y\rangle|
+            \le C(u/v)^{3+\zeta}\|F\|_2\|Y\|_2 .                   \tag{38}
+$$
+而且在任意后续揭示次序中，有
+$$
+ \sum_{e\ {\rm 后续}} E\left|
+    \frac{w_e^2}4 R_{e-}(F,T_e^\mathsf T)
+                         \Sigma_{e-}^\dagger R_{e-}(T_e,Y)
+                      \right|
+            \le C(u/v)^{3+\zeta}\|F\|_2\|Y\|_2 .                   \tag{39}
+$$
+$e-$ 指揭示 $e$ 之前的记录，上式是对每一步分别取绝对值。已揭顺序可以依赖先前的记录。
+
+证明在 $E(Q_v)$ 揭完时，先平均掉 $Q_v$ 内所有未碰其厚内圈的封闭簇色，记所得函数为 $\bar F$。这些簇色独立公平，不再影响其它实边。它们与 $Y$ 及此后的未封闭站符号线性空间正交。故在 (38)、(39) 的配对中可把 $F$ 换成 $\bar F$。这里不能在 $F$ 自身的二次增量中作同一替换，因为封闭簇色与其它符号的乘积仍可有二次质量。
+
+$\bar F$ 只读触及 $Q_u$ 且碰 $Q_v$ 厚内圈的各簇符号，是这些符号的奇函数。若至多两个这样的簇，则它恰为它们的线性组合，已在投影空间内。否则中间带 $Q_{\lfloor v/L\rfloor}\setminus Q_{\lceil Lu\rceil}$ 必有三不同穿越分量，记此事件为 $J$，$L$ 取固定大数。于是两式左边都至多为
+$$
+          \left(E[\mathbf1_J F^2]\ E[\mathbf1_J Y^2]\right)^{1/2}.
+$$
+对 (39) 先给定 $E(Q_v)$ 的记录按正交增量求和，再对初始记录用 Cauchy。最后以中间带的 (31) 和任一端的相对密度上盖即得结论。若缓冲不够，则直接用正交投影的平凡界。
+
+### 连续揭示
+
+在给定自旋后，对每个同号内部边取速率 $2K_e$ 的独立 Poisson 过程，异号边没有事件。揭示到时间 $t\in[0,1]$。一条边出现首个点后认同两端，未出现的边剩余耦合为 $(1-t)K_e$，因为无点的似然为 $e^{-K_e t(1+\sigma_i\sigma_j)}$。由此时的过滤定义 $\mathcal P_t$，在 $t=1$ 与上面的终端投影对自旋读数相同。则
+$$
+ \frac{d}{dt}\langle F,\mathcal P_t H\rangle
+     =\sum_{e\in E(D)}K_e
+       E\left[R_t(F,T_e^\mathsf T)M_{e,t}^\dagger R_t(T_e,H)\right].
+                                                                    \tag{40}
+$$
+已认同的端点对右端贡献为零。确实，时间 $dt$ 内该边揭示一枚 Bernoulli 记录，(37) 中 $w_e=2K_e dt+O(dt^2)$，$V_e=K_e dt M_{e,t}+O(dt^2)$。在 $M_{e,t}$ 的像上求逆即可，$R_t(T_e,H)$ 属于该像，因为 $E_t[(1+\sigma_i\sigma_j)S(H-\mathcal P_tH)]=R_t(T_e,H)$。有限图上各可能的认同图只有有限种，固定认同下正的自旋图样概率连续且不消失，故求导可逐记录进行。对全格，条件于内部记录后只改变有限枚边，固定区域的有限图样表和相同计算仍成立。
+
+### 低阶有号 DLR 泛函上的必要条件
+
+设 $\ell$ 为翻号奇的有号局部泛函，保持任意有限区域的 Gibbs 条件平均，且 $\ell(\sigma_x)=0$ 对所有 $x$ 成立。在 $Q_s$ 边际上写 $Y_s$ 为它对临界态的密度，假设
+$$
+                 A_s=\|Y_s\|_2\lesssim s^d,\qquad d<3+\zeta .
+$$
+由条件平均性质，$Y_s$ 只读厚 $m$ 内圈。令
+$$
+ \mathcal J_s=\int_0^1\sum_{e\in E(Q_s)} K_e\,
+           E\left[R_t(Y_s,T_e^\mathsf T) M_{e,t}^\dagger
+                                      R_t(T_e,Y_s)\right]\,dt .
+$$
+由 (40)，$\mathcal J_s=\|\mathcal P_1Y_s\|_2^2$，因为起始回归为零。若 $\ell\ne0$，则
+$$
+              \limsup_{s\to\infty}\frac{\mathcal J_s}{A_s^2}>0 .
+                                                                    \tag{41}
+$$
+确实，由 (38) 对所有内读数取对偶，$B$ 为固定大整数时有
+$$
+        A_u\le\sqrt{\mathcal J_{Bu}}+C B^{-3-\zeta} A_{Bu}.
+$$
+取 $d<d'<3+\zeta$ 及充分大的 $B$ 使 $C B^{d'-3-\zeta}\le1/2$。沿 $u=B^k$ 必有无穷多个 $k$ 满足 $0<A_{Bu}\le B^{d'}A_u$，否则与增长上盖矛盾。代入得 (41)。同一结论可把 $\mathcal J_s$ 换为任一揭边次序的离散增量之和。
+
+(41) 的三自旋响应发生在随机收缩的图上。它要求任何未被单自旋检出的低阶泛函在这些图上留下正比例的解释方差。只知道原图全部单自旋响应为零，尚不能排除该条件。
+
+### 一枚正磁窗和没有标记的揭边
+
+(41) 还可去掉矩阵求逆和标记。继续假设 $\ell$ 保持局部 Gibbs 规格、翻号奇，在所有单自旋上消失，$A_s\lesssim s^d$，$d<3+\zeta$，并**假设平移不变**。取任何固定非零的 $f\ge0$，光滑紧支撑。写
+$$
+    M_l(f)=(l^3 g_l)^{-1}\sum_x f(x/l)\sigma_x .
+$$
+若 $\ell\ne0$，存在固定 $b>0$，使 $M_{bs}(f)$ 支撑于 $Q_{s/2}$ 且
+$$
+ \boxed{\quad
+ \limsup_{s\to\infty}
+ \frac{1}{A_s^2}\ E\left[\left| E[M_{bs}(f)Y_s
+                 \mid \omega_{E(Q_s)}]\right|^2\right]>0 .
+ \quad}                                                            \tag{42}
+$$
+这里 $\omega_{E(Q_s)}$ 只是单份 FK 模型在盒内的实际开闭边。若不假设平移不变，允许取有限个窗并取其上确界，窗中心可按 $s$ 缩放和取整。分子至多为 $C_f A_s^2$，由两端支撑分离、Wick 二阶上盖和条件 Jensen 即得。
+
+**一枚点的读数。** 对 $i\in Q_s$ 令
+$$
+                Z_i=E[\sigma_iY_s\mid\omega_{E(Q_s)}].
+$$
+同一个内部簇 $C$ 上 $Z_i$ 相同，记为 $Z_C$。不碰厚内圈的簇有 $Z_C=0$，因为其符号独立公平而 $Y_s$ 只读厚内圈。以下称碰厚内圈的簇为活跃簇。取固定大 $L$，$A_u\le C\|Y_{Lu}\|_1$ 且 $\|Y_s\|_\infty\le C A_{Ls}$，都是由于密度随盒的条件平均关系及相对图样上盖。
+
+取 $s=B u$，$B$ 为比 $L$ 大得多的固定整数。对 $|F|\le1$、只读 $Q_{Lu}$ 的奇函数，给定内部实边，按人工独立公平的簇号展开 $F$。平均封闭簇后的一次项与 $Y_s$ 的配对绝对值，至多为碰到 $Q_{Lu}$ 的活跃簇的 $|Z_C|$ 之和。余项仅在有至少三枚这样的簇时可能非零，上盖为一加其数目。虽然活跃簇的实际符号可在盒外被认同，多重线性恒等式仍成立。于是 (31)、(36) 及上段的平滑给
+$$
+            A_u\le C E\sum_{C\ {\rm 活跃},\ C\cap Q_{Lu}\ne\varnothing}
+                 |Z_C| + C B^{-3-\zeta} A_{Ls}.                    \tag{43}
+$$
+
+**从点到固定有限网格。** 记 $v_s=s^3 g_s$。对任意 $\epsilon>0$，先选 $\lambda>0$ 充分小，(43) 的求和中可只留下 $|C\cap Q_{s/3}|\ge\lambda v_s$ 者，误差不超过 $\epsilon A_{Ls}$。用的是[薄簇估计][thin-fk]的普通 FK 版本及贯穿数的二次矩。为说明输入，普通 FK 在给出外部接线后，根 $x$ 命中完整小盒 $Q_t$ 的概率至多为 $C G(x,z)/g_t$，$z$ 为小盒中心，直接对 $Q_t$ 接线并用[单端去接线 (5)](finite-thermal.md)。Harnack 给小盒各点的命中下盖，两个目标点的上界由各自走出点距小倍的臂得到，因而与[双臂稿 (7)](finite-thermal.md) 同样有命中后的固定概率质量下界。揭出一簇后删去它，余下簇的臂上盖只需 GKS 补图。这正是[薄簇稿 (3)–(8)][thin-fk] 层试验所需的两项输入，按[双臂稿 (8)](finite-thermal.md) 的厚圈约定进行即可。沿半径 $s/5$ 覆盖固定数个小盒及其三倍缓冲，每个被计簇必给一枚局部穿越。故有小质量者的概率为 $O(\exp(-c\lambda^{-a}))$，Cauchy 及 $\|Y_s\|_\infty\le C A_{Ls}$ 给所述误差。
+
+取互不相交的格盒 $J$，边长 $2\lfloor\delta s\rfloor+1$，覆盖 $Q_{s/3}$ 且包含于 $Q_{s/2}$，$\delta>0$ 小而固定。网格中一个活跃站 $i$ 若其所属盒还碰到另一枚活跃簇，称其为歧义站。则
+$$
+                    E[\#\{\text{歧义站}\}]\le C\delta^\alpha v_s .
+$$
+事实上，$i$ 活跃的概率至多为 $C g_s$。揭出其内部簇后，另一枚还须从 $Q_{4\delta s}(i)$ 走出 $Q_{s/4}(i)$，删簇臂上盖为 $C g_s/g_{\delta s}\le C'\delta^\alpha$。逐站相加便得。于是令 $M_J=v_s^{-1}\sum_{i\in J}\sigma_i$，有
+$$
+ \begin{aligned}
+  E\sum_{\substack{C\ {\rm 活跃}\\|C\cap Q_{s/3}|\ge\lambda v_s}} |Z_C|
+  &\le \frac1{\lambda v_s}\,E\sum_J\sum_{i\in J}|Z_i|\\
+  &\le \frac1\lambda\sum_J
+        \big\|E[M_JY_s\mid \omega_{E(Q_s)}]\big\|_2
+                + C\lambda^{-1}\delta^\alpha A_{Ls}.
+ \end{aligned}                                                      \tag{44}
+$$
+第二式在每个只碰一枚活跃簇的盒上没有三角损失，其余只用歧义站数和单站上盖。
+
+固定 $d<d'<3+\zeta$，选 $B$ 足够大使 (43) 最后项系数乘 $(LB)^{d'}$ 小于 $1/4$。依次选 $\epsilon,\lambda,\delta$ 使其它两份误差也各自满足同一要求。对无穷多 $u$，$A_{Ls}\le (LB)^{d'}A_u$，其中 $s=Bu$。因此在这些尺度上至少一枚格盒的条件均值二次范数为 $A_{Ls}$ 的固定正比例。
+
+**窗形状及中心。** 在 $\mathbb R^3$ 的宏观坐标中，可用固定小尺度的 $f$ 的有限个平移及非负线性组合，在二次范数中以任意精度逼近格盒的指示函数。先按积分归一 $f$，用其伸缩作卷积逼近，再将卷积作有限求和，所有支撑可保持在 $Q_{3/4}$ 对应的宏观内盒。格点取整误差在该二次范数的离散版本中趋零。磁窗的二次范数由归一化的权二次范数控制，因行和为 $O(s^3q_s)$。因此乘 $Y_s$ 再作条件平均的误差至多为 $C A_{Ls}$ 乘给定的逼近精度。取精度充分高，得到某枚同形平移窗的条件均值二次范数至少为 $c A_{Ls}$。固定倍率的规范化只改变固定常数。无平移不变时到此即得有限窗版本。
+
+若 $\ell$ 平移不变，可把每枚窗移回原点，并把已揭盒扩大为 $Q_{Ls}$。严格地说，对任何有限内部开边记录 $\omega$、位于当前盒内的自旋读数 $M$，有
+$$
+ E[MY_s\mathbf1_{\{\omega\}}]=
+          \ell\big(M\Pr(\omega\mid\sigma)\big) .
+$$
+故平移同时保持两边读数的配对，扩大盒更换 $Y$ 也不影响旧记录上的条件均值。增加揭示只增投影二次范数。以 $Ls$ 重命名尺度即得 (42)，预先取 $L$ 大可使窗支撑满足要求。
+
+**逐边积分。** (42) 的分子也等于
+$$
+       \int_0^1\sum_{e\in E(Q_s)} K_e\,
+            E\left[\frac{\operatorname{Cov}_t
+                  (M_{bs}(f)Y_s,\sigma_i\sigma_j)^2}
+                              {1+E_t[\sigma_i\sigma_j]}\right]\,dt ,
+                           \qquad e=\{i,j\}.                       \tag{45}
+$$
+这是 Poisson 揭示下标量条件均值的平方增量。初始均值为零，出现一枚新事件的速率为 $K_e(1+E_t[\sigma_i\sigma_j])$，相应的条件均值增量是协方差除以同一分母。有限图逐步计算并取极限即得。因而 (41) 的矩阵逆可完全改成 (45) 的纯边协方差平方。若要借此排除隐藏的奇泛函，尚需证明对相应的密度 (45) 是 $o(A_s^2)$。
+
+### 同一尺度列上从单点到宏观窗
+
+平移不变时 (42) 可加强为下述同时估计。取
+$$
+    M_u=(u^3g_u)^{-1}\sum_{i\in Q_u}\sigma_i,\qquad
+    Z_{u,S}=E[M_uY_S\mid\omega_{E(Q_S)}].
+$$
+若 $\ell\ne0$，存在共同的 $S\to\infty$ 序列和 $c>0$，在此序列上对所有整数 $1\le u\le cS$ 同时有
+$$
+ \begin{aligned}
+ \Pr\{Z_{u,S}\ge c A_S\},\quad \Pr\{Z_{u,S}\le-c A_S\}
+          &\ \gtrsim\ g_S/g_u,\qquad
+            \Pr\{Z_{u,S}\ne0\}\lesssim g_S/g_u,\\
+ E|Z_{u,S}|^p&\asymp_p (g_S/g_u)A_S^p\quad(1\le p<\infty).
+ \end{aligned}                                                       \tag{46}
+$$
+还可取 $M_1=\sigma_0$ 或将 $M_u$ 换成前述任意固定的 $M_u(f)$，后者要求 $u\ge u_0(f)$，并允许把 $c$ 减小。特别是 (45) 可只用固定的 $\sigma_0$ 替代磁窗，积分量的尺度为 $g_S A_S^2$。
+
+**共同的尺度。** 在 (43) 中保持 $s=B u'$，将该式的 $u$ 改记为 $u'$。取固定 $d<d'<3+\zeta$，令 $B$ 足够大。在无穷多个 $u'$ 上
+$$
+                     A_{L^2s}\le (L^2B)^{d'} A_{u'} .
+$$
+选择 $B$、薄簇阈值 $\lambda$ 和最大网格比例 $\delta$ 时，把前文所有误差相对于这个更大的固定系数取小即可。令 $S=Ls$，则 $A_{LS}\le C A_S$，故 $\|Y_S\|_\infty\lesssim A_S$。
+
+对任何 $1\le u\le\delta s$，(44) 可改用半径 $u$ 的格盒，数目至多 $C(s/u)^3$，歧义站总量的期望至多 $C(u/s)^\alpha v_s$。取单点网格时没有歧义。保留第一范数而不用 Cauchy，于是至少一枚中心在 $Q_{s/2}$ 的格盒满足
+$$
+ \big\|E[M_u(\text{平移}) Y_s\mid\omega_{E(Q_s)}]\big\|_1
+               \ge c (u/s)^3 (v_s/v_u) A_S
+               =c(g_s/g_u) A_S .
+$$
+这里用了 $A_{u'}\gtrsim A_S$。对一般 $f$，在 $f$ 为正且有正下界的球内取格点网格，使 $Q_{s/3}$ 上每站均被有限个平移窗覆盖且其总权有统一正下界，支撑落在 $Q_{s/2}$ 内。每窗直径 $O_f(u)$，总重叠数 $O_f(1)$。只要 $u\ge u_0(f)$ 就可选到这样的整数平移。按是否有另一活跃簇碰到同一支撑分开，仍是同一歧义误差。再按 (42) 的平移与扩大揭示论证，第一范数只增，得到 (46) 的一阶下界。
+
+**矩和符号。** $Z_{u,S}$ 非零要求从 $O_f(u)$ 到 $S$ 的一枚实臂。取保留固定缓冲的中间环带，记 $N$ 为穿越数，$J=\{N\ge1\}$。由 (28)、(36) 的逐簇计数及单臂上盖，
+$E N^p\lesssim_p g_S/g_u$。单点或立方窗同样。设 $m_C$ 为该窗在每枚活跃内部簇 $C$ 上的非负权重之和，已除以 $v_u$。则
+$$
+   |Z_{u,S}|\le C A_S \sqrt N \left(\sum_C m_C^2\right)^{1/2},
+ \qquad
+   \sum_C m_C^2\le E[M_u^2\mid\omega_{E(Q_S)}].
+$$
+后者由给定内部开闭边后各簇符号的非负二点得到，允许以后在盒外再连通。对 $p\ge2$，用 Cauchy、条件 Jensen 和分离图样上盖，
+$$
+    E|Z_{u,S}|^p
+       \lesssim_p A_S^p(E N^p)^{1/2}
+                     (E[\mathbf1_J |M_u|^{2p}])^{1/2}
+       \lesssim_p A_S^p g_S/g_u .
+$$
+这里用了固定磁矩的 Wick 上盖。低阶上盖由支撑概率和二阶上盖插值得。又 $E Z_{u,S}=\ell(M_u)=0$，正负部各有总绝对一阶矩的一半。扣去 $|Z_{u,S}|<c A_S$ 的部分时，可按支撑概率上盖令损失小于一半。剩下的两侧分别由二阶矩与 Cauchy 给出 (46) 的概率下界，从而也有全部固定阶矩下界。
+
+### 固定原点的奇传递判据
+
+最后给出有限尺度版本，既不用预先找 $\ell$，也不要求平移不变的外端读数。记 $\mathscr H_R$ 为满足以下条件的翻号奇实函数 $h$，
+$$
+       h\text{ 只读 }Q_R^c,\qquad |h|\le1,\qquad
+               E[h\sigma_i]=0\quad(i\in Q_{\lfloor R/2\rfloor}).
+$$
+取
+$$
+ \begin{aligned}
+ U(u,R)&=\sup_{h\in\mathscr H_R}\|E[h\mid\sigma_{Q_u}]\|_1,\\
+ D_p(s,R)&=g_s^{-1/p}\sup_{h\in\mathscr H_R}
+      \|E[\sigma_0 h\mid\omega_{E(Q_s)}]\|_p,\qquad 1\le p<\infty .
+ \end{aligned}
+$$
+任取固定 $p$，以下两项等价，估计可以对指定核族统一。
+$$
+ \begin{split}
+ &\exists\,\delta>0,\qquad U(u,R)\lesssim (u/R)^{3+\delta},\\
+ &\liminf_{L\to\infty} L^3\sup_{s\ge s_0} D_p(s,Ls)=0 .             \tag{47}
+ \end{split}
+$$
+其中 $s_0$ 可取任意充分大的固定整数。第一项也可将第一范数换成上确界范数。第二项的 $p=2$ 只需 (45) 的纯边响应平方积分，用 $\sigma_0 h$ 代替 $M_{bs}(f)Y_s$。这里投掉的是半个外半径内全部单自旋，未将其替换成有限数目的磁方向。
+
+证明与[双标记判据 (35)–(45)](finite.md) 有共同的分尺度步骤。用固定大整数 $C_0$，在 $2 C_0 s\le R$ 时，
+$$
+ \sup_{h\in\mathscr H_R}\|E[h\mid\sigma_{Q_s}]\|_\infty
+                    \le C U(C_0s,R),\qquad
+ D_1(s,R)\lesssim D_p(s,R)\lesssim_p U(C_0s,R).
+$$
+首式是 Markov 性与相对密度平滑。次式因根不活跃时条件均值为零，根活跃概率至多 $C g_s$，而其绝对值由首式上盖。由此只需证明 $p=1$ 的第二项推出第一项。
+
+令 $s=B u$，$B$ 为大固定整数。对任一 $h\in\mathscr H_R$ 以 $Z_i(h)=E[\sigma_i h\mid\omega_{E(Q_s)}]$ 代入 (43) 的逐簇证明。对 $Q_u$ 中有界奇测试求对偶，用 (44) 前的薄簇界和上述平滑，得
+$$
+ \|E[h\mid\sigma_{Q_u}]\|_1\le
+   \frac{C}{\lambda v_s}\sum_{i\in Q_{s/3}} E|Z_i(h)|
+    +C(B^{-3-\zeta}+\epsilon_\lambda) U(C_0 s,R),
+                   \qquad \epsilon_\lambda\longrightarrow0          \tag{48}
+$$
+当 $\lambda\downarrow0$。此处直接用每点绝对值，无需同格歧义估计。平移 $i$ 回原点并把揭示域扩到 $Q_{2s}$ 只增第一范数。平移后的读数不必保持立方群不变，这正是这里允许全部奇读数的原因。
+
+取固定大整数 $L$ 且 $R\ge 8C_0 Ls$，先把 (48) 第一项中的 $h$ 换成给定 $Q_{4Ls}$ 的条件均值。该操作不改变 $Z_i(h)$。所得读数只看该盒厚内圈，上确界至多为 $C U(4 C_0 Ls,R)$。平移原点后，归一化即属于 $\mathscr H_{2Ls}$，因为要求正交的单自旋在平移前仍在 $Q_{R/2}$ 中。于是
+$$
+ U(u,R)\le C_\lambda D_1(2s,2Ls)\, U(4 C_0 Ls,R)
+                  +C(B^{-3-\zeta}+\epsilon_\lambda)U(C_0s,R).
+$$
+先取 $B$ 大，再取 $\lambda$ 小，使最后一项系数乘 $(C_0 B)^3$ 后小于 $1/4$，最后按 (47) 取一个固定 $L$，使首项系数乘 $(4C_0 LB)^3$ 后也小于 $1/4$。因这些倍率已固定，两处指数同时略增仍可吸收。故按 $R/u$ 归纳得到第一项。若 (47) 使用实倍率，向上取整只会缩小外端可读区域并扩大正交要求。小的固定起始半径用外推到固定半径即可。
+
 ## 两处消热的微分增益
 
 以下只在 Lipschitz 临界路径上使用。记 $K_t=\beta_c(J_t)J_t$，$p_t(u)=P_t(1,u)$。假设几乎处处的导数密度
@@ -1033,6 +1293,8 @@ $$
 这是消热路径条件下的增益。体积求和中仍有 $3-2\eta$，不能由此推出固定端点的全律一致。
 
 [huang]: https://hexagonmath.org/pdf/2612.02399v2#page=18
+[thin-fk]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/box/thin.md
+
 [dss]: https://arxiv.org/abs/2107.09243
 [cone]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/cone.md
 [strict]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/strict.md
