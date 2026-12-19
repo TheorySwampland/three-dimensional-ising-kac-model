@@ -54,7 +54,7 @@ $$
        \left( \frac{d_i^A r_j^B}{w_A}
                      +\lambda\frac{r_i^A d_j^B}{w_B}\right).        \tag{4}
 $$
-当 $\lambda=w_B/w_A$ 时，(4) 是逐边同步流的散度。事实上括号内除去 $r_i^A r_j^B/w_A$ 后就是 $\sigma_i+\tau_j$，只在 $--$ 和 $++$ 上有值。有单位差的标量磁窗满足
+当 $\lambda=w_B/w_A$ 时，(4) 是逐边同步流的散度。事实上括号内除去 $r_i^A r_j^B/w_A$ 后就是 $\sigma_i+\tau_j$，只在 $--$ 和 $++$ 上有值。对标量磁窗有
 $$
          \mathbf E[Z X_A(h)]=\sum_{ij}\pi_{ij}h(z_i),\qquad
          \mathbf E[Z X_B(h)]=\lambda\sum_{ij}\pi_{ij}h(z_j).
@@ -69,7 +69,7 @@ $$
                         |\mathbf E Z\Phi|
             \le C_{\Phi}(\delta+w_A+w_B)\longrightarrow0 .           \tag{6}
 $$
-在联合弱极限中，散度的条件均值遂消去差场的全部有界读数；若两场不同律，[局部解混](sum.md#由和场恢复)使两枚磁窗也由差场恢复，因第二枚可换负号。由一致高矩及 $L^{1+\epsilon}$，这与 (5) 矛盾。下文说明此种强度的散度上盖本身不能成立。
+在联合弱极限中，散度的条件均值遂消去差场的全部有界读数。若两场不同律，[局部解混](sum.md#由和场恢复)使两枚磁窗也由差场恢复，因第二枚可换负号。由一致高矩及 $L^{1+\epsilon}$，这与 (5) 矛盾。下文说明此种强度的散度上盖本身不能成立。
 
 ## 任意单层流的阻碍
 
