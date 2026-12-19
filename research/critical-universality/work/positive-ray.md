@@ -1188,3 +1188,152 @@ $$
 为应用 (64) 和其后的长壳初始化，原格二点单位改为 $g_n^2$。分离磁点按[变参考串上好余数的首列递推 (65)–(70)](literature.md#有限串中磁点的平移正则性)传送。说明不需要到驻点的误差可和。对两个同起始格的真实串，在奇首列对应的变化单位下任意前缀的归一乘积有界，参考串的单位与 $g_{r_i}$ 可比。两条实际串的条件差受 $C\epsilon\rho^{j-i}$ 控制，$\rho<1$，故逐因子比较时，相对同一单位的乘积之差为 $O(\epsilon)$，与 (64) 中固定停止前的论证相同。对于次数零的后段，给定真实读数的传送保持常数，去常数部分的固定长好余数乘积严格收缩。由此可直接使用 (64) 的分离点证明，给一切固定倍内相对最近邻的逐点极限和共同比较。此处 $\epsilon$ 是 (72) 所选小参数及底量在相应权中的大小，沿趋零列亦趋零。领报告、通道准确性及 (53) 的高阶界随后不变。
 
 固定 $N$ 后在 (74) 仍有相同极限，因为最后 $N$ 步的分块逐个趋于常系数。第一导数上界可用 $C(\lambda')^{i-j}$，二阶也可按相同的反向和估计。替换到 $i_0=j-N$ 时，$c_{r_j}/c_{r_{i_0}}\to B^{N\Delta}$，(70) 的各个磁对列与 (74) 对齐。先取 $j$ 极限，最高补块传播用 $\mu'$，最终误差 $O((\mu'/\lambda')^N)$。因此 (76) 在 $h=3$ 仍适用，需核对的是双壳公式本身。此处 $F^-_k$ 和 $k_s^{\rm sub}$ 的标记都已消去**包含三**的全部低列，极限图为 $\Psi_*$。在 [二阶恒等式 (35)–(40)](literature.md#变换二阶导数的恒等式) 中，两输入的余幂可同时取为某个 $a'>3$，故 (35) 的尾为 $O(|z|^{3-2a'})$，(37) 的移位误差 $O(R^{3-2-2\Delta})$ 也严格趋零。求解 (40) 时只在严格收缩切空间上使用逆，从而即使输出乘子为一，二次方程仍有唯一有界解。于是 (71) 及最后的度论证明逐字适用，这给出 (84)。
+
+## 一个立方星上的四次响应
+
+下面的原格检验不需要谱隙、尺度律或插入展开。令 $\mu$ 为最近邻临界零场自由态，$\ell$ 为定义在所有柱函数上的平移、立方群和翻号不变实线性泛函，满足
+$$
+ \ell(1)=0,\quad \ell\gamma_\Lambda=\ell,\quad
+ u(y)=\ell(\sigma_0\sigma_y)\ge0,\qquad u(e_1)=0 .                \tag{92}
+$$
+$\gamma_\Lambda$ 为 $\mu$ 的 DLR 核。特别地，若 (89) 中除最近邻温度外的原格正二体列张不满商空间的正锥，分离定理给出这样的非零行。
+
+对有穷支撑实场 $H=\sum h_i\sigma_i$，把 $\mu+s\ell$ 在所用有限边缘上乘 $e^H$ 后归一，记其协方差为 $C_{s,H}$。每次这样的归一都在 $s=0$ 邻域有定义。记
+$$
+ \begin{aligned}
+ D_\ell(a,b;H)&=u(b-a)-\left.\partial_s C_{s,H}(\sigma_a,\sigma_b)\right|_{s=0},\\
+ Q(X,Y;F,F)&=-\left.\partial_s\kappa_{4,\mu+s\ell}(X,Y,F,F)\right|_{s=0}.
+ \end{aligned}                                                      \tag{93}
+$$
+$X,Y,F$ 都是实磁线性量。于是 $D_\ell(a,b;\tau F)=\tfrac12\tau^2 Q(\sigma_a,\sigma_b;F,F)+O(\tau^4)$。由 [Ding–Song–Sun 推论 1.3](https://arxiv.org/pdf/2107.09243#page=2)，$C_{0,0}(\sigma_a,\sigma_b)-C_{0,H}(\sigma_a,\sigma_b)\ge0$，二次项也非负。下述结论涉及该差的**有号变分**。
+
+**立方星检验。** 若 (92) 的 $u\not\equiv0$，则存在互异的 $a,b$ 和与它们均不交的 $F$，使
+$$
+                       Q(\sigma_a,\sigma_b;F,F)<0 .                \tag{94}
+$$
+$F$ 可取同一立方星上五个或六个邻点自旋之和，或其两邻点自旋之差。若 $u\equiv0$ 而 $\ell\ne0$，仍有互异的 $a,b$ 和任意小的实场 $H$ 使 $D_\ell(a,b;H)<0$，场的支撑仍与这两点不交，且至多一站取负值。
+
+**证明。** 令 $K=\beta_c$，$t=\tanh(2K)$，由 [Qiu 推论 6.3](https://arxiv.org/abs/2611.31872) 的 $e^{2K}<1.58632$ 有 $t<7/16$。写 $N=\{\pm e_i:1\le i\le3\}$，$S=\sum_{a\in N}\sigma_a$，
+$$
+ d=\tfrac{t}{12},\qquad A=\tfrac{2(5-3t^2)}{t^2},\qquad
+ B=\tfrac{15-4t^2}{3t}.
+$$
+在 $S=0,2,4,6$ 代入双曲正切的倍角公式即得 $(A+S^2)\tanh(KS)=BS+dS^3$。对任何不含中心的柱函数 $W$，单点 DLR 给
+$$
+               \ell\big(((A+S^2)\sigma_0-BS-dS^3)W\big)=0 .       \tag{95}
+$$
+设 $L=\min\{|x|_1:u(x)>0\}\ge2$。取到某个极小点的最短路之倒数第二点 $y$。于是
+$$
+ u(y)=0,\qquad v=\ell(S\sigma_y)=\sum_{a\in N}u(y-a)>0 .
+$$
+写 $U=\ell(S^2)$，$m=\mu(\sigma_0 S)$，$w=\mu(S^2)$。若 $L>2$ 则 $U=0$。若 $L=2$ 则 $y\in N$，由立方对称 $U=6v$。
+
+令 $P=N\setminus\{y\}$，$n=|P|$，$S'=\sum_{a\in P}\sigma_a$。考察
+$$
+ \begin{aligned}
+ T_y &=\sum_{a\in P}\ \sum_{\{b,c\}\subset P\setminus\{a\}}
+ Q(\sigma_a,\sigma_y;\sigma_b-\sigma_c,\sigma_b-\sigma_c),\\
+ R_y&=Q(\sigma_0,\sigma_y;S',S')+dT_y .
+ \end{aligned}                                                      \tag{96}
+$$
+此处每一项均无场与观测站的重合。用 $G(X,Y)=\mu(XY)$，简记
+$$
+ p=G(S',\sigma_y),\quad g_a=G(\sigma_a,\sigma_y),\quad
+ u_a=u(y-a),\quad m_a=G(S',\sigma_a),\quad U_a=\ell(S'\sigma_a).
+$$
+直接展开四累积量得
+$$
+ T_y=\ell(S'^3\sigma_y)+2(n+1)\sum_{a\in P}(m_a u_a+g_a U_a)
+       -3\big(\mu(S'^2)v+p\ell(S'^2)\big)-2nv .                    \tag{97}
+$$
+为核对系数，先允许 $a=b,c$，则由场位置上的二次型恒等式，所得和为 $n\sum_a Q(S',\sigma_y;\sigma_a,\sigma_a)-Q(S',\sigma_y;S',S')$。须扣除的两端项合为 $2nv-2\sum_a(m_a u_a+g_a U_a)$，这里用到 $(\sigma_b+\sigma_c)(\sigma_b-\sigma_c)=0$。
+
+若 $L>2$，则 $m_a=w/6$，$U_a=0$，从而 $T_y=\ell(S^3\sigma_y)-(12+2w/3)v$。第一项为 $-\ell(\sigma_0 S^2\sigma_y)+2mv$。代入 (95) 得
+$$
+               R_y=-[B-2m+d(12+2w/3)]v .                          \tag{98}
+$$
+若 $L=2$，置 $p_0=w/6$。此时 $p=p_0-1$，$m_a=p_0-g_a$，$U_a=v-u_a$，$\ell(S'^2)=4v$，$\mu(S'^2)=4p_0+1$，$\ell(S'^3\sigma_y)=\ell(S^3\sigma_y)-15v$。代入 (97) 得 $T_y=\ell(S^3\sigma_y)-28v-24\sum_{a\in P}g_a u_a$。第一项为 $-\ell(\sigma_0S^2\sigma_y)+7mv/3$，其中去掉 $\sigma_y$ 后 $G(\sigma_0,S')=5m/6$，另有 $G(\sigma_0,\sigma_y)\ell(S'^2)=2mv/3$。因此
+$$
+            R_y=-[B-7m/3+28d]v-24d\sum_{a\in P}g_a u_a .           \tag{99}
+$$
+由正态的 DLR，
+$$
+          m=\mu(S\tanh(KS))\le6\tanh(6K)
+             =6\frac{3t+t^3}{1+3t^2}<16/3 .
+$$
+所以 (98) 中 $B-2m>5/28$。对 (99) 用 GKS 给 $g_a\ge(m/6)^2$，于是
+$$
+ -R_y/v\ge 5/t+t-7m/3+tm^2/18>1025/9072 .
+$$
+最后一个式子在给定矩形上对 $t,m$ 均递减。故两种情形都有 $R_y<0$，证得 (94)。
+
+若 $u\equiv0$，取基数最小的有限集 $E$ 使 $\ell(\sigma_E)\ne0$，其中 $\sigma_E=\prod_{x\in E}\sigma_x$。其基数为偶数且至少四。任取 $a\ne b\in E$，把场限在 $I=E\setminus\{a,b\}$。由最小性，单磁化及归一常数对 $s$ 的导数都为零，故恰有
+$$
+ D_\ell(a,b;H)=
+ -\frac{\ell(\sigma_E)\prod_{z\in I}\tanh h_z}
+        {\mu\big(\prod_{z\in I}(1+\sigma_z\tanh h_z)\big)} .        \tag{100}
+$$
+分母严格正，选择一站的符号即可。证毕。
+
+在任一有限维有号 DLR 空间中，可将上面的严格检验化为有限组。固定任意小的场强上限，取 (92) 中的单位向量构成紧集。每点有一枚 $D_\ell<0$ 的开邻域，取有限子覆盖即得统一严格负界。对 $u\not\equiv0$ 也可先在商去 $u=0$ 后的二体空间选出有限组位移以检验 $u$ 是否为零，这给 (96) 中 $y$ 的有限半径上界。此处没有从正态的协方差比较推出其对有号变分仍保号。
+
+## 不用负场的四阶与六阶检验
+
+对互异点构成的非空偶集 $E$，定义
+$$
+ q(E)=(-1)^{|E|/2-1}
+       \left.\partial_s\kappa_{\mu+s\ell}((\sigma_x)_{x\in E})
+       \right|_{s=0} .                                             \tag{101}
+$$
+若 $\ell$ 是正改键的变分，在原图上有 $q(E)\ge0$，见 [Camia–Jiang–Newman 定理 1](https://arxiv.org/pdf/2207.12247#page=2)及其[勘误](https://arxiv.org/abs/2611.09151)。对无限自由态的单键变分可取有限图极限，因其导数只是有限组矩的多项式。下述断言说明 (92) 的二体非零行在这些普通同号检验中必现反号。
+
+**命题。** 在 (92) 下，若 $u\not\equiv0$，则有 $|E|=4$ 或 $6$ 使 $q(E)<0$。可以要求 $E\subset N$ 或 $E\subset N\cup\{y\}$，$y$ 取上一节的倒数第二点。当 $L=2$ 时只用 $N$ 即可。
+
+令 $\Delta_I$ 为将柱函数写成自旋的多重仿射式后对 $I$ 中每个变量各微分一次。即每站取正值与负值之差的一半。对支在 $D$ 的柱函数 $f$，
+$$
+       \ell(f)=\sum_{\varnothing\ne I\subset D,\ |I|\ {\rm even}}
+              (-1)^{|I|/2-1}q(I)\,\mu(\Delta_I f) .               \tag{102}
+$$
+在自旋单项上，这是对矩与累积量的分拆式求一阶变分，按被微分的那一块归组。下述两类系数均逐点严格正，
+$$
+ \begin{aligned}
+ a_I&=(-1)^{|I|/2-1}\Delta_I(S\tanh(KS)),&& 0<|I|\ {\rm even},\ I\subset N,\\
+ b_I&=(-1)^{(|I|-1)/2}\Delta_I\tanh(KS),&& |I|\ {\rm odd},\ I\subset N .
+ \end{aligned}                                                      \tag{103}
+$$
+为核对，写 $t_j=\tanh(2jK)$，$t=t_1$。下表给未乘符号的差分，按 $N\setminus I$ 的自旋和绝对值从小到大排列。$|I|=1$ 由严格递增直接得到。
+
+| $|I|$ | 差分值 |
+| --- | --- |
+| $2$ | $t$，$t_2-t$，$(3t_3-4t_2+t)/2$ |
+| $4$ | $(t_2-2t)/2$，$(3t_3-8t_2+7t)/8$ |
+| $6$ | $(3t_3-12t_2+15t)/16$ |
+| $3$ | $(t_2-2t)/8$，$(t_3-3t_2+3t)/8$ |
+| $5$ | $(t_3-4t_2+5t)/32$ |
+
+代入 $t_2=2t/(1+t^2)$，$t_3=(3t+t^3)/(1+3t^2)$ 及 $t^2<1/5$ 即见符号。最紧的一项为 $t_3-3t_2+3t=2t^3(5t^2-1)/((1+t^2)(1+3t^2))$。
+
+若 $q$ 在命题指定的检验上均非负，则
+$$
+         0=\ell(\sigma_0S)=\ell(S\tanh(KS))
+               =\sum_{I\subset N,\ |I|=2,4,6}\mu(a_I)q(I) .        \tag{104}
+$$
+故所有这些 $q(I)$ 为零，已经排除了 $L=2$。当 $L>2$ 时 $y\notin N\cup\{0\}$，再次应用 DLR 和 (102)，只余含 $y$ 的项，
+$$
+ 0=u(y)=\ell(\sigma_y\tanh(KS))
+          =\sum_{I\subset N,\ |I|=1,3,5}\mu(b_I)q(I\cup\{y\}) .    \tag{105}
+$$
+一次差分的项中至少一个严格正，矛盾。证毕。特别地，对于单键正变分的非负线性组合，取任意正规化后在每个固定边缘上的逐点极限，若它满足 (92)，则它在全体磁对上必为零。
+
+### 最低非零阶的局部限制
+
+设 (92) 的 $u\equiv0$，但 $\ell\ne0$。若另有 (101) 在全体互异点上非负，令 $n\ge4$ 为 $\ell(\sigma_E)\ne0$ 的最小基数。由 (102) 它也是 $q$ 的最小非零阶。对任意立方星 $D=\{i\}\cup N_i$ 一律有
+$$
+  \varnothing\ne A\subset D,\qquad B\cap D=\varnothing,
+      \qquad |B|\le n-3
+      \quad\Longrightarrow\quad
+                     \ell(\sigma_A\sigma_B)=q(A\cup B)=0 ,         \tag{106}
+$$
+奇数阶的 $q$ 约定为零。特别地，最低非零阶的每个支撑在任何立方星中都至多占两站。
+
+按 $|B|$ 归纳。先证 $A\subset N_i$。当 $|B|$ 为偶数时，$|B|\le n-4$，用 (104) 的 DLR 等式两边同乘 $\sigma_B$ 后取 $\ell$，左边仍由最小性为零。展开右边时，仅含 $B$ 一部分的 $q$ 项由归纳或最小性为零，余下提取共同符号 $(-1)^{|B|/2}$ 即为 $\sum_I \mu(a_I)q(I\cup B)$。当 $|B|$ 奇时用 $\ell(\sigma_i\sigma_B)=0$，如 (105) 得 $\sum_I\mu(b_I)q(I\cup B)=0$。两种情形都由严格正性推出结论。再由 (102) 得 $\ell$ 在所有 $\sigma_A\sigma_B$、$A\subset N_i$ 上为零。补入 $i$ 时对任一这样的乘积用 DLR 把 $\sigma_i$ 换成 $\tanh(KS_i)$，结果仍为零。最后在 (102) 中按 $|A|$ 递增解出余下的 $q(A\cup B)$，归纳完成。(106) 没有排除占位稀疏的高阶首项。
