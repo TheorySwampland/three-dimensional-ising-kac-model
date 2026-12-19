@@ -76,6 +76,106 @@ $$
 
 在 $L\asymp R$ 且强端满足下文临界估计时，$\chi\lesssim L^3 q_L$。确实对周期盒上间距 $s$ 的两点可给定各自半径小固定倍 $s$ 的盒外自旋，正臂给二点上盖 $Cq_s$，再求和即可。对共同 $R^3g_R$ 单位的固定光滑磁窗，(F5) 的误差因而为 $O(Rq_R)=o(1)$。这里要有**有效耦合**的傅里叶序；在两个不同核各自的临界点，它通常不成立。
 
+## 含正最近邻时的严格比较
+
+本节继续只用有限图。设 $B$ 是立方对称的有限程铁磁核，在最近邻以外有正键，$J_t=A_1+tB$，$0\le t\le1$。存在
+$$
+                      0<a_-<a_+<a(B)
+$$
+使 $(1+a_-t)\beta_c(J_t)$ 非增、$(1+a_+t)\beta_c(J_t)$ 非减。尤其对 $s<t$，
+$$
+ \boxed{\qquad
+ \frac{1+a_+s}{1+a_+t}\le
+          \frac{\beta_c(J_t)}{\beta_c(J_s)}
+                      \le \frac{1+a_-s}{1+a_-t}.\qquad}             \tag{F6}
+$$
+因此 (F4) 对所有含正最近邻和更远正键的立方核严格，且 $(1+a(B)t)\beta_c(J_t)$ 有统一正的下斜率。下证更强的齐次场比较，常数可依赖于 $B$。
+
+**磁化响应。** 设 $K$ 是三维立方周期盒上的平移及立方对称铁磁核，跨度及强度有固定上界，最近邻耦合至少为 $\kappa>0$。周期足够大即可。对齐次外场 $0<h\le H$，令
+$$
+ M=\sum_x\sigma_x,\qquad U(F)=\operatorname{Cov}_h(M,F),\qquad
+ U_1=U(\sigma_0\sigma_{e_1}),\qquad
+ d_h(z)=U(\sigma_0\sigma_z)/U_1.
+$$
+下证 $U_1>0$，且对每个固定的跨度上界，存在一致的 $c>0$，使
+$$
+ \begin{aligned}
+ c&\le d_h(z) &&(z\ne0),\\
+ d_h(z)&\le |z|_2^2-c &&(|z|_1\ge2)
+ \end{aligned}                                                       \tag{F7}
+$$
+对该跨度内的一切位移成立。常数允许依赖 $H$。
+
+先证局部估计。对边 $a=\{0,e_1\}$ 写 $\sigma_a=\sigma_0\sigma_{e_1}$，$b$ 为与 $a$ 不交的固定最近邻边。则
+$$
+                     U(\sigma_a\sigma_b)\ge cU_1.                   \tag{F8}
+$$
+令 $Z$ 为配分函数，仅对单键 $K_b$ 变动，在对称核处有
+$$
+ Z^{-2}\partial_{K_b}(Z^2U_1)
+ =U(\sigma_a\sigma_b)+\langle\sigma_b\rangle U_1
+                         -\langle\sigma_a\rangle U(\sigma_b)
+ =U(\sigma_a\sigma_b).
+$$
+对两份独立副本 $\sigma,\tau$ 写 $S=(\sigma-\tau)/2$，$T=(\sigma+\tau)/2$。按 $\sigma\tau$ 为负、正分成两域 $D,E$，给定分域后 $S,T$ 分别在 $D,E$ 服从双倍耦合、外场为 $0,2h$ 的 Ising 模型。在域内开 FK 实边，对每个簇求和其符号。于是
+$$
+ U_1=2\,E\big[\mathbf1_{\{a\text{ 两端异域}\}}\,
+                       |C_D|\tanh(2h|C_E|)\big] .                  \tag{F9}
+$$
+这里 $C_D,C_E$ 是包含 $a$ 相应端点的两簇。确实，两副本之差相乘再除以二给 $2(\sum S)(S_0 T_{e_1}+T_0 S_{e_1})$。有限能量和 $h>0$ 保证 (F9) 严格正。
+
+固定分域，若 $b$ 两端异域，其对 $Z^2U_1$ 的贡献与 $K_b$ 无关。若两端同域，贡献为 $u\cosh(2K_b)+v\sinh(2K_b)$，其中 $u,v\ge0$。这是将该边指数因子拆开后在删边的两域中对自旋乘积用 Griffiths 第一不等式。因此导数至少是后一类总贡献的 $2\tanh(2\kappa)$ 倍。
+
+现在证 (F9) 中 $b$ 两端同域的部分占固定正比例。取固定大立方 $Q$，使 $a,b$ 离边界都大于跨度加二。给定 (F9) 的任意正贡献记录，即分域和开边集合。在 $Q$ 外诱导的开边图中，对每个根簇保留其所含的最大外部连通分支，并保留一条通向该分支的原开跨界边，记其内端为端口。每簇所含这类分支数至多为固定的跨界边数。无外部顶点的簇只需在边界指定一个虚端口，保证两端口不同。
+
+在 $Q$ 删除 $b$ 两端后的最近邻图中，有两条顶点不交的路把 $a$ 两端连到两端口，无需指定配对。事实上再删除任意一个顶点后该图仍连通。每个剩余内点有六条除起点外不交的直线到表面，最多三条受阻，而立方表面删至多一点仍连通。由 Menger 定理得两路。给两路赋原端口所对应的域，虚端口使用缺少的域。强制两路开通，保留选定跨界边和全部外部记录，其余内部与跨界边闭合，未定内部顶点统一赋同一域。于是 $a$ 两端仍异域，$b$ 两端同域。各域新根簇大小至少为旧大小的固定比例，因为旧大小至多是 $|Q|$ 加上固定倍的最大分支大小。由 $\tanh$ 的凹性，(F9) 的权也至少保留固定比例。
+
+无符号记录的未归一权由如下因子相乘。异域边因子一，同域闭边为 $e^{-2K_e}$，开边为 $e^{2K_e}-e^{-2K_e}$，$D$ 簇因子二，$E$ 簇因子 $2\cosh(2h|C|)$。改动的边与点数有界，新增开边仅用正下界，故边因子的比有正下界。合并、分裂两个 $E$ 簇时，利用 $1\le\cosh(u+v)/(\cosh u\cosh v)\le2$ 对 $u,v\ge0$ 成立，簇因子的比也有统一正下界。域改变的点仅在 $Q$ 内，拆成单点后改域的花费受 $H$ 控制。固定任意确定的选择规则，原像数有界，求和即证所需比例，从而得 (F8)。同一构造改用 $\{0,z\}$ 作新根，无需删除 $b$ 的两端，证明 (F7) 下界。
+
+**反射奇扰动。** 若 $Y$ 是在某个立方反射下变号的线性自旋和，Ding–Song–Sun 比较与反射对称给出
+$$
+                  U(e^{sY})\le0 \qquad(s\in\mathbb R).              \tag{F10}
+$$
+确实，对 $h\pm sY$ 两种倾斜的 $M$ 期望相同，平均至多是未倾斜期望。展开指数为各点 $\cosh$ 因子乘以多重线性式时，按点数为奇数的各项之和由同一反射消去。以 $e=e_1$，先取
+$$
+           Y=\sigma_0-\sigma_e-\sigma_{e_2}+\sigma_{e+e_2}.
+$$
+对 $x_1\mapsto1-x_1$ 它为奇。除去 $\cosh$ 因子并令 $s\to\infty$，(F10) 给
+$$
+              -4+2d_h(e+e_2)+U(\sigma_a\sigma_{a+e_2})/U_1\le0.
+$$
+由 (F8)，$d_h(e+e_2)\le2-c$。
+
+另一方面，(F2) 取 $F=M$、$\sum_x v_x=0$ 得 $\sum_{x,y}v_xv_y d_h(x-y)\le0$。因 $d_h(0)=0$，有限傅里叶展开有
+$$
+              d_h(z)=\sum_{k\ne0}w_k(1-\cos(k\cdot z)),\qquad w_k\ge0.
+$$
+从而 $\sqrt{d_h}$ 满足三角不等式，因为它是向量 $(\sqrt{w_k/2}(e^{ik\cdot z}-1))_k$ 的范数。特别地 $d_h(3e)\le9$。在 (F10) 中改取
+$$
+        Y=\sigma_0-3\sigma_e+3\sigma_{2e}-\sigma_{3e},\qquad
+        u=\tanh s,\quad v=\tanh(3s)/u=(3+u^2)/(1+3u^2).
+$$
+该扰动对 $x_1\mapsto3-x_1$ 为奇。除去 $\cosh$ 因子及 $u^2 U_1$，由 (F8) 得
+$$
+ \begin{aligned}
+ 0&\ge -2v+2v d_h(2e)-d_h(3e)-v^2
+                  +u^2v^2 U(\sigma_a\sigma_{a+2e})/U_1\\
+  &\ge -(3-v)^2-2v(4-d_h(2e))+c u^2v^2 .
+ \end{aligned}
+$$
+取足够小的固定 $u>0$，因 $3-v=O(u^2)$，即得 $d_h(2e)\le4-c'$。
+
+对 $n\ge2$，三角不等式给 $\sqrt{d_h(ne)}\le n-2+\sqrt{4-c'}$。再把傅里叶表示按独立变号平均。对任意两组不重叠坐标上的向量 $x,y$，由 $1-ab\le(1-a)+(1-b)$ 对 $a,b\in[-1,1]$ 成立，得 $d_h(x+y)\le d_h(x)+d_h(y)$。只要有一个坐标绝对值至少二，使用轴向严格上界即可。若非零坐标全为单位长且至少两个，将其中两个分为一组使用面对角严格上界。得到 (F7)。
+
+**插值。** 取 $\lambda$ 在紧正区间
+$[\beta_c(A_1+B),(1+a(B))\beta_c(A_1)]$，$a\in[0,a(B)]$，$K_t=\lambda J_t/(1+at)$。这一族满足刚才的一致性条件。以 $h\in(0,H]$ 固定，在体积 $V$ 上有
+$$
+ \frac{d}{dt}\frac{E_{K_t,h}M}{V}
+    =\frac{3\lambda U_1}{(1+at)^2}
+                 \left(\frac16\sum_z B(z)d_h(z)-a\right).
+$$
+由 (F7) 可一致选取 $0<a_-<a_+<a(B)$，使括号中的加权和严格介于两者之间。因而 $a=a_-$ 时磁化递增，$a=a_+$ 时递减。令 $h\downarrow0$ 前先除以 $h$ 得到有限盒零场易感率的比较。若先取热力学极限再令 $h\downarrow0$，则得自发磁化的比较。由 Griffiths 不等式和 $\beta_c(J_t)$ 的单调性，所有 $(1+at)\beta_c(J_t)$ 均落在所选区间内。比较这两个 $a$ 对应的磁化转变位置即得 (F6)。
+
 ## 结论
 
 用 [有限程族](finite.md) 的 $\mathcal J_{m,c,C}$，即固定跨度、耦合有共同上盖、最近邻有共同正下界、立方对称、坐标及面对角站镜的同侧差耦合非负。各核都取自身临界点、零场无限体积自由态。特别包含全段
@@ -365,6 +465,115 @@ $$
 最后一步取 $R\asymp\delta^{-\zeta/(3\zeta+1+4\gamma)}$ 适用于小正 $\delta$。这证明一致 Hölder 连续性。若不引用定量整盒比较，临界有效耦合连续且 Gibbs 态唯一也足够使 (14) 的固定 $R$ 比值连续，统一逼近即给定性结论。
 
 (2) 中的严格幂仅为相对于热首项的额外增益。该估计自身没有使消去热首项后的体积和可和，也没有给出两个不同固定核的磁化场同律。
+
+## 热系数的条件负定性
+
+定义 $d(z)=\mathcal L(\sigma_0\sigma_z)$，$p(r)=P(1,r)$。则 $d(0)=0$，$d(e_1)=1$，而且有
+$$
+ d(z)\asymp q_r/p(r),\quad r=|z|_\infty\ge1,\qquad
+ \boxed{\quad\sum_{i,j}v_i v_j d(i-j)\le0\quad
+             \text{若 }v\text{ 有限支撑且 }\sum_i v_i=0.\quad}    \tag{15}
+$$
+第一式的常数对 $z$ 一致。确实，先固定 $z$，以半径 $R\gg r$ 的两枚分离外点作测试。由[双臂比较](finite-thermal.md)，内对的协方差与 $q_Rq_r P(r,R)$ 可比，最近邻内对相应量与 $q_R p(R)$ 可比。由 (14) 及准乘，令 $R\to\infty$ 即得。
+
+取两个固定非负光滑窗 $a,b$，归一化为积分一，支撑在离原点正距且互相分开的两小盒中。令 $U_R=R^{-3}\sum_x a(x/R)\sigma_x$，$V_R$ 对 $b$ 同样定义，$Y=\sum v_i\sigma_i$。[Ding–Song–Sun 推论 1.3][dss] 给出任意实外场下 $\operatorname{Cov}(U_R,V_R)$ 在零场取最大值。沿 $s v$ 求二阶导数并在零处展开，得
+$$
+        \operatorname{Cov}(Y^2,U_R V_R)
+                            \le 2 E[Y U_R] E[Y V_R] .
+$$
+这在有限图求导后取自由耗尽即可。因 $\sum v_i=0$，把每一位移转移到光滑窗上，右端绝对值为 $O_v(q_R^2/R^2)$。左端除以 $\operatorname{Cov}(\varepsilon_0,U_R V_R)\asymp p(R)q_R$ 后趋于 $\mathcal L(Y^2)$，此处用 (2) 及 $E|U_R V_R|\lesssim q_R$。由 (1)，右端除以后趋零，故 (15) 成立。
+
+**谱表示。** 存在频率环面上的立方对称概率 $\rho$，在原点无原子，使
+$$
+ d(z)=3\int_{\mathbb T^3}
+         \frac{1-\cos(k\cdot z)}{\Lambda(k)}\,d\rho(k),
+ \qquad \Lambda(k)=\sum_{j=1}^3(1-\cos k_j).
+                                                                    \tag{16}
+$$
+证明取零和实系数列上的半内积 $[u,v]=-\frac12\sum_{x,y}u_x v_y d(x-y)$，除以零空间并完备化。平移诱导正交算子 $T_x$，$b(x)=[\delta_x-\delta_0]$ 满足
+$$
+ \|b(x)\|^2=d(x),\qquad b(x+y)=b(x)+T_x b(y).
+$$
+复化后取三个坐标平移的共同谱分解 $E(dk)$。由 $d(n e_i)\lesssim n^{1-\omega}$，各 $b(e_i)$ 在零频率的投影为零。对任意 $x$，有 $(T_{e_j}-I)b(x)=(T_x-I)b(e_j)$，故
+$$
+ \Lambda(k)\,d\langle E b(x),b(x)\rangle
+       =(1-\cos(k\cdot x))\sum_j d\langle E b(e_j),b(e_j)\rangle .
+$$
+取右侧测度和的三分之一作 $\rho$ 即得 (16)，亦可在立方群下平均。
+
+该测度在靠近零频率的固定倍率环带上有定量双边界。存在固定 $0<b<1<B$，对充分大 $r$，
+$$
+ \rho(\{b/r\le |k|_2\le B/r\})
+           \asymp \rho(\{|k|_2\le B/r\})\asymp d(r e_1)/r^2 .       \tag{17}
+$$
+令 $D(r)=d(\lfloor r\rfloor e_1)$。由 (1)、(15) 及准乘，
+$$
+       c (s/r)^\omega\le D(s)/D(r)\le C (s/r)^{1-\omega}
+                                                 \qquad(s\ge r\ge1).
+$$
+(16) 对三条坐标轴求和，在 $|k|_2\le1/r$ 上给 $c r^2$ 的被积下界，从而 $\rho(|k|_2\le1/r)\le C D(r)/r^2$。频率低于 $b/r$ 的贡献至多为 $C b^2 D(r/b)\lesssim b^{1+\omega}D(r)$。对高于 $B/r$ 的频率，按半径 $s/r$ 的二幂环带用被积上盖 $C r^2/s^2$ 及刚才的测度界，每档至多付 $C D(r/s)$，到常数频率为止。剩余频率只付常数。故总高频贡献为 $O(B^{-\omega}D(r)+1)$。固定足够小的 $b$ 与足够大的 $B$，留下至少一半，得到 (17)。
+
+**斜率的约束。** 在上述 Hilbert 空间，
+$$
+ 4-d(2e_1)=\|b(2e_1)-2b(e_1)\|^2,\qquad
+ 4-2d(e_1+e_2)=\|b(e_1+e_2)-b(e_1)-b(e_2)\|^2.
+$$
+首式若为零，$T_{e_1}b(e_1)=b(e_1)$，故 $d(ne_1)=n^2$，与 (1) 矛盾。由紧性与连续性，存在统一 $\delta_*>0$ 使
+$$
+        0<d(2e_1)+2d(e_1+e_2)\le8-\delta_* .
+$$
+对核路径 $J_t=A_1+t B$，若临界切向满足
+$\sum_z (\beta_c(J_t)J_t(z))' d_t(z)=0$ 几乎处处，则令 $b_t=d_t(2e_1)+2d_t(e_1+e_2)$，有
+$$
+ \frac{d}{dt}\log\beta_c(J_t)=-\frac{b_t}{1+t b_t},\qquad
+ \frac{d}{dt}\log[(1+8t)\beta_c(J_t)]
+               =\frac{8-b_t}{(1+8t)(1+t b_t)}>0 .                  \tag{18}
+$$
+因为临界逆温 Lipschitz 且 $b_t$ 连续，这些等式随即在整段成立，端点取单侧导数。特别地，带有真正距离二作用时 (F4) 严格。一般地，若实对称有限程权 $W$ 的 $D_W$ 非负，则 $\sum_z W(z)d(z)=3\int D_W/\Lambda\,d\rho\ge0$。若 $D_W$ 在穿孔原点邻域严格正，(17) 使之严格正。这排除了用严格单向的傅里叶序实现消热切向。
+
+## 两处消热的微分增益
+
+以下只在 Lipschitz 临界路径上使用。记 $K_t=\beta_c(J_t)J_t$，$p_t(u)=P_t(1,u)$。假设几乎处处的导数密度
+$$
+ W_z(t)=\tfrac12\sum_{a}K'_t(a)\,\sigma_z\sigma_{z+a}
+$$
+满足 $\mathcal L_t(W_z)=0$。取有界固定局部偶函数 $F$，支撑在原点固定邻域，$\lambda(t)=\mathcal L_t(F)$。令边长为 $L$ 的周期盒中 $r=\lfloor c_* L\rfloor$，$c_*>0$ 是充分小的固定数，$B_r=\varepsilon_{re_1}$。以 $\operatorname{Cov}_{t,L}$ 表该周期盒的协方差，设
+$$
+ \lambda_L(t)=
+    \frac{\operatorname{Cov}_{t,L}(F,B_r)}
+         {\operatorname{Cov}_{t,L}(\varepsilon_0,B_r)} .
+$$
+写 $c(u/R)^{d_*}\le p_t(R)/p_t(u)\le C(u/R)^{e_*}$，其中可取 $d_*=1+2\gamma-\omega<5/2$、$e_*=2\alpha+\omega$。则对 $0<\eta\le\omega$，
+$$
+ \boxed{\quad
+ |\lambda_L(t)-\lambda(t)|\le C_F L^{-\omega},\qquad
+ |\lambda'_L(t)|\le C_F \sum_{u\le L,\ u\ {\rm 二幂}}
+                       u^{3-2\eta} p_t(u)\quad\text{几乎处处}.
+       \quad}                                                      \tag{19}
+$$
+常数可依赖路径的 Lipschitz 上界。第一步将 (3) 传给周期盒，仅需使用给定相同厚层图样时相同的内盒规格。记 $p=p_t$。两枚分离的能量点在周期盒有协方差 $\asymp p(r)^2$，见[周期盒比较](finite.md)。为见近似误差，取 $F-\lambda(t)\varepsilon_0$，将其居中后投影到半径小固定倍 $r$ 的盒外，上盖 $C_F p(r)r^{-\omega}$。同样在 $B_r$ 端付 $C p(r)$，两盒内部条件独立，除以分母即得第一式。于是 $X=F-\lambda_L(t)\varepsilon_0$ 和 $W_z$ 各在任一 $1\le u\le c_* L$ 的外部预测上只付 $C_F p(u)u^{-\eta}$，这里及下文均按周期盒居中，预测半径可改固定倍。
+
+对有限盒的比值求导，
+$$
+ \lambda'_L(t)\operatorname{Cov}_{t,L}(\varepsilon_0,B_r)
+       =\sum_z E_{t,L}\left[X^\circ B_r^\circ W_z^\circ\right],
+$$
+上标表示减去当前期望。右侧按 $z$ 到最近端的距离加一分二幂层 $u$。
+
+* 若 $u$ 与 $L$ 可比，三个端分别以半径小固定倍 $L$ 条件化，得每项至多 $C_F p(L)^3 L^{-2\eta}$。
+* 若 $u\ll r$ 且最近的是原点，将 $X^\circ,W_z^\circ$ 分别投到 $u$ 级的分开小盒外。乘积是局部偶函数，范数至多 $C_F p(u)^2 u^{-2\eta}$。可先消去均值，再按偶预测投到 $r$ 级，付 $C p(r)/p(u)$。另一端 $B_r^\circ$ 另付 $C p(r)$，得到 $C_F p(r)^2 p(u)u^{-2\eta}$。
+* 若 $u\ll r$ 且最近的是 $B_r$，合并 $W_z^\circ,B_r^\circ$ 时只省 $u^{-\eta}$，另一端 $X^\circ$ 再省 $r^{-\eta}\le u^{-\eta}$，故得同一上界。两种合并在 $u$ 有界时可直接用原局部乘积。
+
+各层至多 $C u^3$ 个点，除以分母得到 (19)。特别地，取 $0<\eta<\min(\omega,(3-d_*)/2)$ 后，
+$$
+ |\lambda_L'(t)|\le C_F L^{3-2\eta}p_t(L).
+$$
+故当 $|t-s|L^{3-\eta}p_s(L)$ 小于某个固定常数时，$|\lambda(t)-\lambda(s)|\lesssim_F L^{-\eta}$。这里使用[周期盒微分 (12)–(14)](finite.md) 控制整个短区间上 $p_t(L)/p_s(L)$，不直接对无限格双臂概率求导。亦可只在 (19) 中使用 $p_t(u)\lesssim u^{-e_*}$，优化 $L$ 即给
+$$
+            |\lambda(t)-\lambda(s)|
+               \lesssim_F |t-s|^{\eta/(3-e_*-\eta)}.
+$$
+这是消热路径条件下的增益。体积求和中仍有 $3-2\eta$，不能由此推出固定端点的全律一致。
 
 [huang]: https://hexagonmath.org/pdf/2612.02399v2#page=18
 [dss]: https://arxiv.org/abs/2107.09243

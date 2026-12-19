@@ -4,7 +4,7 @@
 
 * 式 (9)–(10) 给出各角阶、各径向频率可见标量的配对平方上界，计入每个标量的全部后裔及应力的最高自旋后裔。
 * 式 (12) 把 $(0,3]$ 内非真空偶立方不变谱的单重性问题化成一对固定倍率格球面的概率表检验。判据尚未验证，不要求低层都能被一对磁点检出。
-* 式 (16) 和 (21) 从临界四点推出可见标量的上界。再用自发磁化指数，式 (22) 给出最近邻模型的最低非真空偶能量严格小于 $19/10$。
+* 式 (16) 和 (21) 从临界四点推出可见标量的上界。再用自发磁化指数，式 (22) 给出最低非真空偶能量严格小于 $19/10$。七阶交叉对称的证书 (23)–(26) 进一步将上界压到 $37/20$。
 
 取三维临界最近邻零场 Ising 模型的共形极限。本文以[《Construction of the three-dimensional Ising conformal field theory》第二版][nn]的连续场性质为前提，改用二点核 $|x-y|^{-2d}$，$\frac12<d<\frac34$。将非真空、翻号偶、立方不变的球面本征态中能量至多三者取一组实正交归一基 $v$，能量记 $E_v$。它们是标量初级态。令 $c_v$ 由
 
@@ -493,3 +493,151 @@ $$
 
 [mag]: https://doi.org/10.5281/zenodo.25367927
 [both]: https://hexagonmath.org/2612.04100v1
+
+## 七阶交叉对称给出 $37/20$
+
+把 (17) 的实直线限制放开，可以在有序相输入相同的条件下继续加强 (22)。本节的临界估计独立于外场比较 (9)，无须应力规范，也无须假定谱隙或算子重数。
+
+$$
+ \boxed{\quad
+  \frac12<d\le\frac{23}{40}
+   \quad\Longrightarrow\quad
+  \exists v,\qquad c_v\ne0,\quad E_v<\frac{37}{20} .
+ \quad}
+ \tag{23}
+$$
+
+与 $E_1^{+}\le3-2d$ 合用，就在所有 $1/2<d<3/4$ 上给出 $E_1^{+}<37/20$。由 [Goel 的热指数定理][goel]，在同样输入下相关长度指数 $\nu=1/(3-E_1^{+})<20/23$。这里给出可在二次域中精确复算的一份证明。
+
+### 角向级数
+
+以四点交比 $z,\bar z$ 表示除以两对磁二点后的函数 $f$，$r(z)=z/(1+\sqrt{1-z})^2$，取 $z=1/2$ 附近的分支。径向展开为
+
+$$
+ f(z,\bar z)=1+\sum_{E,j} q_{E,j}\,
+       |r|^E P_j(\cos\arg r),\qquad q_{E,j}\ge0 .
+ \tag{24}
+$$
+
+这里 $E>0$，$j$ 为非负偶整数。具体取单位平面中相差角 $\arg r$ 的两根轴，在第一轴上取半径 $\sqrt{|r|}$ 的一对对径点，在另一轴上取半径 $1/\sqrt{|r|}$ 的对径点。按 (17) 的次序得到交比 $z=4r/(1+r)^2$ 或其共轭。按每个能级作球面投影，得到无向轴上的旋转不变正定核，故各 Legendre 系数非负。取轴重合得 (17) 中的 $q_E=\sum_j q_{E,j}$。
+
+若 $j\ge2$，则出现的 $E$ 必有 $E\ge j+1$。对自旋 $j\ge1$ 的初级态，用对称无迹张量 $u_{iI}$ 记旋转分量，$I$ 是余下 $j-1$ 个指标。把 (18) 后的计算用于 $j$ 个指标，$\sum_k J_{ik}u_{kI}=(j+1)u_{iI}$，第一指标给二，其余各给一。于是
+
+$$
+ \Big\|\sum_iP_i u_{iI}\Big\|^2
+   =2(E-j-1)\sum_i\|u_{iI}\|^2.
+$$
+
+对非初级态，在每个有限维能级上，所有 $K_i$ 公共核的正交补由低一能级的 $P_i$ 像张成。平移提高能量一，至多提高自旋一。非真空偶标量能量至少 $2d>1$，真空的平移为零。归纳即得所述界。该证明还给出 $j\le E$，故在中点逐项求任意固定阶导数都可由严格较大半径上的正级数控制。
+
+### 一份交叉泛函
+
+用实二维坐标 $t,\bar t$，令 $z=(1+\tanh t)/2$。交叉对称使
+
+$$
+ e^{-d(t+\bar t)} f(z,\bar z)
+$$
+
+在 $(t,\bar t)$ 同时变号下不变。因此所有奇总阶 Taylor 系数为零。两个复共轭变量的系数可先以实部、虚部的导数定义。令 $q=\sqrt2$，$a=3-2q$，并记
+
+$$
+ h(t)=\sqrt{1-\tanh t},\qquad
+ p_m(x)=[t^m]\exp\!\left(x\int_0^t h(y)\,dy-dt\right).
+$$
+
+因为 $(\log r(z(t)))'=q\,h(t)$，将 (24) 每项除以 $a^E$ 后，$t^m\bar t^{n-m}$ 系数为
+
+$$
+ \mathbb E_k \left[p_m((E+k)/q)\,p_{n-m}((E-k)/q)\right] .
+$$
+
+这里 $k$ 是整数角频率，以 $P_j(\cosh u)=\mathbb E_k e^{ku}$ 定义权重。事实上 Legendre 生成函数的两因子 $(1-ze^u)^{-1/2}$ 与 $(1-ze^{-u})^{-1/2}$ 的展开给出对称概率。令 $Z=j(j+1)$，由 Legendre 方程或展开，
+
+$$
+ \mathbb E k^2=Z/2,\quad
+ \mathbb E k^4=(3Z^2-2Z)/8,\quad
+ \mathbb E k^6=(5Z^3-10Z^2+8Z)/16 .
+$$
+
+按 $n=1,3,5,7$，同一 $n$ 下按 $m=0,\dots,\lfloor n/2\rfloor$ 的次序，对上述系数依次乘
+
+$$
+ (-148868,-325335,1000000,112642,-180284,
+        -426271,-201056,783230,519021,623716)
+$$
+
+并求和，所得多项式记为 $P(E,j,d)$。因此
+
+$$
+  P(0,0,d)+\sum_{E,j} a^E q_{E,j}P(E,j,d)=0 .
+ \tag{25}
+$$
+
+### 符号
+
+在 $1/2\le d\le23/40$ 有以下三个代数事实，核算在后。
+
+1. $P(0,0,d)>0$。
+2. $P(E,j,d)\ge0$，只要 $j=0$ 且 $E\ge3$，或 $j\ge2$ 为偶整数且 $E\ge j+1$。
+3. 对 $37/20\le E\le3$，
+    $$
+      P(E,0,d)+a^2
+      \left[\frac{E}{6(E-1/2)}P(E+2,0,d)
+            +\frac{4E}{3(E+1)}P(E+2,2,d)\right]\ge0 .
+      \tag{26}
+    $$
+
+若 (23) 不成立，则 (25) 里只有 $37/20\le E<3$ 的标量项可能为负。按照 (19) 之前的后裔计算，每一项都有 (26) 所列的两份后裔，分别为角阶零和二。将它们合在一起不负。其余项均不负，真空项严格正，与 (25) 矛盾。这一步没有把同能级上不可见方向的存在排除掉。
+
+### 有限多项式证书
+
+对一元多项式 $F$ 用
+
+$$
+ (1+u)^N F((a+b u)/(1+u)),\qquad u\ge0
+$$
+
+来检验区间 $[a,b]$ 上的符号，其中 $N$ 至少为次数。对应的全部系数非负就够。先对 $d$ 作变换。对 (26) 乘 $(E-1/2)(E+1)$ 再处理 $E$；对 $j=0,2,4,6$ 的半线先分段，八以后平移；最后对 $j\ge8$ 直接取 $j=8+u,E=9+u+v$。各区间端点和全部系数检验如下。代码仅作有理运算及 $A+B\sqrt2$ 的平方比较。
+
+~~~python
+import sympy as s
+from math import comb
+E,j,d,k,t,u,v=s.symbols('E j d k t u v')
+R=s.Rational
+q=s.sqrt(2)
+h=s.sqrt(1-s.tanh(t)).series(t,0,7).removeO()
+p=[1]
+for n in range(7):
+    p.append(s.expand(((E+k)/q*sum(h.coeff(t,i)*p[n-i]
+                                      for i in range(n+1))-d*p[n])/(n+1)))
+alpha=iter([-148868,-325335,1000000,112642,-180284,
+            -426271,-201056,783230,519021,623716])
+B=s.expand(sum(next(alpha)*p[m]*p[n-m].subs(k,-k)
+               for n in (1,3,5,7) for m in range(n//2+1)))
+z=j*(j+1)
+moments=[1,z/2,(3*z**2-2*z)/8,(5*z**3-10*z**2+8*z)/16]
+P=s.expand(sum(B.coeff(k,2*i)*moments[i] for i in range(4)))
+def lift(f,x,a,b,N):
+    return [s.expand(sum(c*comb(i,m)*comb(N-i,l-m)*a**(i-m)*b**m
+        for (i,),c in s.Poly(f,x).terms()
+        for m in range(max(0,l+i-N), min(i,l)+1))) for l in range(N+1)]
+def pos(x):
+    x=s.expand(x)
+    a,b=x.coeff(q,0),x.coeff(q,1)
+    assert a.is_Rational and b.is_Rational and s.expand(x-a-q*b)==0
+    return (a>=0 and b>=0) or (a>0 and a*a>2*b*b) or (b>0 and 2*b*b>a*a)
+S=R(37,20)
+for f in lift(P,d,R(1,2),R(23,40),7):
+    assert pos(f.subs({E:0,j:0})-1)
+    g=(E-R(1,2))*(E+1)*f.subs(j,0)+(3-2*q)**2*E*(
+        (E+1)*f.subs({E:E+2,j:0})/6+4*(E-R(1,2))*f.subs({E:E+2,j:2})/3)
+    assert all(map(pos,lift(g,E,S,3,9)))
+    for J,parts in [(0,[192,352,392,412,417,422,432,512]),
+                    (2,[192,352,392,402,412,432,512]),
+                    (4,[320,368,380,392,416,512]),(6,[448,512])]:
+        g=f.subs(j,J)
+        for x,y in zip(parts,parts[1:]):
+            assert all(map(pos,lift(g,E,R(x,64),R(y,64),7)))
+        assert all(map(pos,s.Poly(g.subs(E,u+8),u).all_coeffs()))
+    assert all(map(pos,s.Poly(f.subs({E:9+u+v,j:8+u}),u,v).coeffs()))
+~~~

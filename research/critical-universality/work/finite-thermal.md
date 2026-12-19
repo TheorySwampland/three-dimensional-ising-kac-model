@@ -33,7 +33,7 @@ $$
                      \le C_1(r/R)^\xi\,q_R/q_r,\qquad \xi>0 .
    \end{aligned}                                                     \tag{1}
   $$
-  当 $|a-c|=r$，$\pi_{a,c}(R)\asymp q_rP_t(r,R)$。下界只用一个方向的望远镜，不需要格点凸性。严格上界只另用坐标站镜序。
+  当 $|a-c|=r$，$\pi_{a,c}(R)\asymp q_rP_t(r,R)$。下界只用一个方向的望远镜，不需要格点凸性。严格上界只另用坐标站镜序。下文 (18) 再由随机孔改进至 $P_t(r,R)\gtrsim\chi_r/\chi_R\gtrsim(r/R)^{3-2\alpha}$，$3-2\alpha<2$。
 * **偶预测。** 若 $f,h$ 分别只读 $Q_r$、$Q_R^c$，二者至少一项翻号偶，且 $R/r$ 充分大，则
   $$
     |\operatorname{Cov}(f,h)|\le C P_t(r,R)\,\mathbb E|f|\,\mathbb E|h| .
@@ -331,6 +331,97 @@ $$
 $$
 这里对外点只断言所选好点满足此式。因 (10) 对任何固定分离目标成立，已经得到 $\pi_{0,r e_1}(R)/q_R\lesssim(1+\log(R/r))^{-1}$。对奇数 $r$ 先换成 $2r$，由准乘与固定倍率比较返回。对 $P_t(r,R)q_r/q_R$ 的准乘常数 $C_2$，取固定整数 $B$ 充分大使单次 $r\mapsto Br$ 的值 $\le1/(2C_2)$，再迭代并以固定倍径比较收尾，得到 (1) 的严格上幂。此证明只用部分点上的 (16)，独立于综合连续模的推导。
 
+## 随机孔与全尺度的改进下界
+
+这里把[盒边 Simon–Lieb 比较][boxsl]用于可跳面键，得到比轴向求和更强的界
+$
+ \boxed{\qquad
+     P_t(r,R)\ge c\,\frac{\chi_r}{\chi_R}
+        \ge c'(r/R)^{3-2\alpha},\qquad 1\le r\le R,
+ \qquad}                                                            \tag{18}
+$
+其中 $\chi_s=\sum_{Q_s}G(0,z)\asymp s^3q_s$。由于 $2\alpha>1$，此处的指数严格小于二。证明使用上面已独立取得的粗下界与 (4)，不依赖严格上幂或热通道秩一。
+
+### 两个删除估计
+
+在有限零场铁磁图 $H$ 上取站集 $S$，内顶点边界 $I$ 包含 $S$ 中所有和 $H\setminus S$ 有正键的站。以 $W_j\subset S$ 覆盖 $I$，$x\in S\setminus I$，$z\notin I$，$x\ne z$。以 $m_B^T(x)$ 表在自由诱导图 $T$ 中把 $B\cap T$ 钉正后的磁化。则
+$
+ 0\le G_H(x,z)-G_S(x,z)
+     \le\sum_j m_{W_j}^{S}(x)\,m_{W_j}^{H}(z).                       \tag{19}
+$
+下界是 GKS。对上界，给定 $\sigma_z$ 为正或负时 $x$ 磁化的半差是 $G_H(x,z)$。在同一自由 FK 图上翻转 $z$ 簇的颜色，耦合这两种条件下的边界图样。给定 $I$ 的图样后 $x$ 只读内部条件核。若 $z\in S$，先在内部给定相同边界只改变 $z$ 值，半差由 [Ding–Song–Sun，定理 1.1](https://arxiv.org/abs/2107.09243) 至多为 $G_S(x,z)$。若 $z\notin S$ 这项为零。再把边界差异站分配到所碰到的若干 $W_j$ 中，一块一块改变。由同一不等式，每次半差至多是该块差异站在无共同背景下钉正的磁化，故不超过 $m_{W_j}^S(x)$。只有 $z$ 簇碰到该块内边界时才可能需要此项，概率上盖于接线后的 $m_{W_j}^H(z)$。平均即得 (19)。这一步只用顶点分隔，$I$ 可以有厚度和孔洞。
+
+第二个估计对任意有限铁磁图 $T$、站集 $B$ 及 $u v$ 加真空的完整根 $K$ 成立，
+$
+      G_T(u,v)\Pr(K\cap B\ne\varnothing)
+                  \le m_B^T(u)m_B^T(v).                              \tag{20}
+$
+沿 $B$ 的生成树加键，必要时增加辅助边。给定不碰 $B$ 的整个根记录，内权不变，剩余因子 $(Z_{T-K}/Z_T)^2$ 随这些键增强非增，故不碰质量非增。总质量非减，于是命中质量至多是收缩 $B$ 后通过新点的质量。收缩时可先在两色均加同一大树键，在给定原有边和树边奇偶后树边总数为零的概率趋零，余下总权按收缩图计算。等价地，用配置中 $B$ 全同号的概率比较每个不碰记录的配分比，并对总二点取极限。收缩图一访给 (20)，端点在 $B$ 中也成立。
+
+### 靠近孔的响应
+
+取相互距离在 $[R,2R]$ 的四点 $x,z,b,d$，例如边长 $R$ 的正方形四角。$H$ 为充分大自由盒。在 $bd$ 加真空电流中揭完整根 $K$，$D'=H\setminus K$。有
+$
+          \mathbb E[G_H(x,z)-G_{D'}(x,z)]
+                       =U_H(x,z,b,d)/G_H(b,d)\ge c q_R .           \tag{21}
+$
+等式由分离根换源。下界可直接在 (17) 取距四端均为 $R$ 固定倍的 $R$ 尺度盒的示性权，用 $G\asymp q_R$、每行平方和 $O(R^3 q_R^2)$，先在无限格得 $U\gtrsim q_R^2$，再对每个固定 $R$ 取充分大的自由耗尽。
+
+只保留 $K\subset Q_{M R}(b)$ 及 $\operatorname{dist}(K,\{x,z\})\ge\delta R$，仍可保留 (21) 一半下盖。确实 (20) 用于两小盒，(5) 给 $m_{Q_{\delta R}(x)}^H(b),m_{Q_{\delta R}(x)}^H(d)\lesssim q_R/g_{\delta R}$，另一小盒同样。用于半径 $M R$ 的整张厚圈时，全正臂给两项磁化均 $\lesssim g_{M R}$。总概率损失至多 $C(q_R/q_{\delta R}+q_{M R}/q_R)$，逐份二点下降至多 $Cq_R$。故先取 $\delta$ 小、$M$ 大，均与尺度无关。
+
+取 $r\le c_*R$。在保留记录上从 $D'$ 再删 $K$ 的 $Lr$ 邻域得 $S$，$L$ 先取大到满足 (5) 且 $L>10m$，再取 $c_*$ 使 $Lr\ll\delta R$。边界 $I$ 相对于 $H$ 定义，距 $K$ 在 $Lr$ 至 $Lr+m$ 的带内。在 $I$ 上取极大 $r$ 分离中心，以其半径 $r$ 盒 $B_j$ 覆盖，(19) 使用 $W_j=B_j\cap S$。所有 $B_j$ 有界重叠，且在 $D'$ 仍有半径 $Lr/2$ 的完整缓冲。于是由 (5)
+$
+ m_{W_j}^S(x)\le m_{B_j}^{D'}(x)
+             \le\frac{C}{r^3g_r}\sum_{y\in B_j}G_{D'}(x,y),
+ \qquad m_{W_j}^H(z)\le Cq_R/g_r .
+$
+由 $G_S\le G_{D'}$ 和 (19)，对 (21) 的保留记录求和，最后丢掉保留条件，得到
+$
+ \chi_r\lesssim
+ \sum_{\substack{y\in Q_{2M R}(b)\\|y-x|\ge\delta R/2}}
+      \mathbb E\!\left[G_{D'}(x,y)
+             \mathbf1_{\{K\cap Q_{C_*r}(y)\ne\varnothing\}}\right] .  \tag{22}
+$
+这里 $C_*$ 固定，包含所有厚度误差。
+
+### 把近孔项换成两域贯穿
+
+令 $B=Q_{C_*r}(y)$，$s=\min(|y-b|,|y-d|)$。将 (22) 的一项乘 $G_H(b,d)$，两分离根为 $xy$ 和 $bd$。改成先揭 $xy$ 加真空完整根 $K'$，在 $T=H\setminus K'$ 上用 (20)，得
+$
+ G_H(b,d)\,\mathbb E[G_{D'}(x,y)\mathbf1_{\{K\cap B\ne\varnothing\}}]
+       \le G_H(x,y)\,\mathbb E_{K'}[m_B^T(b)m_B^T(d)] .             \tag{23}
+$
+当 $s\le C'r$ 直接以上界 $G_H(x,y)\lesssim q_R$ 处理 (22) 的一项。否则交换 $b,d$ 使 $b$ 较近，$|y-d|\gtrsim R$，$m_B^T(d)\le Cq_R/g_r$。此处无需 $T$ 完整，先补回删站再用 (5)。
+
+对 $m_B^T(b)$，在 $T$ 上把 $B\cap T$ 接成一点，接线二点恰为该磁化。按双副本分区，接线图中 $b$ 与新点的 $E$ 域实连接率为此二点的一半。只保留从 $b$ 到 $Q_{C_1r}(y)$ 的首次进入，$C_1\gg C_*$、$C'\gg C_1$，则所用站和边均未触新接线。接线图的两份自旋是各给定 $B\cap T$ 全同号后的律，对所读记录的相对密度均有常数上盖，因为在删图中两端接线可补图至原格再用接线界。因此
+$
+          m_B^T(b)\le C\,\Pr_T(b\stackrel E{\longleftrightarrow}Q_{C_1r}(y)).
+$
+给 $xy$ 源分量 $K'$ 赋 $D$ 标，其余双无源分量公平赋标，再按 (10) 前后的补边计算补全实键。$T$ 上的未定分量恰按上式的无源分区律取样。补边保留已存在的 $E$ 路，故
+$
+ G_H(x,y)\mathbb E_{K'} m_B^T(b)
+ \le C\Pr_H(x\stackrel D{\longleftrightarrow} y,\
+            b\stackrel E{\longleftrightarrow}Q_{C_1r}(y)).           \tag{24}
+$
+两边的路径读法均是原图实际开边。$C$ 含给 $K'$ 赋指定域的因子二。
+
+估计 (24) 的右边时只取有固定分离的局部必要事件。若 $s$ 是 $R$ 的小固定倍以下，依次需有
+
+* $y$ 走出半径 $r$ 的 $D$ 单站臂，费用 $C g_r$。
+* 围绕 $y$、从 $C_2 r$ 至 $\epsilon s$ 的两域贯穿，费用 $C P_t(r,s)$，由 (15)。这里 $C_2\gg C_1$，$\epsilon$ 小，最后才取 $C'$ 足够大。
+* $b$ 走出半径为 $s$ 小固定倍的 $E$ 单站臂，费用 $C g_s$。
+* 包住 $b,y$ 的半径 $C_3 s$ 盒至 $\epsilon' R$ 的 $D$ 臂，费用 $C g_R/g_s$。先取 $C_3$ 大，$\epsilon'$ 相对于 $\delta$ 小。
+* $x$ 走出半径为 $R$ 小固定倍的 $D$ 单站臂，费用 $C g_R$。
+
+这些区域间均可留固定倍率的空隙，含跳面误差，故用相对密度界逐组乘开即可。$s\asymp R$ 时省去第四项，调整其余缓冲为相对于 $\delta,M$ 的固定比例，结果仍为 $C g_r q_R P_t(r,s)$。有限自由盒中先取局部必要事件，再作耗尽即可使用 (15)。由此 (23) 在除去 $G_H(b,d)$ 后给 (22) 中一项的上界 $C q_R P_t(r,s)$。总和按二幂层计，
+$
+    \chi_r\lesssim q_R
+      \left(r^3+\sum_{C'r<s\le C R,\ s\text{ 二幂}}s^3P_t(r,s)\right)
+                \lesssim q_R R^3P_t(r,R).
+$
+最后一步用 (4) 与准乘，$r$ 与 $R$ 可比时直接用固定倍径比较，证得 (18)。所以现在 (4) 可把右端的幂 $2-2\gamma$ 提高到 $2\alpha>1$。
+
+[boxsl]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/scale/boundary.md
 [sep]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/separation.md
 [prod]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/product.md
 [even]: https://github.com/TheorySwampland/research-atlas-cache/blob/bacc75d7ef13f3b58ed085d159c893bee8aef3c1/problem/0013-three-dimensional-ising-limit/attempt/20261211-tangent-uniqueness/thermal/even.md
